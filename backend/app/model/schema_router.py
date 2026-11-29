@@ -1,9 +1,9 @@
-<<<<<<< HEAD
-=======
-
->>>>>>> master
 from langchain_google_genai import ChatGoogleGenerativeAI
-from ..schema import *
+from langchain_groq import ChatGroq
+from langchain_openai import ChatOpenAI
+from pydantic import BaseModel
+from ..schema import SchemaRouter, GeneratedNotes, FlashcardDeck, GenericResponse, Assessment, MultiStepResponse
+from .generate_and_throw_if_malformed import generate_and_throw_if_malformed
 from dotenv import load_dotenv
 from pathlib import Path
 import os
@@ -12,83 +12,110 @@ TASK_ROUTER = {
     "GeneratedNotes": GeneratedNotes,
     "FlashcardDeck": FlashcardDeck,
     "Generic_Response": GenericResponse,
+    "Assessment": Assessment,
+    "MultiStepResponse": MultiStepResponse,
 }
 
 ENV_PATH  = Path(__file__).resolve().parents[2]
 
-<<<<<<< HEAD
-
-=======
-SAMPLE_PROMPTS = (
-    "Create structured study notes about photosynthesis.",
-    "Write revision notes covering the causes of the French Revolution.",
-    "Make five flashcards about the phases of mitosis.",
-    "Create flashcards to help me learn basic Spanish greetings.",
-    "What is the difference between weather and climate?",
-    "Explain Newton's first law in simple terms.",
-    "Summarize how the water cycle works.",
-    "What are three tips for staying focused while studying?",
-)
->>>>>>> master
 
 
 class TaskRouter:
 
-    def __init__(self, **kwargs):
+    def __init__(self, provider: str = "google-groq", model: str | None = None, **kwargs):
+        load_dotenv(ENV_PATH / "api_key.env")
 
-        self.router = ChatGoogleGenerativeAI(model =
-<<<<<<< HEAD
-                            "gemini-3.1-flash-lite",
-                             **kwargs )
-        
-=======
-                            "gemini-3.5-flash-lite",
-                             **kwargs )
->>>>>>> master
-        self.router = self.router.with_structured_output(SchemaRouter)
+        selected_model = model or (
+            os.getenv("GROQ_MODEL", "openai/gpt-oss-120b")
+            if provider == "google-groq"
+            else os.getenv("OPENAI_MODEL", "gpt-4o-mini")
+            if provider == "openai"
+            else os.getenv("GEMINI_MODEL", "gemini-3.1-flash-lite")
+        )
+        if provider == "google-groq":
+            self.router = ChatGroq(model=selected_model, temperature=0, **kwargs)
+            self.router = self.router.with_structured_output(
+                schema=SchemaRouter, method="json_schema", strict=True
+            )
+        elif provider == "openai":
+            openai_api_key = os.getenv("OPENAI_API_KEY")
+            if openai_api_key:
+                kwargs.setdefault("api_key", openai_api_key)
+            self.router = ChatOpenAI(model=selected_model, temperature=0, **kwargs)
+            self.router = self.router.with_structured_output(
+                schema=SchemaRouter, method="json_schema", strict=True
+            )
+        elif provider == "google-genai":
+            api_key = os.getenv("GOOGLE_API_KEY") or os.getenv("GEMINI_API_KEY")
+            if api_key:
+                kwargs.setdefault("google_api_key", api_key)
+            self.router = ChatGoogleGenerativeAI(
+                model=selected_model, temperature=0, **kwargs
+            ).with_structured_output(SchemaRouter)
+        else:
+            raise ValueError("provider must be 'google-groq', 'google-genai', or 'openai'")
 
 
     def classify_and_rewrite_query(self, prompt: str):
-
-        output: BaseModel = self.router.invoke([
-            {
-<<<<<<< HEAD
-            "role":"system",
-            "content": """ 
+        system_message = """ 
             You are a task classification assistant for an educational
-=======
-                "role":"system",
-                "content": """ 
-You are a task classification assistant for an educational
->>>>>>> master
             content generation application.
 
             Your job is to identify which output schema best matches
             the user's requested task.
 
+
             Classification rules:
-            1. Select exactly one schema type.
-            2. Choose the schema that most closely matches the user's
+            1. Choose the schema that most closely matches the user's
                primary intent.
             3. Use GeneratedNotes for requests to create structured study notes.
             4. Use FlashcardDeck for requests to create flashcards.
-            5. Use Generic_Response for questions, explanations, summaries,
-               or other requests that do not ask for notes or flashcards.
+            5. Use Assessment for quizzes, tests, practice exams, question banks,
+               or requests to be evaluated on a topic.
+            6. Use Generic_Response for questions, explanations, and summaries
+               that do not request notes, flashcards, or an assessment.
+            7. Use MultiStepResponse only when the user explicitly requests at
+               least TWO distinct deliverable types from this list: an explanation,
+               structured notes, flashcards, and a quiz or test. Examples include
+               "explain photosynthesis and make flashcards" or "create notes and
+               a quiz about cellular respiration".
+               This rule takes priority whenever two or more deliverable types
+               are explicitly requested, even when one is the primary intent.
+            8. Treat an ordinary question's implied answer as part of the question,
+               not as an extra explicitly requested explanation. For example,
+               "What is mitosis? Make notes" requests notes only; "Explain mitosis
+               and make notes" explicitly requests both an explanation and notes.
+            9. Vague requests such as "teach me", "help me learn", "study this",
+               "give me an overview", or "give me everything" do not by themselves
+               request multiple deliverable types. Choose the single closest schema.
+            10. When MultiStepResponse is selected, populate only the components
+                explicitly requested. Leave unrequested notes, flashcards, and
+                quiz fields null. Leave generic_response empty unless a separate
+                explanation was explicitly requested.
+            11. Recognize combinations expressed in one prompt, including "make
+                notes and flashcards", "create flashcards plus notes", "give me
+                notes along with a quiz", and "explain the topic, then make notes
+                and flashcards". Never collapse these into a single schema.
+
+            Additionally, you must rewrite the user prompt in the following manner.
+
+            Prompt Rewrite rules:
+            1. Clarify User intent while preserving the prompt's meaning
+            2. Strip the text of unecessary expletives that detract from the prompt's purpose
+            3. Strip the text of unecessary spacing, and correct grammatical errors.
+            4. Preserve requested counts, difficulty, question types, topic coverage,
+               programming languages, and output-format requirements.
 
 """
-            },
-            {
-                "role": "user",
-                "content": prompt
-            }
-        ] )
+        output: BaseModel = generate_and_throw_if_malformed(
+            prompt,
+            self.router,
+            3,
+            SchemaRouter,
+            system_message=system_message,
+        )
 
-<<<<<<< HEAD
-        print(output, output.schema_type)
-
-=======
->>>>>>> master
-        return TASK_ROUTER[output.schema_type]
+        return TASK_ROUTER[output.schema_type], output
 
 
 def main(prompt: str = "Create flashcards about photosynthesis."):
@@ -106,11 +133,3 @@ def main(prompt: str = "Create flashcards about photosynthesis."):
     return selected_schema
 
 
-if __name__ == "__main__":
-<<<<<<< HEAD
-    main()
-=======
-    for sample_prompt in SAMPLE_PROMPTS:
-        print(f"Prompt: {sample_prompt}")
-        main(sample_prompt)
->>>>>>> master

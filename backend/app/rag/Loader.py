@@ -50,7 +50,9 @@ def extract_text(file_path_obj: Path):
 
         pdf = pypdf.PdfReader(file_path_obj)
 
-        return "\n\n".join(page.get_text().strip() for page in pdf if page.get_text().strip())
+        return "\n\n".join(
+            text for page in pdf.pages if (text := (page.extract_text() or "").strip())
+        )
 
 
     elif file_suffix == ".docx":

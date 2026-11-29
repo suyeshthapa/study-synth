@@ -16,10 +16,21 @@ class Embedder:
         self.download_if_needed()
 
     def download_if_needed(self):
-        local_model = [m.model for m in ollama.list().models]
+        local_models = set()
+        for installed in ollama.list().models:
+            # Ollama client versions expose the installed name as `model`;
+            # accept `name` as well for compatibility with older responses.
+            name = getattr(installed, "model", None) or getattr(installed, "name", None)
+            if name:
+                local_models.add(name)
 
-        if (self.model not in local_model
-            and f"{self.model}:latest not in local_models"):
+        requested_names = {self.model}
+        # Ollama treats an untagged model name as its `latest` tag.
+        last_component = self.model.rsplit("/", 1)[-1]
+        if ":" not in last_component:
+            requested_names.add(f"{self.model}:latest")
+
+        if not requested_names.intersection(local_models):
             ollama.pull(self.model)
 
     def embed_documents(self, texts: list[str]) -> Any:
@@ -69,23 +80,41 @@ class CachedEmbedder:
 
             embeddings = []
 
+
             for txt in texts:
 
                 embedding_hash = generate_hash(txt)
 
                 state = chunk_cache.get(
-                    where =  {"chunk_hash":embedding_hash }
+                    where =  {"chunk_hash":embedding_hash },
+                    include = ["embeddings", "metadatas"]
                 )
 
                 if state["ids"]:
                     
                     continue
 
+                    """
+
+                    embeddings.append(state["embeddings"])
+                    
+                    """
+
                 else:
 
                     embedding = self.embedder.embed_query(txt)
 
                     embeddings.append(embedding)
+
+                    chunk_cache.upsert(
+                        ids = [f"{self.embedder.model}:{embedding_hash}"],
+                        embeddings = [embedding],
+                        documents = [txt],
+                        metadatas = {
+                            "chunk_hash":embedding_hash
+                        }
+
+                    )
 
             return embeddings
 
@@ -113,7 +142,18 @@ class CachedEmbedder:
                 return None
 
 
-            return self.embedder.embed_query(txt)
+            embedding = self.embedder.embed_query(txt)
+
+            chunk_cache.upsert(
+                                ids = [f"{self.embedder.model}:{embedding_hash}"],
+                                embeddings = [embedding],
+                                documents = [txt],
+                                metadatas = {
+                                    "chunk_hash":embedding_hash
+                                }
+            
+                            )
+            return embedding
 
 
                 

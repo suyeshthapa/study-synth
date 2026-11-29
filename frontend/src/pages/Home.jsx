@@ -78,12 +78,20 @@ export default function Home() {
       <div className="max-w-4xl mx-auto">
         <div className="flex items-center justify-between mb-6">
           <h1 className="text-3xl font-bold text-gray-900">My decks</h1>
-          <button
-            onClick={handleLogout}
-            className="bg-gray-200 text-gray-800 px-4 py-2 rounded-lg hover:bg-gray-300"
-          >
-            Log out
-          </button>
+          <div className="flex items-center gap-2">
+            <Link
+              to="/chat"
+              className="rounded-lg bg-blue-600 px-4 py-2 font-medium text-white hover:bg-blue-700"
+            >
+              Open AI chat
+            </Link>
+            <button
+              onClick={handleLogout}
+              className="bg-gray-200 text-gray-800 px-4 py-2 rounded-lg hover:bg-gray-300"
+            >
+              Log out
+            </button>
+          </div>
         </div>
 
         {/* new deck form */}

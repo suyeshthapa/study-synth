@@ -1,21 +1,22 @@
-from dataclasses import dataclass
 from pathlib import Path
+import os
+
+from pydantic import BaseModel
 
 from ..model.model import Model
 from ..model.schema_router import TaskRouter
-from ..schema import *
+from ..schema import (
+    FlashcardDeck,
+    GeneratedNotes,
+    GenericResponse,
+    Assessment,
+    requires_context,
+)
 from .Chunk import Chunk, chunk_text
 from .Embedder import Embedder
 from .Loader import load
 from .VectorDB import VectorDB, sim_scores
 from ..model.file_agent import loop_through_dir
-
-@dataclass
-class StoredChunk:
-
-    document_id: str
-    chunk: Chunk
-    embedding: list[float]
 
 
 
@@ -27,7 +28,7 @@ class RAGPipeline:
         chunk_size: int,
         chunk_overlap: int,
         top_k: int,
-        embedding_model: str = "hf.co/CompendiumLabs/bge-base-en-v1.5-gguf:Q4_K_M",
+        embedding_model: str | None = None,
         chunking_mode: str = "basic",
         model_mode: str = "ollama",
     ):
@@ -42,9 +43,20 @@ class RAGPipeline:
 
         self.model_mode = model_mode
 
-        self.database = VectorDB()
+        self.embedding_model = embedding_model or os.getenv(
+            "RAG_EMBEDDING_MODEL",
+            "hf.co/CompendiumLabs/bge-base-en-v1.5-gguf:Q4_K_M",
+        )
+        self.database: VectorDB | None = None
+        self.embedder: Embedder | None = None
 
-        self.embedder = Embedder(embedding_model)
+
+    def _ensure_retrieval(self) -> None:
+        """Initialize vector search only when a document source is requested."""
+        if self.database is None:
+            self.database = VectorDB()
+        if self.embedder is None:
+            self.embedder = Embedder(self.embedding_model)
 
 
 
@@ -54,12 +66,16 @@ class RAGPipeline:
 
 
 
+        self._ensure_retrieval()
+        assert self.database is not None
+        assert self.embedder is not None
+
         doc = load(file_path)
 
         collection = self.database.get_or_create_db_for_user(user_id)
 
         existing = collection.get(
-            where = {"document_id": doc.doc_id},
+            where = {"doc_id": doc.doc_id},
             include = [],            
             limit = 1
         )
@@ -81,13 +97,24 @@ class RAGPipeline:
 
     def provide_context(self, question: str, user_id: int, document_id: str):
 
+        self._ensure_retrieval()
+        assert self.database is not None
+        assert self.embedder is not None
+
         quest_embedding = self.embedder.embed_query(question)
 
         top_k_embeddings = self.database.sim_search(quest_embedding, self.top_k, document_id, user_id )
 
         return top_k_embeddings
 
-    def _response_impl(self,context: list[str], model: str|Model, prompt: str , schema_type: BaseModel):
+    def _response_impl(
+        self,
+        context: str | None,
+        model: str | Model,
+        prompt: str,
+        schema_type: type[BaseModel],
+        history: str | None = None,
+    ):
 
         model_instance = (
                     Model(mode=self.model_mode, model=model)
@@ -95,7 +122,40 @@ class RAGPipeline:
                     else model
                 )
         
-        return model_instance.chat(prompt, context, schema_type)
+        return model_instance.chat(prompt, context, schema_type, history=history)
+
+
+    def generate_response_for_user(
+        self,
+        prompt: str,
+        model: str | Model,
+        user_id: int,
+        document_id: str | None = None,
+        source_context: str | None = None,
+        history: str | None = None,
+    ) -> GeneratedNotes | FlashcardDeck | GenericResponse | Assessment:
+        """Route a user's prompt and generate its schema-validated response.
+
+        Topic-only requests can be generated without initializing ChromaDB or
+        Ollama. When a document is supplied, retrieval stays scoped to the
+        authenticated user's collection and the requested document.
+        """
+        schema_type, response_content = TaskRouter(
+            provider=self.model_mode,
+            model=model if isinstance(model, str) else None,
+        ).classify_and_rewrite_query(prompt)
+
+        context = source_context
+
+      
+
+        if context is None and document_id and requires_context(schema_type):
+            retrieved_chunks = self.provide_context(prompt, user_id, document_id)
+            context = "\n\n".join(chunk.text for chunk in retrieved_chunks)
+
+        return self._response_impl(
+            context, model, response_content.rewritten_prompt, schema_type, history
+        )
 
 
     def generate_response_impl_at_doc_id(
@@ -104,56 +164,61 @@ class RAGPipeline:
         model: str | Model,
         user_id: int,
         document_id: str,
-    ) -> GeneratedNotes | FlashcardDeck | GenericResponse:
+        history: str | None = None,
+    ) -> GeneratedNotes | FlashcardDeck | GenericResponse | Assessment:
 
-        context = None
-
-        schema_type = TaskRouter().classify_and_rewrite_query(prompt)
-
-        if (requires_context(schema_type)):
-
-            retrieved_chunks = self.provide_context(prompt, user_id, document_id)
-
-            context = "\n\n".join(chunk.text for chunk in retrieved_chunks)
-
-        return self._response_impl(context, model, prompt, schema_type)
+        return self.generate_response_for_user(
+            prompt=prompt,
+            model=model,
+            user_id=user_id,
+            document_id=document_id,
+            history=history,
+        )
 
         
 
     def generate_response(
         self,
-        model: str,
-        dir: str,
-        user_id: str, 
-        prompt: str
+        model: str | Model,
+        dir: str | Path,
+        user_id: int,
+        prompt: str,
+        history: str | None = None,
     ):
 
         chunks: list[sim_scores] = []
 
         context = None
 
-        schema_type = TaskRouter().classify_and_rewrite_query(prompt)
+        schema_type, response_content = TaskRouter(
+            provider=self.model_mode,
+            model=model if isinstance(model, str) else None,
+        ).classify_and_rewrite_query(prompt)
 
 
         if (requires_context(schema_type)):
+            source_files = list(loop_through_dir(dir))
+            
+            if not source_files:
+                raise ValueError("No supported source documents were found in your document library.")
 
-            for file in loop_through_dir(dir):
-
-
+            for file in source_files:
                 doc_id = self.context(file, user_id)
 
                 embeddings = self.provide_context(prompt, user_id, doc_id)
-
-                #print(embeddings)
 
                 chunks.extend(embeddings)
 
             top_k_chunk: list[sim_scores] = sorted(chunks, key = lambda x: x.score )[:self.top_k]
 
+            # An empty but non-None context keeps the model's source-only policy
+            # active when the files contain no relevant passages for this prompt.
             context = "\n\n".join(chunk.text for chunk in top_k_chunk)
 
 
-        return self._response_impl(context,model, prompt, schema_type)
+        return self._response_impl(
+            context, model, response_content.rewritten_prompt, schema_type, history
+        )
 
         
 
@@ -179,7 +244,6 @@ def main():
         "Who is the Us president",
         "Was mike tyson a bigger star than michael jordan and why."
     ]
-
     document_id = pipeline.context(str(document), user_id=user_id)
     for prompt in prompts:
         print(f"\nPrompt: {prompt}")

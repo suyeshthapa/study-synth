@@ -138,6 +138,10 @@ USE_TZ = True
 
 STATIC_URL = 'static/'
 
+# Uploaded source documents are stored on the backend filesystem and are not
+# exposed through a public MEDIA_URL route.
+MEDIA_ROOT = BASE_DIR / 'private_media'
+
 
 # Email
 # https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
@@ -161,6 +165,7 @@ REST_FRAMEWORK = {
     ],
     'DEFAULT_THROTTLE_RATES': {
         'ai_generate': '10/hour',
+        'ai_chat': '30/hour',
     },
 }
 

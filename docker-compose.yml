@@ -13,6 +13,8 @@ services:
       - webapp_network
   backend:
     build: ./backend
+    env_file:
+      - ./backend/api_key.env
     volumes:
       - ./backend:/app
     ports:
@@ -24,7 +26,8 @@ services:
       - POSTGRES_USER=postgres
       - POSTGRES_PASSWORD=postgres
       - DEBUG=True
-      - GEMINI_API_KEY=${GEMINI_API_KEY}
+      - OLLAMA_HOST=${OLLAMA_HOST:-http://host.docker.internal:11434}
+      - RAG_EMBEDDING_MODEL=${RAG_EMBEDDING_MODEL:-hf.co/CompendiumLabs/bge-base-en-v1.5-gguf:Q4_K_M}
     networks:
       - webapp_network
   frontend:
