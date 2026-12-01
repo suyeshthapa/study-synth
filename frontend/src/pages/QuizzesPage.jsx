@@ -47,7 +47,21 @@ export default function QuizzesPage() {
   };
 
   useEffect(() => {
-    loadQuizzes();
+    let ignore = false;
+    const fetchQuizzes = async () => {
+      setLoading(true);
+      setError("");
+      try {
+        const res = await api.get("/quizzes/");
+        if (!ignore) setQuizzes(res.data ?? []);
+      } catch {
+        if (!ignore) setError("Failed to load quizzes.");
+      } finally {
+        if (!ignore) setLoading(false);
+      }
+    };
+    fetchQuizzes();
+    return () => { ignore = true; };
   }, []);
 
   const metrics = useMemo(() => {
@@ -194,7 +208,8 @@ export default function QuizzesPage() {
 
             <form onSubmit={submitQuiz} className="space-y-6">
               {(activeQuiz.questions ?? []).map((q, idx) => {
-                const multiSelect = Array.isArray(q.correct_answer);
+                const expected = [q.correct_answer, ...(q.multiple_correct_answers ?? [])];
+                const multiSelect = expected.length > 1;
                 const options = multiSelect
                   ? q.options.map((opt, i) => ({ label: String.fromCharCode(65 + i), value: opt, text: opt }))
                   : Object.entries(q.options ?? {}).map(([label, text]) => ({ label, value: label, text }));
@@ -217,8 +232,8 @@ export default function QuizzesPage() {
 
                         const isCorrectOpt = result
                           ? multiSelect
-                            ? q.correct_answer.includes(opt.value)
-                            : q.correct_answer === opt.value
+                            ? expected.includes(opt.value)
+                            : expected[0] === opt.value
                           : false;
 
                         return (

@@ -35,7 +35,7 @@ export default function Home() {
           setDecks(res.data);
           setLoadError("");
         }
-      } catch (err) {
+      } catch {
         if (!ignore) setLoadError("Couldn't load your decks. Please try again.");
       } finally {
         if (!ignore) setLoading(false);

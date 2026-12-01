@@ -103,7 +103,7 @@ export default function DeckPage() {
     try {
       await api.delete(`/decks/${id}/`);
       navigate("/"); // the deck is gone, so go back to the list
-    } catch (err) {
+    } catch {
       setDeckErrors({ detail: "Couldn't delete the deck. Please try again." });
     }
   };
@@ -138,7 +138,7 @@ export default function DeckPage() {
     try {
       await api.delete(`/cards/${cardId}/`);
       setCards(cards.filter((card) => card.id !== cardId));
-    } catch (err) {
+    } catch {
       setErrors({ detail: "Couldn't delete the card. Please try again." });
     }
   };

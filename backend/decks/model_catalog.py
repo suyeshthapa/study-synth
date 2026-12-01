@@ -8,6 +8,11 @@ import threading
 import time
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
+from pathlib import Path
+from dotenv import load_dotenv
+
+
+load_dotenv(Path(__file__).resolve().parents[1] / "api_key.env")
 
 
 GEMINI_MODELS = {
@@ -28,7 +33,6 @@ GROQ_MODELS = {
     "openai/gpt-oss-120b",
     "openai/gpt-oss-20b",
     "qwen/qwen3.8-27b",
-    "meta-models/muse-spark-open",
 }
 
 OPENAI_MODELS = {
@@ -162,22 +166,13 @@ def get_model_catalog(*, force_refresh: bool = False) -> dict:
             try:
                 providers.append(loader(api_key))
             except (HTTPError, URLError, TimeoutError, ValueError, OSError):
-                if provider_id == "google-groq":
-                    providers.append({
-                        "provider": provider_id,
-                        "label": label,
-                        "configured": True,
-                        "models": [{"id": m, "name": m} for m in sorted(GROQ_MODELS)],
-                        "error": None,
-                    })
-                else:
-                    providers.append({
-                        "provider": provider_id,
-                        "label": label,
-                        "configured": True,
-                        "models": [],
-                        "error": "The provider model list could not be loaded. Check the API key and backend network connection.",
-                    })
+                providers.append({
+                    "provider": provider_id,
+                    "label": label,
+                    "configured": True,
+                    "models": [],
+                    "error": "The provider model list could not be loaded. Check the API key and backend network connection.",
+                })
 
         _catalog_cache = {"providers": providers}
         _cache_expires_at = time.monotonic() + _CACHE_SECONDS

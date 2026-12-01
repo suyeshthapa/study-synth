@@ -270,7 +270,7 @@ export default function GenerateCards({ deckId, onSaved }) {
           back: card.back,
         });
         saved.push(res.data);
-      } catch (err) {
+      } catch {
         failed.push(card);
       }
     }

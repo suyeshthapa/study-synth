@@ -7,6 +7,8 @@ from .generate_and_throw_if_malformed import generate_and_throw_if_malformed
 from dotenv import load_dotenv
 from pathlib import Path
 import os
+import re
+import ollama
 
 TASK_ROUTER = {
     "GeneratedNotes": GeneratedNotes,
@@ -15,6 +17,57 @@ TASK_ROUTER = {
     "Assessment": Assessment,
     "MultiStepResponse": MultiStepResponse,
 }
+
+DELIVERABLE_PATTERNS = {
+    "notes": re.compile(r"\b(?:study\s+)?notes?\b|\bstudy\s+guides?\b", re.IGNORECASE),
+    "flashcards": re.compile(r"\bflash\s*cards?\b", re.IGNORECASE),
+    "quiz": re.compile(
+        r"\bquiz(?:zes)?\b|\btests?\b|\bassessments?\b|"
+        r"\bquestion\s+banks?\b|\bpractice\s+exams?\b",
+        re.IGNORECASE,
+    ),
+    "explanation": re.compile(
+        r"\bexplanations?\b|\bexplain\b|\bsummaries\b|\bsummary\b",
+        re.IGNORECASE,
+    ),
+}
+REQUEST_VERB = re.compile(
+    r"\b(?:create|generate|make|write|prepare|build|produce|draft|develop|"
+    r"give\s+me|provide|need|want|would\s+like)\b",
+    re.IGNORECASE,
+)
+NEGATED_REQUEST = re.compile(
+    r"\b(?:no|not|don['’]?t|do\s+not|without|skip|avoid|exclude)"
+    r"(?:\s+\w+){0,3}\s*$",
+    re.IGNORECASE,
+)
+
+
+def is_explicit_multistep_request(prompt: str) -> bool:
+    """Recognize clear multi-deliverable prompts without relying on LLM choice."""
+    if not isinstance(prompt, str) or not REQUEST_VERB.search(prompt):
+        return False
+
+    requested = set()
+    for deliverable, pattern in DELIVERABLE_PATTERNS.items():
+        for match in pattern.finditer(prompt):
+            preceding_words = prompt[:match.start()].split()[-4:]
+            preceding = " ".join(preceding_words)
+            # "not only notes, but also flashcards" is affirmative.
+            if re.search(r"\bnot\s+only\b", preceding, re.IGNORECASE):
+                requested.add(deliverable)
+            elif not NEGATED_REQUEST.search(preceding):
+                requested.add(deliverable)
+    return len(requested) >= 2
+
+
+class _OllamaTaskRouter:
+    """Adapter consumed by generate_and_throw_if_malformed for Ollama routing."""
+
+    mode = "ollama"
+
+    def __init__(self, model: str):
+        self.llm = model
 
 ENV_PATH  = Path(__file__).resolve().parents[2]
 
@@ -52,11 +105,20 @@ class TaskRouter:
             self.router = ChatGoogleGenerativeAI(
                 model=selected_model, temperature=0, **kwargs
             ).with_structured_output(SchemaRouter)
+        elif provider == "ollama":
+            self.router = _OllamaTaskRouter(selected_model)
         else:
-            raise ValueError("provider must be 'google-groq', 'google-genai', or 'openai'")
+            raise ValueError("provider must be 'google-groq', 'google-genai', 'openai', or 'ollama'")
 
 
     def classify_and_rewrite_query(self, prompt: str):
+
+        if is_explicit_multistep_request(prompt):
+            return MultiStepResponse, SchemaRouter(
+                schema_type="MultiStepResponse",
+                rewritten_prompt=prompt.strip(),
+            )
+
         system_message = """ 
             You are a task classification assistant for an educational
             content generation application.
@@ -81,6 +143,9 @@ class TaskRouter:
                a quiz about cellular respiration".
                This rule takes priority whenever two or more deliverable types
                are explicitly requested, even when one is the primary intent.
+               Repeated deliverables do not by themselves make a multi-step
+               request: also require at least two distinct types, or a requested
+               per-topic bundle that explicitly contains multiple types.
             8. Treat an ordinary question's implied answer as part of the question,
                not as an extra explicitly requested explanation. For example,
                "What is mitosis? Make notes" requests notes only; "Explain mitosis
@@ -96,6 +161,18 @@ class TaskRouter:
                 notes and flashcards", "create flashcards plus notes", "give me
                 notes along with a quiz", and "explain the topic, then make notes
                 and flashcards". Never collapse these into a single schema.
+            12. Recognize aligned/repeated requests such as "generate two sets of
+                notes covering different topics, then make a corresponding set of
+                flashcards and a quiz for each note." Route this to
+                MultiStepResponse. Preserve the requested set count and topic
+                order in the rewritten prompt. Tell the generation stage to create
+                one study_sets entry per topic, with that topic's notes, flashcards,
+                and quiz together. Do not combine topics, swap their materials,
+                or flatten the paired results into unrelated arrays.
+            13. Treat words such as "each", "corresponding", "respectively",
+                "for every topic", and "one set per topic" as alignment constraints.
+                Keep those constraints in rewritten_prompt verbatim or in a clear
+                equivalent; never simplify them away.
 
             Additionally, you must rewrite the user prompt in the following manner.
 
@@ -126,7 +203,7 @@ def main(prompt: str = "Create flashcards about photosynthesis."):
     
     print("GOOGLE_API_KEY loaded:", bool(api_key))
 
-    selected_schema = TaskRouter().classify_and_rewrite_query(prompt)
+    selected_schema, _ = TaskRouter().classify_and_rewrite_query(prompt)
 
     print(f"Selected schema: {selected_schema.__name__}")
     

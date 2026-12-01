@@ -91,14 +91,18 @@ class CachedEmbedder:
                 )
 
                 if state["ids"]:
+
+                    """
+                    embeddings.append(state["embeddings"])
+                    """
                     
                     continue
 
-                    """
 
-                    embeddings.append(state["embeddings"])
+
+                   
                     
-                    """
+                
 
                 else:
 

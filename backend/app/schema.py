@@ -89,34 +89,25 @@ class MultipleChoiceQuestion(BaseModel):
 
 OptionText = Annotated[str, Field(min_length=50, max_length=200, description="A complete, distinct answer option between 50 and 200 characters.")]
 
-class MultipleChoice(BaseModel):
-    model_config = ConfigDict(strict = True, extra  = 'forbid')
-    question: str = Field(..., max_length=200, description="A clear question with one unambiguously correct answer. Markdown and inline LaTeX are supported.")
-    options: MultipleChoiceQuestion = Field(description="Exactly four answer options labeled A, B, C, and D.")
-    correct_answer: Literal["A","B","C","D"] = Field(description="The label of the single correct answer option.")
-    explanation: str = Field(max_length=1200, description="Explain why the correct answer is right and clarify the key misconception behind the distractors.")
+class AssessmentQuestion(BaseModel):
+    """One quiz item with a provider-friendly, non-union answer shape."""
+    model_config = ConfigDict(strict=True, extra="forbid")
 
+    question: str = Field(..., max_length=200, description="A clear question. For multiple answer items, say select all that apply.")
+    options: MultipleChoiceQuestion = Field(description="Exactly four distinct answer choices keyed A, B, C, and D.")
+    correct_answer: Literal["A", "B", "C", "D"] = Field(description="The one correct option label.")
+    multiple_correct_answers: list[Literal["A", "B", "C", "D"]] = Field(default_factory=list, max_length=3, description="For select-all-that-apply questions, include additional correct labels here. For single-answer questions, leave empty.")
+    explanation: str = Field(max_length=1200, description="Explain why the correct answer is right and clarify important misconceptions in distractors.")
 
-class MultipleSelect(BaseModel):
-    model_config = ConfigDict(strict = True, extra  = 'forbid')
-    question: str = Field(..., max_length=200, description="A question that has multiple correct answers. Make clear that the learner should select all that apply.")
-    options: list[OptionText] = Field(min_length=3, max_length=5, description="Three to five unique answer options. Each option must be 50 to 200 characters.")
-    correct_answer: list[OptionText] = Field(min_length=3, max_length=5, description="The exact option strings that are correct. Copy each correct option verbatim from options.")
-    explanation: str = Field(max_length=1200, description="Explain why the selected set is correct, including concise reasoning for the important options.")
-
-    @model_validator(mode = "after")
-    def validate_correct_answers(self):
-
-        if not set(self.correct_answer).issubset(set(self.options)):
-
-            raise ValueError("The correct answer must be in options")
-
-        if len(self.options) != len(set(self.options)):
-            raise ValueError("Options must be unique")
-
-        if len(self.correct_answer) != len(set(self.correct_answer)):
-            raise ValueError("Correct answers must be unique")
-
+    @model_validator(mode="after")
+    def validate_answers(self):
+        if set(self.options.model_dump()) != {"A", "B", "C", "D"}:
+            raise ValueError("Options must contain exactly A, B, C, and D")
+        if self.correct_answer in self.multiple_correct_answers or len(self.multiple_correct_answers) != len(set(self.multiple_correct_answers)):
+            raise ValueError("Correct answer labels must be unique")
+        option_labels = set(self.options.model_dump())
+        if any(label not in option_labels for label in [self.correct_answer, *self.multiple_correct_answers]):
+            raise ValueError("Every correct answer label must exist in options")
         return self
     
 
@@ -131,29 +122,64 @@ class FlashcardDeck(BaseModel):
 class Assessment(BaseModel):
 
     model_config = ConfigDict(strict = True, extra = 'forbid' )
-    questions: list[MultipleSelect | MultipleChoice] = Field(min_length=10, max_length=50, description="Ten to fifty questions covering the user's requested topics and difficulty. Use MultipleChoice for one correct answer and MultipleSelect for multiple correct answers.")
+    questions: list[AssessmentQuestion] = Field(min_length=10, max_length=50, description="Ten to fifty questions. Use one correct_answer label for single choice and multiple labels for select all that apply.")
+
+
+class StudySet(BaseModel):
+    """A topic-scoped group of deliverables that must remain associated."""
+    model_config = ConfigDict(strict=True, extra="forbid")
+
+    topic: str = Field(min_length=1, max_length=160, description="The topic covered by this complete study set.")
+    notes: GeneratedNotes = Field(description="Notes for this topic only.")
+    flashcards: FlashcardDeck = Field(description="Flashcards for this topic only; do not mix cards from another study set.")
+    quiz: Assessment = Field(description="A quiz for this topic only; do not mix questions from another study set.")
 
 
 class MultiStepResponse(BaseModel):
-    """A response containing only the explicitly requested combination of study deliverables."""
+    """Explicitly requested deliverables, including topic-aligned study bundles."""
     model_config = ConfigDict(strict=True, extra="forbid")
 
     generic_response: list[RichContentBlock] = Field(
         default_factory=list,
         description="Ordered rich content blocks for an explanation only when the user explicitly requested one. Leave empty when no separate explanation was requested."
     )
-    notes: GeneratedNotes | None = Field(
+    notes: list[GeneratedNotes] | None = Field(
         default=None,
-        description="Structured study notes. Populate only when the user explicitly requested notes; otherwise null."
+        min_length=1,
+        max_length=10,
+        description="One to ten structured study note documents. Populate only when the user explicitly requested notes; otherwise null."
     )
-    flashcards: FlashcardDeck | None = Field(
+    flashcards: list[FlashcardDeck] | None = Field(
         default=None,
-        description="A flashcard deck. Populate only when the user explicitly requested flashcards; otherwise null."
+        min_length=1,
+        max_length=10,
+        description="One to ten flashcard decks. Populate only when the user explicitly requested flashcards; otherwise null."
     )
-    quiz: Assessment | None = Field(
+    quiz: list[Assessment] | None = Field(
         default=None,
-        description="A practice assessment. Populate only when the user explicitly requested a quiz, test, or practice assessment; otherwise null."
+        min_length=1,
+        max_length=10,
+        description="One to ten practice assessments. Populate only when the user explicitly requested quizzes, tests, or practice assessments; otherwise null."
     )
+    study_sets: list[StudySet] = Field(
+        default_factory=list,
+        max_length=10,
+        description="Use for repeated per-topic requests such as 'for each topic generate notes, flashcards, and a quiz'. Create one item per requested topic (up to ten), keeping that topic's notes, flashcards, and quiz together and in the requested order. Leave empty unless the user asks for paired or corresponding deliverables."
+    )
+
+    @model_validator(mode="after")
+    def require_multiple_deliverables(self):
+        populated = sum(
+            (
+                bool(self.generic_response),
+                bool(self.notes),
+                bool(self.flashcards),
+                bool(self.quiz),
+            )
+        ) + (3 if self.study_sets else 0)
+        if populated < 2:
+            raise ValueError("MultiStepResponse requires at least two requested deliverables")
+        return self
 
 
 

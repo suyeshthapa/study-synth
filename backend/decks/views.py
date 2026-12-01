@@ -35,6 +35,7 @@ from .serializers import (
 )
 from .model_catalog import get_model_catalog
 from app.rag.rag_pipeline import RAGPipeline
+from app.model.model import Model
 
 logger = logging.getLogger(__name__)
 
@@ -91,28 +92,31 @@ class ChatView(APIView):
         previous_messages = conversation.messages.exclude(pk=user_message.pk).order_by(
             "created_at", "id"
         )
-        history_lines = []
+        history_messages = []
         for message in previous_messages:
             if message.role == ChatMessage.USER:
-                history_lines.append(f"User: {message.content}")
+                history_messages.append({
+                    "role": "user",
+                    "content": message.content,
+                })
             elif message.response is not None:
                 compact_response = json.dumps(
                     message.response,
                     ensure_ascii=False,
                     separators=(",", ":"),
                 )
-                history_lines.append(
-                    f"Assistant ({message.schema_type or 'Unknown'}): {compact_response}"
-                )
+                history_messages.append({
+                    "role": "assistant",
+                    "content": f"{message.schema_type or 'Unknown'}: {compact_response}",
+                })
             else:
-                history_lines.append(
-                    f"Assistant ({message.schema_type or 'Unknown'}): {message.content}"
-                )
-        history = "\n".join(history_lines)
-        if len(history) > 1000:
-            history = None
-        elif not history:
-            history = None
+                history_messages.append({
+                    "role": "assistant",
+                    "content": f"{message.schema_type or 'Unknown'}: {message.content}",
+                })
+
+        model_instance = Model(mode=values["provider"], model=values["model"])
+        model_instance.set_history(history_messages)
 
         pipeline = RAGPipeline(
             chunk_size=900,
@@ -124,18 +128,16 @@ class ChatView(APIView):
         try:
             if use_documents:
                 result = pipeline.generate_response(
-                    model=values["model"],
+                    model=model_instance,
                     dir=documents_dir,
                     user_id=request.user.pk,
                     prompt=values["prompt"],
-                    history=history,
                 )
             else:
                 result = pipeline.generate_response_for_user(
                     prompt=values["prompt"],
-                    model=values["model"],
+                    model=model_instance,
                     user_id=request.user.pk,
-                    history=history,
                 )
         except Exception:
             logger.exception("AI chat generation failed for user %s", request.user.pk)
@@ -244,16 +246,17 @@ class QuizAttemptView(APIView):
             index = int(raw_index)
             question = questions[index]
             expected = question.get("correct_answer")
+            additional_expected = question.get("multiple_correct_answers") or []
+            expected_labels = [expected, *additional_expected]
             options = question.get("options") or {}
-            is_multi = isinstance(expected, list)
+            is_multi = len(expected_labels) > 1
 
             if is_multi:
                 if not isinstance(answer, list) or any(not isinstance(item, str) for item in answer):
-                    return Response({"answers": f"Answer for question {index + 1} must be a list of options."}, status=400)
-                option_values = options if isinstance(options, list) else list(options.values())
-                if len(answer) != len(set(answer)) or any(item not in option_values for item in answer):
+                    return Response({"answers": f"Answer for question {index + 1} must be a list of option labels."}, status=400)
+                if len(answer) != len(set(answer)) or any(item not in options for item in answer):
                     return Response({"answers": f"Answer for question {index + 1} contains invalid options."}, status=400)
-                is_correct = set(answer) == set(expected)
+                is_correct = set(answer) == set(expected_labels)
                 normalized_answers[str(index)] = answer
             else:
                 if not isinstance(answer, str) or answer not in options:
@@ -266,7 +269,7 @@ class QuizAttemptView(APIView):
                 "question_index": index,
                 "is_correct": is_correct,
                 "selected_answer": answer,
-                "correct_answer": expected,
+                "correct_answer": expected_labels if is_multi else expected,
                 "explanation": question.get("explanation", ""),
             })
 
@@ -278,7 +281,7 @@ class QuizAttemptView(APIView):
                     "question_index": index,
                     "is_correct": False,
                     "selected_answer": None,
-                    "correct_answer": question.get("correct_answer"),
+                    "correct_answer": [question.get("correct_answer"), *(question.get("multiple_correct_answers") or [])] if question.get("multiple_correct_answers") else question.get("correct_answer"),
                     "explanation": question.get("explanation", ""),
                 })
         outcomes.sort(key=lambda item: item["question_index"])

@@ -45,7 +45,7 @@ def _invoke_ollama(
 
     system_message = kwargs.pop("system_message", None)
     options = {
-        "num_predict": 2000,
+        "num_predict": 8000,
         "num_ctx": 8192,
         "temperature": 0.2,
         "top_p": 0.9,
@@ -58,6 +58,7 @@ def _invoke_ollama(
     messages = []
     if system_message:
         messages.append({"role": "system", "content": system_message})
+        
     messages.append({"role": "user", "content": message})
 
     return ollama.chat(

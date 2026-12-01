@@ -68,9 +68,18 @@ class GenerateRequestSerializer(serializers.Serializer):
         choices=[("google-groq", "Groq"), ("google-genai", "Google Gemini"), ("openai", "OpenAI")],
         default="google-groq",
     )
-    model = serializers.CharField(max_length=100, default="gemini-3.8-flash")
+    model = serializers.CharField(max_length=100, required=False)
 
     def validate(self, attrs):
+        # Resolve defaults as a provider/model pair. A Gemini default paired
+        # with the default Groq provider made otherwise valid chat requests fail
+        # model validation before the Django view could invoke the RAG pipeline.
+        provider_defaults = {
+            "google-groq": "openai/gpt-oss-120b",
+            "google-genai": "gemini-3.1-flash-lite",
+            "openai": "gpt-4o-mini",
+        }
+        attrs.setdefault("model", provider_defaults[attrs["provider"]])
         if not is_supported_model(attrs["provider"], attrs["model"]):
             raise serializers.ValidationError({
                 "model": "Choose a model supported by the selected provider and structured output pipeline."

@@ -10,6 +10,7 @@ from ..schema import (
     GeneratedNotes,
     GenericResponse,
     Assessment,
+    MultiStepResponse,
     requires_context,
 )
 from .Chunk import Chunk, chunk_text
@@ -113,7 +114,6 @@ class RAGPipeline:
         model: str | Model,
         prompt: str,
         schema_type: type[BaseModel],
-        history: str | None = None,
     ):
 
         model_instance = (
@@ -122,7 +122,7 @@ class RAGPipeline:
                     else model
                 )
         
-        return model_instance.chat(prompt, context, schema_type, history=history)
+        return model_instance.chat(prompt, context, schema_type)
 
 
     def generate_response_for_user(
@@ -132,8 +132,7 @@ class RAGPipeline:
         user_id: int,
         document_id: str | None = None,
         source_context: str | None = None,
-        history: str | None = None,
-    ) -> GeneratedNotes | FlashcardDeck | GenericResponse | Assessment:
+    ) -> GeneratedNotes | FlashcardDeck | GenericResponse | Assessment | MultiStepResponse:
         """Route a user's prompt and generate its schema-validated response.
 
         Topic-only requests can be generated without initializing ChromaDB or
@@ -142,7 +141,7 @@ class RAGPipeline:
         """
         schema_type, response_content = TaskRouter(
             provider=self.model_mode,
-            model=model if isinstance(model, str) else None,
+            model=model if isinstance(model, str) else getattr(model, "model_name", None),
         ).classify_and_rewrite_query(prompt)
 
         context = source_context
@@ -154,7 +153,7 @@ class RAGPipeline:
             context = "\n\n".join(chunk.text for chunk in retrieved_chunks)
 
         return self._response_impl(
-            context, model, response_content.rewritten_prompt, schema_type, history
+            context, model, response_content.rewritten_prompt, schema_type
         )
 
 
@@ -164,15 +163,13 @@ class RAGPipeline:
         model: str | Model,
         user_id: int,
         document_id: str,
-        history: str | None = None,
-    ) -> GeneratedNotes | FlashcardDeck | GenericResponse | Assessment:
+    ) -> GeneratedNotes | FlashcardDeck | GenericResponse | Assessment | MultiStepResponse:
 
         return self.generate_response_for_user(
             prompt=prompt,
             model=model,
             user_id=user_id,
             document_id=document_id,
-            history=history,
         )
 
         
@@ -183,7 +180,6 @@ class RAGPipeline:
         dir: str | Path,
         user_id: int,
         prompt: str,
-        history: str | None = None,
     ):
 
         chunks: list[sim_scores] = []
@@ -192,7 +188,7 @@ class RAGPipeline:
 
         schema_type, response_content = TaskRouter(
             provider=self.model_mode,
-            model=model if isinstance(model, str) else None,
+            model=model if isinstance(model, str) else getattr(model, "model_name", None),
         ).classify_and_rewrite_query(prompt)
 
 
@@ -217,7 +213,7 @@ class RAGPipeline:
 
 
         return self._response_impl(
-            context, model, response_content.rewritten_prompt, schema_type, history
+            context, model, response_content.rewritten_prompt, schema_type
         )
 
         

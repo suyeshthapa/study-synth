@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
@@ -12,6 +12,17 @@ const suggestions = [
   "Make flashcards from the key ideas in linear algebra.",
 ];
 
+const fallbackProviderModels = {
+  "google-groq": [
+    "openai/gpt-oss-120b",
+    "openai/gpt-oss-20b",
+    "qwen/qwen3.8-27b",
+  ].map((id) => ({ id, name: id })),
+  openai: ["gpt-4o", "gpt-4o-mini", "gpt-4.1", "gpt-4.1-mini", "o3-mini"]
+    .map((id) => ({ id, name: id })),
+  "google-genai": [{ id: "gemini-3.1-flash-lite", name: "gemini-3.1-flash-lite" }],
+};
+
 const markdownComponents = {
   h1: ({ children }) => <h1 className="mb-3 mt-5 text-xl font-semibold text-slate-900">{children}</h1>,
   h2: ({ children }) => <h2 className="mb-3 mt-5 text-lg font-semibold text-slate-900">{children}</h2>,
@@ -23,6 +34,7 @@ const markdownComponents = {
   blockquote: ({ children }) => <blockquote className="my-3 border-l-4 border-indigo-200 pl-4 text-slate-600">{children}</blockquote>,
   a: ({ children, href }) => <a href={href} target="_blank" rel="noreferrer" className="font-medium text-indigo-700 underline decoration-indigo-300 underline-offset-2">{children}</a>,
   hr: () => <hr className="my-4 border-slate-200" />,
+  del: ({ children }) => <span className="inline-flex flex-wrap items-baseline gap-1 rounded bg-amber-50 px-1.5 py-0.5 text-amber-900"><span className="text-[10px] font-bold uppercase tracking-wide text-amber-700">Removed</span><span>{children}</span></span>,
   pre: ({ children }) => <pre className="my-4 overflow-x-auto rounded-xl bg-slate-950 p-4 text-sm leading-6 text-slate-100">{children}</pre>,
   code: ({ children, className }) => {
     const isBlock = /language-/.test(className ?? "");
@@ -90,10 +102,6 @@ function InteractiveFlashcards({ response, onSave }) {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [revealed, setRevealed] = useState(false);
   const cards = response.cards ?? [];
-  useEffect(() => {
-    setCurrentIndex(0);
-    setRevealed(false);
-  }, [response]);
   if (cards.length === 0) return <p className="text-sm text-slate-500">No cards generated.</p>;
   const card = cards[currentIndex];
   return (
@@ -101,7 +109,7 @@ function InteractiveFlashcards({ response, onSave }) {
       <div className="flex items-center justify-between">
         <div>
           <h2 className="text-xl font-semibold text-slate-900">{response.title}</h2>
-          <p className="mt-1 text-sm text-slate-500">{cards.length} cards · Card {currentIndex + 1} of {cards.length}</p>
+          <p className="mt-1 text-sm text-slate-500">{cards.length} cards | Card {currentIndex + 1} of {cards.length}</p>
         </div>
         {onSave && (
           <button type="button" onClick={() => onSave(response)} className="rounded-lg bg-indigo-50 px-3 py-1.5 text-xs font-semibold text-indigo-700 hover:bg-indigo-100 transition">
@@ -128,11 +136,11 @@ function InteractiveFlashcards({ response, onSave }) {
       </div>
       <div className="flex items-center justify-center gap-3">
         <button type="button" disabled={currentIndex === 0} onClick={() => { setCurrentIndex((i) => i - 1); setRevealed(false); }} className="rounded-xl border border-slate-200 px-4 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50 disabled:opacity-40">
-          ← Previous
+          Previous
         </button>
         <span className="text-xs text-slate-400">{currentIndex + 1} / {cards.length}</span>
         <button type="button" disabled={currentIndex === cards.length - 1} onClick={() => { setCurrentIndex((i) => i + 1); setRevealed(false); }} className="rounded-xl border border-slate-200 px-4 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50 disabled:opacity-40">
-          Next →
+          Next
         </button>
       </div>
     </div>
@@ -170,64 +178,133 @@ function NotesContent({ response, onSave }) {
 }
 
 function AssessmentContent({ response, onSave }) {
+  const quizId = useId();
+  const questions = response.questions ?? [];
+  const [answers, setAnswers] = useState({});
+  const [submitted, setSubmitted] = useState(false);
+
+  const getQuestionData = (question) => {
+    const multiSelect = (question.multiple_correct_answers ?? []).length > 0;
+    const rawOptions = question.options ?? {};
+    const options = Array.isArray(rawOptions)
+      ? rawOptions.map((text, index) => ({ label: String.fromCharCode(65 + index), text }))
+      : Object.entries(rawOptions).map(([label, text]) => ({ label, text }));
+    return { multiSelect, options, expected: [question.correct_answer, ...(question.multiple_correct_answers ?? [])] };
+  };
+
+  const answeredCount = questions.filter((_, index) => {
+    const answer = answers[index];
+    return Array.isArray(answer) ? answer.length > 0 : Boolean(answer);
+  }).length;
+  const correctCount = questions.reduce((count, question, index) => {
+    const { multiSelect, expected } = getQuestionData(question);
+    const answer = answers[index];
+    const correct = multiSelect
+      ? Array.isArray(answer) && answer.length === expected.length && expected.every((label) => answer.includes(label))
+      : answer === expected[0];
+    return count + Number(correct);
+  }, 0);
+
   return (
     <div className="space-y-5">
       <div className="flex items-center justify-between">
         <div>
           <h2 className="text-xl font-semibold text-slate-900">Practice assessment</h2>
-          <p className="mt-1 text-sm text-slate-500">{response.questions?.length ?? 0} questions</p>
+          <p className="mt-1 text-sm text-slate-500">{questions.length} questions</p>
         </div>
-        {onSave && (
-          <button type="button" onClick={() => onSave(response)} className="rounded-lg bg-violet-50 px-3 py-1.5 text-xs font-semibold text-violet-700 hover:bg-violet-100 transition">
-            Save quiz
-          </button>
-        )}
+        {onSave && <button type="button" onClick={() => onSave(response)} className="rounded-lg bg-violet-50 px-3 py-1.5 text-xs font-semibold text-violet-700 transition hover:bg-violet-100">Save quiz</button>}
       </div>
-      {(response.questions ?? []).map((question, index) => {
-        const multiSelect = Array.isArray(question.correct_answer);
-        const options = multiSelect
-          ? question.options.map((option, optionIndex) => ({ label: String.fromCharCode(65 + optionIndex), text: option }))
-          : Object.entries(question.options ?? {}).map(([label, text]) => ({ label, text }));
-        return (
-          <section key={`question-${index}`} className="rounded-xl border border-slate-200 bg-white p-4">
-            <p className="text-xs font-semibold uppercase tracking-wide text-indigo-600">Question {index + 1} · {multiSelect ? "Select all that apply" : "Multiple choice"}</p>
-            <div className="mt-2 font-medium text-slate-900"><MarkdownContent>{question.question}</MarkdownContent></div>
-            <div className="mt-3 space-y-2">
-              {options.map((option) => (
-                <div key={option.label} className="flex gap-3 rounded-lg bg-slate-50 px-3 py-2 text-sm">
-                  <span className="font-semibold text-indigo-700">{option.label}.</span>
-                  <div className="min-w-0"><MarkdownContent>{option.text}</MarkdownContent></div>
-                </div>
-              ))}
-            </div>
-            <details className="mt-3 text-sm">
-              <summary className="cursor-pointer font-medium text-indigo-700">Show answer</summary>
-              <p className="mt-2 text-slate-600">{multiSelect ? question.correct_answer.join(" · ") : question.correct_answer}</p>
-            </details>
-          </section>
-        );
-      })}
+
+      {submitted && <div role="status" aria-live="polite" className="rounded-xl border border-indigo-200 bg-indigo-50 p-4 font-semibold text-indigo-950">Score: {correctCount} / {questions.length} correct ({questions.length ? Math.round(correctCount / questions.length * 100) : 0}%)</div>}
+
+      <form onSubmit={(event) => { event.preventDefault(); setSubmitted(true); }} className="space-y-4">
+        {questions.map((question, index) => {
+          const { expected, multiSelect, options } = getQuestionData(question);
+          const answer = answers[index];
+          const isCorrect = multiSelect
+            ? Array.isArray(answer) && answer.length === expected.length && expected.every((label) => answer.includes(label))
+            : answer === expected[0];
+          return (
+            <section key={`question-${index}`} className="rounded-xl border border-slate-200 bg-white p-4">
+              <p className="text-xs font-semibold uppercase tracking-wide text-indigo-600">Question {index + 1} · {multiSelect ? "Select all that apply" : "Choose one answer"}</p>
+              <div className="mt-2 font-medium text-slate-900"><MarkdownContent>{question.question}</MarkdownContent></div>
+              <div className="mt-3 space-y-2">
+                {options.map((option) => {
+                  const checked = multiSelect ? (answer ?? []).includes(option.label) : answer === option.label;
+                  const correctOption = submitted && expected.includes(option.label);
+                  return (
+                    <label key={option.label} className={`flex cursor-pointer items-start gap-3 rounded-lg border px-3 py-2 text-sm ${correctOption ? "border-emerald-300 bg-emerald-50" : checked ? "border-indigo-300 bg-indigo-50" : "border-slate-200 bg-slate-50 hover:bg-slate-100"}`}>
+                      <input type={multiSelect ? "checkbox" : "radio"} name={`${quizId}-question-${index}`} value={option.label} disabled={submitted} checked={checked} onChange={() => setAnswers((previous) => {
+                        if (!multiSelect) return { ...previous, [index]: option.label };
+                        const selected = previous[index] ?? [];
+                        return { ...previous, [index]: selected.includes(option.label) ? selected.filter((label) => label !== option.label) : [...selected, option.label] };
+                      })} className="mt-1 accent-indigo-600 focus-visible:outline-2 focus-visible:outline-indigo-600" />
+                      <span className="font-semibold text-indigo-700">{option.label}.</span>
+                      <div className="min-w-0 text-slate-800"><MarkdownContent>{option.text}</MarkdownContent></div>
+                    </label>
+                  );
+                })}
+              </div>
+              {submitted && <div className={`mt-3 rounded-lg p-3 text-sm ${isCorrect ? "bg-emerald-50 text-emerald-800" : "bg-amber-50 text-amber-900"}`}>
+                <p className="font-semibold">{isCorrect ? "Correct" : `Incorrect. Correct answer: ${expected.join(", ")}`}</p>
+                {question.explanation && <div className="mt-2 leading-6"><MarkdownContent>{question.explanation}</MarkdownContent></div>}
+              </div>}
+            </section>
+          );
+        })}
+        {!submitted
+          ? <button type="submit" disabled={answeredCount !== questions.length || questions.length === 0} className="rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-50">Submit quiz ({answeredCount}/{questions.length} answered)</button>
+          : <button type="button" onClick={() => { setAnswers({}); setSubmitted(false); }} className="rounded-xl border border-indigo-200 px-5 py-2.5 text-sm font-semibold text-indigo-700 hover:bg-indigo-50">Retake quiz</button>}
+      </form>
     </div>
   );
+}
+function normalizeMultiStepResponse(value) {
+  const response = value && typeof value === "object" && !Array.isArray(value) ? value : {};
+  const isObject = (item) => item && typeof item === "object" && !Array.isArray(item);
+  const asList = (item) => item == null ? [] : Array.isArray(item) ? item : [item];
+  const notes = asList(response.notes);
+  const flashcards = asList(response.flashcards);
+  const quiz = asList(response.quiz);
+  const studySets = Array.isArray(response.study_sets) ? response.study_sets : [];
+  return {
+    generic_response: Array.isArray(response.generic_response) ? response.generic_response : [],
+    notes: notes.filter((item) => isObject(item) && Array.isArray(item.sections)),
+    flashcards: flashcards.filter((item) => isObject(item) && Array.isArray(item.cards)),
+    quiz: quiz.filter((item) => isObject(item) && Array.isArray(item.questions)),
+    study_sets: studySets.filter((item) => isObject(item) && isObject(item.notes) && isObject(item.flashcards) && isObject(item.quiz)),
+    invalidFields: [
+      ...(notes.some((item) => !isObject(item) || !Array.isArray(item.sections)) ? ["notes"] : []),
+      ...(flashcards.some((item) => !isObject(item) || !Array.isArray(item.cards)) ? ["flashcards"] : []),
+      ...(quiz.some((item) => !isObject(item) || !Array.isArray(item.questions)) ? ["quiz"] : []),
+      ...(response.generic_response !== undefined && !Array.isArray(response.generic_response) ? ["generic_response"] : []),
+      ...(studySets.some((item) => !isObject(item) || !isObject(item.notes) || !isObject(item.flashcards) || !isObject(item.quiz)) ? ["study_sets"] : []),
+    ],
+  };
 }
 
 function MultiStepContent({ response, onSaveNotes, onSaveQuiz, onSaveFlashcards }) {
   const [activeTab, setActiveTab] = useState("");
+  const normalized = normalizeMultiStepResponse(response);
   const tabs = [
-    ...(response.generic_response?.length ? [{ key: "explanation", label: "Explanation" }] : []),
-    ...(response.notes?.sections?.length ? [{ key: "notes", label: "Notes" }] : []),
-    ...(response.flashcards?.cards?.length ? [{ key: "flashcards", label: "Flashcards" }] : []),
-    ...(response.quiz?.questions?.length ? [{ key: "quiz", label: "Quiz" }] : []),
+    ...(normalized.generic_response.length ? [{ key: "explanation", label: "Explanation" }] : []),
+    ...(normalized.notes.length ? [{ key: "notes", label: `Notes (${normalized.notes.length})` }] : []),
+    ...(normalized.flashcards.length ? [{ key: "flashcards", label: `Flashcards (${normalized.flashcards.length})` }] : []),
+    ...(normalized.quiz.length ? [{ key: "quiz", label: `Quizzes (${normalized.quiz.length})` }] : []),
+    ...(normalized.study_sets.length ? [{ key: "study_sets", label: `Study sets (${normalized.study_sets.length})` }] : []),
   ];
-  const availableTabKeys = tabs.map((tab) => tab.key).join("|");
-  useEffect(() => {
-    if (!tabs.some((tab) => tab.key === activeTab)) {
-      setActiveTab(tabs[0]?.key ?? "");
-    }
-  }, [availableTabKeys, activeTab]);
+  const selectedTab = tabs.some((tab) => tab.key === activeTab) ? activeTab : tabs[0]?.key ?? "";
 
   if (tabs.length === 0) {
-    return <p className="text-sm text-slate-500">No requested study materials were generated.</p>;
+    return (
+      <div className="space-y-2 text-sm text-slate-600">
+        {normalized.invalidFields.length > 0 ? (
+          <p role="status">The response did not include usable content for: {normalized.invalidFields.join(", ")}.</p>
+        ) : (
+          <p role="status">No deliverables were included in the response. Empty or null fields mean the item was not provided; they do not confirm whether it was requested or whether generation failed.</p>
+        )}
+      </div>
+    );
   }
 
   return (
@@ -239,7 +316,7 @@ function MultiStepContent({ response, onSaveNotes, onSaveQuiz, onSaveFlashcards 
             type="button"
             onClick={() => setActiveTab(tab.key)}
             className={`flex-1 rounded-lg px-3 py-2 text-xs font-semibold transition ${
-              activeTab === tab.key
+            selectedTab === tab.key
                 ? "bg-white text-indigo-700 shadow-sm"
                 : "text-slate-500 hover:text-slate-700"
             }`}
@@ -248,18 +325,41 @@ function MultiStepContent({ response, onSaveNotes, onSaveQuiz, onSaveFlashcards 
           </button>
         ))}
       </div>
-      {activeTab === "explanation" && (
-        <RichContent blocks={response.generic_response} />
+      {selectedTab === "explanation" && (
+        <RichContent blocks={normalized.generic_response} />
       )}
-      {activeTab === "notes" && response.notes && (
-        <NotesContent response={response.notes} onSave={onSaveNotes} />
+      {selectedTab === "notes" && normalized.notes.length > 0 && (
+        <div className="space-y-5">{normalized.notes.map((item, index) => <section key={`notes-${index}`} className="space-y-3"><h3 className="text-base font-semibold text-slate-900">{item.title || `Notes ${index + 1}`}</h3><NotesContent response={item} onSave={onSaveNotes} /></section>)}</div>
       )}
-      {activeTab === "flashcards" && response.flashcards && (
-        <InteractiveFlashcards response={response.flashcards} onSave={onSaveFlashcards} />
+      {selectedTab === "flashcards" && normalized.flashcards.length > 0 && (
+        <div className="space-y-5">{normalized.flashcards.map((item, index) => <InteractiveFlashcards key={`flashcards-${index}`} response={item} onSave={onSaveFlashcards} />)}</div>
       )}
-      {activeTab === "quiz" && response.quiz && (
-        <AssessmentContent response={response.quiz} onSave={onSaveQuiz} />
+      {selectedTab === "quiz" && normalized.quiz.length > 0 && (
+        <div className="space-y-5">{normalized.quiz.map((item, index) => <AssessmentContent key={`quiz-${index}`} response={item} onSave={onSaveQuiz} />)}</div>
       )}
+      {selectedTab === "study_sets" && normalized.study_sets.length > 0 && (
+        <div className="space-y-6">
+          {normalized.study_sets.map((studySet, index) => (
+            <section key={`study-set-${index}`} className="space-y-4 rounded-2xl border border-indigo-100 bg-indigo-50/40 p-4">
+              <h3 className="text-lg font-semibold text-slate-900">{studySet.topic || `Study set ${index + 1}`}</h3>
+              <div className="space-y-4 rounded-xl bg-white p-4">
+                <h4 className="font-semibold text-slate-800">Notes</h4>
+                <NotesContent response={studySet.notes} onSave={onSaveNotes} />
+              </div>
+              <div className="space-y-4 rounded-xl bg-white p-4">
+                <h4 className="font-semibold text-slate-800">Flashcards</h4>
+                <InteractiveFlashcards response={studySet.flashcards} onSave={onSaveFlashcards} />
+              </div>
+              <div className="space-y-4 rounded-xl bg-white p-4">
+                <h4 className="font-semibold text-slate-800">Quiz</h4>
+                <AssessmentContent response={studySet.quiz} onSave={onSaveQuiz} />
+              </div>
+            </section>
+          ))}
+        </div>
+      )}
+      {normalized.invalidFields.includes("generic_response") && <p role="status" className="text-xs text-amber-700">The explanation field has an invalid response shape.</p>}
+      {normalized.invalidFields.length > 0 && <p role="status" className="text-xs text-amber-700">Some fields were populated but have an invalid response shape: {normalized.invalidFields.join(", ")}.</p>}
     </div>
   );
 }
@@ -311,6 +411,7 @@ export default function ChatPage() {
   const [provider, setProvider] = useState("google-groq");
   const [model, setModel] = useState("");
   const [documents, setDocuments] = useState([]);
+  const [pendingFiles, setPendingFiles] = useState([]);
   const [useDocuments, setUseDocuments] = useState(false);
   const [uploading, setUploading] = useState(false);
   const fileInputRef = useRef(null);
@@ -327,7 +428,10 @@ export default function ChatPage() {
   const inputRef = useRef(null);
 
   const availableProviders = useMemo(
-    () => catalog.filter((item) => item.configured && item.models?.length),
+    () => catalog.map((item) => ({
+      ...item,
+      models: item.models?.length ? item.models : (fallbackProviderModels[item.provider] ?? []),
+    })).filter((item) => item.models.length),
     [catalog]
   );
   const selectedProvider = availableProviders.find((item) => item.provider === provider);
@@ -348,13 +452,14 @@ export default function ChatPage() {
         const providers = catalogResult.value.data?.providers ?? [];
         setCatalog(providers);
         const first =
-          providers.find((item) => item.provider === "google-groq" && item.configured && item.models?.length) ??
-          providers.find((item) => item.configured && item.models?.length);
+          providers.find((item) => item.provider === "google-groq") ??
+          providers.find((item) => item.provider === "openai") ??
+          providers.find((item) => item.provider === "google-genai");
         if (first) {
           setProvider(first.provider);
-          setModel(first.models[0].id);
+          setModel("");
         } else {
-          setCatalogError("No supported AI models are available. Configure a Gemini or Groq API key on the backend.");
+          setCatalogError("No supported AI providers are available.");
         }
       } else {
         setCatalogError("Couldn't load available AI models. Please refresh the page.");
@@ -385,7 +490,7 @@ export default function ChatPage() {
   const handleProviderChange = (event) => {
     const nextProvider = availableProviders.find((item) => item.provider === event.target.value);
     setProvider(nextProvider?.provider ?? "");
-    setModel(nextProvider?.models?.[0]?.id ?? "");
+    setModel("");
   };
 
   const loadConversation = async (convId) => {
@@ -414,6 +519,8 @@ export default function ChatPage() {
 
   const deleteConversation = async (convId, e) => {
     e.stopPropagation();
+    const conversation = conversations.find((item) => item.id === convId);
+    if (!window.confirm(`Delete "${conversation?.title || "New chat"}"? This cannot be undone.`)) return;
     try {
       await api.delete(`/conversations/${convId}/`);
       setConversations((prev) => prev.filter((c) => c.id !== convId));
@@ -496,16 +603,32 @@ export default function ChatPage() {
   };
 
   const handleFileUpload = async (event) => {
-    const file = event.target.files?.[0];
-    if (!file) return;
+    const selectedFiles = Array.from(event.target.files ?? []);
+    if (!selectedFiles.length) return;
+    if (selectedFiles.length > 8) {
+      setError("Select up to 8 files per upload.");
+      event.target.value = "";
+      return;
+    }
+    const remaining = Math.max(0, 20 - documents.length);
+    if (!remaining || selectedFiles.length > remaining) {
+      setError(remaining
+        ? `You can add ${remaining} more file${remaining === 1 ? "" : "s"} (20 total maximum).`
+        : "You have reached the 20-file limit.");
+      event.target.value = "";
+      return;
+    }
     setUploading(true);
     setError("");
+    setPendingFiles(selectedFiles);
     try {
-      const formData = new FormData();
-      formData.append("file", file);
-      await api.post("/documents/", formData, {
-        headers: { "Content-Type": "multipart/form-data" },
-      });
+      for (const file of selectedFiles) {
+        const formData = new FormData();
+        formData.append("file", file);
+        await api.post("/documents/", formData, {
+          headers: { "Content-Type": "multipart/form-data" },
+        });
+      }
       const docsRes = await api.get("/documents/");
       setDocuments(Array.isArray(docsRes.data) ? docsRes.data : []);
       setUseDocuments(true);
@@ -513,12 +636,18 @@ export default function ChatPage() {
       setError(getErrorMessage(uploadError));
     } finally {
       setUploading(false);
+      setPendingFiles([]);
       event.target.value = "";
     }
   };
 
   const streamResponse = async (schemaType, fullResponse) => {
     const msgId = `stream-${Date.now()}`;
+    if (schemaType === "MultiStepResponse") {
+      const initial = normalizeMultiStepResponse(fullResponse);
+      setMessages((current) => [...current, { id: msgId, role: "assistant", schemaType, response: fullResponse }]);
+      return;
+    }
     const initial =
       schemaType === "GenericResponse"
         ? { ...fullResponse, txt: "", content_blocks: [] }
@@ -579,8 +708,8 @@ export default function ChatPage() {
     setMessages((current) => [...current, { role: "user", content: cleanPrompt }]);
     setPrompt("");
     setBusy(true);
-    setStatusText("Thinking through your request…");
-    const statusTimer = window.setTimeout(() => setStatusText("Generating your response…"), 1100);
+    setStatusText("Thinking through your request...");
+    const statusTimer = window.setTimeout(() => setStatusText("Generating your response..."), 1100);
 
     try {
       const response = await api.post(
@@ -612,7 +741,7 @@ export default function ChatPage() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#f7f8fc] text-slate-900">
+    <div className="flex h-screen flex-col overflow-hidden bg-[#f7f8fc] text-slate-900">
       <header className="sticky top-0 z-10 border-b border-slate-200/80 bg-white/90 backdrop-blur">
         <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-4 px-5 py-3.5">
           <div className="flex items-center gap-3">
@@ -642,13 +771,13 @@ export default function ChatPage() {
               Notes
             </Link>
             <Link to="/" className="rounded-lg px-3 py-2 font-medium text-slate-600 transition hover:bg-slate-100 hover:text-slate-900">
-              My decks <span aria-hidden="true">→</span>
+              My decks
             </Link>
           </nav>
         </div>
       </header>
 
-      <div className="mx-auto flex w-full max-w-7xl flex-1 gap-4 px-4 pb-5 pt-4 sm:px-6">
+      <div className="mx-auto flex min-h-0 w-full max-w-7xl flex-1 gap-4 overflow-hidden px-4 pb-5 pt-4 sm:px-6">
         {sidebarOpen && (
           <aside className="hidden w-64 shrink-0 flex-col rounded-2xl border border-slate-200 bg-white p-3 shadow-sm md:flex">
             <button
@@ -676,14 +805,7 @@ export default function ChatPage() {
                     }`}
                   >
                     <span className="truncate">{conv.title || "New chat"}</span>
-                    <button
-                      type="button"
-                      onClick={(e) => deleteConversation(conv.id, e)}
-                      className="ml-2 text-xs text-slate-400 opacity-0 hover:text-red-600 group-hover:opacity-100"
-                      title="Delete chat"
-                    >
-                      ×
-                    </button>
+                    <button type="button" onClick={(e) => deleteConversation(conv.id, e)} aria-label={`Delete conversation ${conv.title || "New chat"}`} className="ml-2 rounded-lg border border-transparent px-2 py-1 text-xs font-semibold text-slate-500 hover:border-rose-200 hover:bg-rose-50 hover:text-rose-700 focus-visible:outline-2 focus-visible:outline-rose-600" title="Delete chat">Delete</button>
                   </div>
                 ))
               )}
@@ -691,8 +813,8 @@ export default function ChatPage() {
           </aside>
         )}
 
-      <main className="flex min-w-0 flex-1 flex-col">
-        <section className="mb-5 flex flex-col gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between">
+      <main className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden">
+        <section className="mb-5 flex shrink-0 flex-col gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.16em] text-indigo-600">Study assistant</p>
             <h1 className="mt-1 text-xl font-semibold tracking-tight">What are we learning today?</h1>
@@ -707,6 +829,7 @@ export default function ChatPage() {
             <label className="text-xs font-medium text-slate-500">
               Model
               <select value={model} onChange={(event) => setModel(event.target.value)} disabled={catalogLoading || !availableModels.length || busy} className="mt-1 block w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-800 outline-none transition focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 disabled:bg-slate-50">
+                <option value="">Choose a model</option>
                 {availableModels.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}
               </select>
             </label>
@@ -716,20 +839,20 @@ export default function ChatPage() {
         {catalogError && (
           <div role="alert" className="mb-4 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">{catalogError}</div>
         )}
-        {availableProviders.length > 0 && selectedProvider?.error && (
+        {availableProviders.length > 0 && selectedProvider?.error && provider !== "google-groq" && (
           <div className="mb-4 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">{selectedProvider.error}</div>
         )}
 
-        <section ref={transcriptRef} aria-live="polite" className="min-h-[420px] space-y-6 rounded-2xl border border-slate-200 bg-white px-4 py-6 shadow-sm sm:px-7">
+        <section ref={transcriptRef} aria-live="polite" className="min-h-0 flex-1 space-y-6 overflow-y-auto rounded-2xl border border-slate-200 bg-white px-4 py-6 shadow-sm sm:px-7">
           {messages.length === 0 ? (
             <div className="mx-auto flex min-h-[420px] max-w-2xl flex-col items-center justify-center text-center">
-              <div className="grid h-14 w-14 place-items-center rounded-2xl bg-indigo-50 text-2xl text-indigo-600">✦</div>
+              <div className="grid h-14 w-14 place-items-center rounded-2xl bg-indigo-50 text-2xl font-semibold text-indigo-600">S</div>
               <h2 className="mt-5 text-2xl font-semibold tracking-tight">A clearer way to study.</h2>
               <p className="mt-2 max-w-lg text-sm leading-6 text-slate-500">Ask a question, create structured notes, or generate flashcards. Your request is routed through the same study pipeline used by your decks.</p>
               <div className="mt-7 grid w-full gap-2 text-left sm:grid-cols-3">
                 {suggestions.map((suggestion) => (
                   <button key={suggestion} type="button" onClick={() => { setPrompt(suggestion); inputRef.current?.focus(); }} className="rounded-xl border border-slate-200 p-3 text-sm leading-5 text-slate-600 transition hover:border-indigo-200 hover:bg-indigo-50/60 hover:text-slate-900">
-                    {suggestion}<span className="mt-2 block text-indigo-500">↗</span>
+                    {suggestion}
                   </button>
                 ))}
               </div>
@@ -757,7 +880,7 @@ export default function ChatPage() {
           {error && <p role="alert" className="ml-11 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{error}</p>}
         </section>
 
-        <form onSubmit={sendMessage} className="mt-4 rounded-2xl border border-slate-200 bg-white p-3 shadow-lg shadow-slate-200/40">
+        <form onSubmit={sendMessage} className="mt-4 shrink-0 rounded-2xl border border-slate-200 bg-white p-3 shadow-lg shadow-slate-200/40">
           <textarea
             ref={inputRef}
             value={prompt}
@@ -770,7 +893,7 @@ export default function ChatPage() {
             }}
             maxLength={5000}
             rows={2}
-            placeholder="Message Study Synth…"
+            placeholder="Message Study Synth..."
             disabled={busy || !provider || !model}
             className="max-h-40 min-h-[56px] w-full resize-y border-0 bg-transparent px-2 py-2 text-sm leading-6 text-slate-800 outline-none placeholder:text-slate-400 focus:ring-0 disabled:opacity-60"
           />
@@ -784,6 +907,7 @@ export default function ChatPage() {
                 ref={fileInputRef}
                 type="file"
                 onChange={handleFileUpload}
+                multiple
                 className="hidden"
                 accept=".pdf,.txt,.md,.docx"
               />
@@ -793,16 +917,30 @@ export default function ChatPage() {
                 disabled={busy || uploading}
                 className="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-700 transition hover:bg-slate-100 disabled:opacity-50"
               >
-                {uploading ? "Uploading…" : "+ Upload file"}
+                {uploading ? "Uploading..." : "Upload files"}
               </button>
             </div>
             <div className="flex items-center justify-between gap-3 sm:justify-end">
-              <span className="text-xs text-slate-400">Enter to send · Shift + Enter for a new line</span>
+              <span className="text-xs text-slate-400">Enter to send. Shift + Enter for a new line.</span>
               <button type="submit" disabled={busy || !prompt.trim() || !provider || !model || catalogLoading} className="rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-40">
-                {busy ? "Working…" : "Send ↑"}
+                {busy ? "Working..." : "Send"}
               </button>
             </div>
           </div>
+          {(pendingFiles.length > 0 || documents.length > 0) && (
+            <div className="mt-3 flex gap-2 overflow-x-auto border-t border-slate-100 pt-3" aria-label="Uploaded file previews">
+              {(pendingFiles.length ? pendingFiles : documents).map((file, index) => {
+                const name = file.name ?? file.original_name ?? file.filename ?? "Uploaded file";
+                return (
+                  <div key={`${name}-${index}`} className="flex w-44 shrink-0 items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 p-2">
+                    <div aria-hidden="true" className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-indigo-100 text-[10px] font-bold uppercase text-indigo-700">{name.split(".").pop()?.slice(0, 5) || "FILE"}</div>
+                    <span className="truncate text-xs text-slate-700" title={name}>{name}</span>
+                  </div>
+                );
+              })}
+              <span className="self-center whitespace-nowrap text-xs text-slate-400">{documents.length}/20 files</span>
+            </div>
+          )}
         </form>
         <p className="pb-1 pt-3 text-center text-xs text-slate-400">AI responses can contain mistakes. Review important information.</p>
       </main>

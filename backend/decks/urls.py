@@ -2,6 +2,7 @@ from rest_framework.routers import DefaultRouter
 from rest_framework import viewsets
 from rest_framework.parsers import FormParser, MultiPartParser
 from rest_framework.permissions import IsAuthenticated
+from rest_framework.exceptions import ValidationError
 
 from .models import Document
 from .serializers import DocumentSerializer
@@ -29,6 +30,8 @@ class DocumentViewSet(viewsets.ModelViewSet):
         return Document.objects.filter(owner=self.request.user)
 
     def perform_create(self, serializer):
+        if Document.objects.filter(owner=self.request.user).count() >= 20:
+            raise ValidationError({"file": "You can upload up to 20 source files."})
         serializer.save(owner=self.request.user)
 
     def perform_destroy(self, instance):
