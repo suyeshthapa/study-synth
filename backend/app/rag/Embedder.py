@@ -1,12 +1,37 @@
 from typing import Any
 
+from pathlib import Path
+
 import ollama
+from langchain_classic.embeddings import CacheBackedEmbeddings
+from langchain_classic.storage import LocalFileStore
+from .Document import generate_hash
+import chromadb
 
 
 class Embedder:
     def __init__(self, model: str) -> None:
         
         self.model = model
+        self.download_if_needed()
+
+    def download_if_needed(self):
+        local_models = set()
+        for installed in ollama.list().models:
+            # Ollama client versions expose the installed name as `model`;
+            # accept `name` as well for compatibility with older responses.
+            name = getattr(installed, "model", None) or getattr(installed, "name", None)
+            if name:
+                local_models.add(name)
+
+        requested_names = {self.model}
+        # Ollama treats an untagged model name as its `latest` tag.
+        last_component = self.model.rsplit("/", 1)[-1]
+        if ":" not in last_component:
+            requested_names.add(f"{self.model}:latest")
+
+        if not requested_names.intersection(local_models):
+            ollama.pull(self.model)
 
     def embed_documents(self, texts: list[str]) -> Any:
         
@@ -18,3 +43,130 @@ class Embedder:
     def embed_query(self, text: str) -> Any:
         
         return ollama.embed(model=self.model, input=text).embeddings[0]
+
+
+
+class CachedEmbedder:
+
+    def __init__(self, embedder: Embedder, cache_mode: str = "default"):
+
+        self.cache_mode = cache_mode
+
+        if (self.cache_mode == "LangChain"):
+            self.cache_embedder: CacheBackedEmbeddings = CacheBackedEmbeddings.from_bytes_store(
+              underlying_embeddings = embedder,
+              doument_embedding_cache = LocalFileStore(Path(__file__).resolve().parents[0] / "chroma_data"),
+              namespace = "nomic-embed-text",
+              key_encoder = "sha256"
+            )  
+
+        else:
+
+            self.embedder = embedder
+
+            self.cache = chromadb.PersistentClient(Path(__file__).resolve().parents[0])
+
+    def embed_documents(self, texts: list[str] ):
+
+        if (self.mode == "LangChain"):
+
+            return self.cache_embedder.embed_documents(texts)
+
+        else:
+
+            chunk_cache = self.cache.get_or_create_collection(
+                name = "chromadb_chunk_cache"
+            )
+
+            embeddings = []
+
+
+            for txt in texts:
+
+                embedding_hash = generate_hash(txt)
+
+                state = chunk_cache.get(
+                    where =  {"chunk_hash":embedding_hash },
+                    include = ["embeddings", "metadatas"]
+                )
+
+                if state["ids"]:
+
+                    """
+                    embeddings.append(state["embeddings"])
+                    """
+                    
+                    continue
+
+
+
+                   
+                    
+                
+
+                else:
+
+                    embedding = self.embedder.embed_query(txt)
+
+                    embeddings.append(embedding)
+
+                    chunk_cache.upsert(
+                        ids = [f"{self.embedder.model}:{embedding_hash}"],
+                        embeddings = [embedding],
+                        documents = [txt],
+                        metadatas = {
+                            "chunk_hash":embedding_hash
+                        }
+
+                    )
+
+            return embeddings
+
+
+    def embed_query(self, txt: str):
+
+        if self.mode == "LangChain":
+
+            return self.cache_embedder.embed_query(txt)
+
+        else:
+
+            chunk_cache = self.cache.get_or_create_collection(
+                            name = "chromadb_chunk_cache"
+                        )
+
+            embedding_hash = generate_hash(txt)
+            
+            state = chunk_cache.get(
+                                where =  {"chunk_hash":embedding_hash }
+                            )
+            
+            if state["ids"]:
+                                
+                return None
+
+
+            embedding = self.embedder.embed_query(txt)
+
+            chunk_cache.upsert(
+                                ids = [f"{self.embedder.model}:{embedding_hash}"],
+                                embeddings = [embedding],
+                                documents = [txt],
+                                metadatas = {
+                                    "chunk_hash":embedding_hash
+                                }
+            
+                            )
+            return embedding
+
+
+                
+
+
+
+
+
+
+
+
+

@@ -1,8 +1,26 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import api from "../api/apiClient";
 
 const inputClass =
   "w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500";
+const supportedExtensions = [".pdf", ".txt", ".docx", ".md"];
+
+const getApiErrorMessage = (err, fallback) => {
+  const data = err.response?.data;
+  if (typeof data?.detail === "string") return data.detail;
+
+  const messages = Object.values(data ?? {}).flatMap((value) =>
+    Array.isArray(value) ? value : [value]
+  );
+  const message = messages.find((value) => typeof value === "string");
+  return message || fallback;
+};
+
+const formatCreatedAt = (value) => {
+  if (!value) return "";
+  const date = new Date(value);
+  return Number.isNaN(date.getTime()) ? "" : date.toLocaleDateString();
+};
 
 export default function GenerateCards({ deckId, onSaved }) {
   const [prompt, setPrompt] = useState("");
@@ -11,8 +29,181 @@ export default function GenerateCards({ deckId, onSaved }) {
   const [generating, setGenerating] = useState(false);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
+  const [documents, setDocuments] = useState([]);
+  const [documentsLoading, setDocumentsLoading] = useState(true);
+  const [documentsError, setDocumentsError] = useState("");
+  const [selectedFile, setSelectedFile] = useState(null);
+  const fileInputRef = useRef(null);
+  const [uploading, setUploading] = useState(false);
+  const [replacingDocumentId, setReplacingDocumentId] = useState(null);
+  const [deletingDocumentId, setDeletingDocumentId] = useState(null);
+  const [useDocuments, setUseDocuments] = useState(false);
+  const [catalog, setCatalog] = useState([]);
+  const [catalogLoading, setCatalogLoading] = useState(true);
+  const [catalogError, setCatalogError] = useState("");
+  const [provider, setProvider] = useState("");
+  const [model, setModel] = useState("");
+
+  const availableProviders = catalog.filter(
+    (item) => item.configured && item.models?.length
+  );
+  const selectedProvider = availableProviders.find(
+    (item) => item.provider === provider
+  );
+  const availableModels = selectedProvider?.models ?? [];
+
+  useEffect(() => {
+    let active = true;
+
+    const loadCatalog = async () => {
+      setCatalogLoading(true);
+      setCatalogError("");
+      try {
+        const response = await api.get("/model-catalog/");
+        if (!active) return;
+        const providers = response.data?.providers ?? [];
+        setCatalog(providers);
+        const first = providers.find(
+          (item) => item.configured && item.models?.length
+        );
+        if (first) {
+          setProvider(first.provider);
+          setModel(first.models[0].id);
+        } else {
+          setCatalogError(
+            "No supported AI models are available. Check the Gemini and Groq API keys on the backend."
+          );
+        }
+      } catch (err) {
+        if (active) {
+          setCatalogError(
+            getApiErrorMessage(err, "Couldn't load available AI models. Please refresh the page.")
+          );
+        }
+      } finally {
+        if (active) setCatalogLoading(false);
+      }
+    };
+
+    loadCatalog();
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    let active = true;
+
+    const loadDocuments = async () => {
+      setDocumentsLoading(true);
+      setDocumentsError("");
+      try {
+        const res = await api.get("/documents/");
+        if (active) setDocuments(Array.isArray(res.data) ? res.data : []);
+      } catch (err) {
+        if (active) {
+          setDocumentsError(
+            getApiErrorMessage(err, "Couldn't load your source documents. Please try again.")
+          );
+        }
+      } finally {
+        if (active) setDocumentsLoading(false);
+      }
+    };
+
+    loadDocuments();
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const selectedCount = generated.filter((c) => c.selected).length;
+
+  const handleUpload = async (e) => {
+    e.preventDefault();
+    if (!selectedFile) return;
+
+    const extension = selectedFile.name.slice(selectedFile.name.lastIndexOf(".")).toLowerCase();
+    if (!supportedExtensions.includes(extension)) {
+      setDocumentsError("Choose a PDF, TXT, DOCX, or MD file.");
+      return;
+    }
+
+    setDocumentsError("");
+    setUploading(true);
+    try {
+      const formData = new FormData();
+      formData.append("file", selectedFile);
+      const res = await api.post("/documents/", formData);
+
+      setSelectedFile(null);
+      if (fileInputRef.current) fileInputRef.current.value = "";
+      if (res.data?.id != null) {
+        setDocuments((current) => [res.data, ...current]);
+      }
+
+      try {
+        const refreshed = await api.get("/documents/");
+        setDocuments(Array.isArray(refreshed.data) ? refreshed.data : []);
+      } catch (refreshError) {
+        const message = getApiErrorMessage(refreshError, "Please reload the page to refresh it.");
+        setDocumentsError(
+          `Your file was uploaded, but the document list couldn't be refreshed. ${message}`
+        );
+      }
+    } catch (err) {
+      setDocumentsError(
+        getApiErrorMessage(err, "Couldn't upload that file. Please try again.")
+      );
+    } finally {
+      setUploading(false);
+    }
+  };
+
+  const handleDeleteDocument = async (documentId) => {
+    setDocumentsError("");
+    setDeletingDocumentId(documentId);
+    try {
+      await api.delete(`/documents/${documentId}/`);
+      const remaining = documents.filter((document) => document.id !== documentId);
+      setDocuments(remaining);
+      if (remaining.length === 0) setUseDocuments(false);
+    } catch (err) {
+      setDocumentsError(
+        getApiErrorMessage(err, "Couldn't remove that document. Please try again.")
+      );
+    } finally {
+      setDeletingDocumentId(null);
+    }
+  };
+
+  const handleReplaceDocument = async (documentId, file) => {
+    if (!file) return;
+    const extension = file.name.slice(file.name.lastIndexOf(".")).toLowerCase();
+    if (!supportedExtensions.includes(extension)) {
+      setDocumentsError("Choose a PDF, TXT, DOCX, or MD file.");
+      return;
+    }
+
+    setDocumentsError("");
+    setReplacingDocumentId(documentId);
+    try {
+      const formData = new FormData();
+      formData.append("file", file);
+      const res = await api.patch(`/documents/${documentId}/`, formData);
+      setDocuments((current) =>
+        current.map((document) =>
+          document.id === documentId ? res.data : document
+        )
+      );
+    } catch (err) {
+      setDocumentsError(
+        getApiErrorMessage(err, "Couldn't replace that document. Please try again.")
+      );
+    } finally {
+      setReplacingDocumentId(null);
+    }
+  };
 
   const handleGenerate = async (e) => {
     e.preventDefault();
@@ -21,7 +212,13 @@ export default function GenerateCards({ deckId, onSaved }) {
     try {
       const res = await api.post(
         `/decks/${deckId}/generate/`,
-        { prompt, count: Number(count) },
+        {
+          prompt,
+          count: Number(count),
+          use_documents: useDocuments,
+          provider,
+          model,
+        },
         { timeout: 60000 } // give the AI up to 60 seconds
       );
       const cards = res.data.cards.map((c) => ({ ...c, selected: true }));
@@ -73,7 +270,7 @@ export default function GenerateCards({ deckId, onSaved }) {
           back: card.back,
         });
         saved.push(res.data);
-      } catch (err) {
+      } catch {
         failed.push(card);
       }
     }
@@ -98,7 +295,158 @@ export default function GenerateCards({ deckId, onSaved }) {
     <div className="bg-white p-6 rounded-xl shadow-md space-y-3 my-8">
       <h2 className="text-lg font-semibold text-gray-900">Generate cards with AI</h2>
 
+      <section className="space-y-3 rounded-lg border border-gray-200 p-4">
+        <div>
+          <h3 className="font-medium text-gray-900">Your source documents</h3>
+          <p className="mt-1 text-sm text-gray-600">
+            Upload files to use as reference material when generating cards. Supported formats:
+            PDF, TXT, DOCX, and MD.
+          </p>
+        </div>
+
+        <form onSubmit={handleUpload} className="flex flex-col gap-2 sm:flex-row sm:items-center">
+          <input
+            ref={fileInputRef}
+            type="file"
+            accept=".pdf,.txt,.docx,.md"
+            onChange={(e) => {
+              setSelectedFile(e.target.files?.[0] ?? null);
+              setDocumentsError("");
+            }}
+            disabled={documentsLoading || uploading || deletingDocumentId !== null}
+            className="min-w-0 flex-1 text-sm text-gray-700 file:mr-3 file:rounded-lg file:border-0 file:bg-gray-100 file:px-3 file:py-2 file:text-sm file:font-medium file:text-gray-700 hover:file:bg-gray-200 disabled:opacity-50"
+          />
+          <button
+            type="submit"
+            disabled={documentsLoading || uploading || deletingDocumentId !== null || !selectedFile}
+            className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700 disabled:opacity-50"
+          >
+            {uploading ? "Uploading..." : "Upload file"}
+          </button>
+        </form>
+
+        {documentsLoading ? (
+          <p className="text-sm text-gray-600">Loading your documents...</p>
+        ) : documents.length === 0 ? (
+          <p className="text-sm text-gray-500">You haven't uploaded any source documents yet.</p>
+        ) : (
+          <ul className="divide-y divide-gray-100 rounded-lg border border-gray-100">
+            {documents.map((document) => (
+              <li
+                key={document.id}
+                className="flex items-center justify-between gap-3 px-3 py-2"
+              >
+                <div className="min-w-0">
+                  <p className="truncate text-sm font-medium text-gray-900">{document.name}</p>
+                  {formatCreatedAt(document.created_at) && (
+                    <p className="text-xs text-gray-500">
+                      Uploaded {formatCreatedAt(document.created_at)}
+                    </p>
+                  )}
+                </div>
+                <button
+                  type="button"
+                  onClick={() => handleDeleteDocument(document.id)}
+                  disabled={uploading || replacingDocumentId !== null || deletingDocumentId !== null}
+                  className="shrink-0 text-sm text-red-600 hover:underline disabled:opacity-50"
+                >
+                  {deletingDocumentId === document.id ? "Removing..." : "Remove"}
+                </button>
+                <label className="shrink-0 cursor-pointer text-sm text-blue-600 hover:underline">
+                  {replacingDocumentId === document.id ? "Replacing..." : "Replace"}
+                  <input
+                    type="file"
+                    accept=".pdf,.txt,.docx,.md"
+                    className="hidden"
+                    disabled={uploading || replacingDocumentId !== null || deletingDocumentId !== null}
+                    onChange={(event) => {
+                      handleReplaceDocument(document.id, event.target.files?.[0]);
+                      event.target.value = "";
+                    }}
+                  />
+                </label>
+              </li>
+            ))}
+          </ul>
+        )}
+
+        <label className="flex items-start gap-2 text-sm text-gray-700">
+          <input
+            type="checkbox"
+            checked={useDocuments}
+            onChange={(e) => setUseDocuments(e.target.checked)}
+            disabled={documentsLoading || documents.length === 0 || generating}
+            className="mt-0.5"
+          />
+          <span>
+            Use my source documents for this generation
+            {documents.length === 0 && !documentsLoading && (
+              <span className="block text-xs text-gray-500">
+                Upload at least one document to enable this option.
+              </span>
+            )}
+          </span>
+        </label>
+
+        {documentsError && (
+          <p role="alert" className="rounded bg-red-50 p-2 text-sm text-red-600">
+            {documentsError}
+          </p>
+        )}
+      </section>
+
       <form onSubmit={handleGenerate} className="space-y-3">
+        <div className="grid gap-3 sm:grid-cols-2">
+          <label className="text-sm font-medium text-gray-700">
+            Provider
+            <select
+              value={provider}
+              onChange={(event) => {
+                const next = availableProviders.find(
+                  (item) => item.provider === event.target.value
+                );
+                setProvider(next?.provider ?? "");
+                setModel(next?.models?.[0]?.id ?? "");
+              }}
+              disabled={catalogLoading || !availableProviders.length || generating}
+              className={`${inputClass} mt-1 disabled:bg-gray-100`}
+            >
+              {availableProviders.map((item) => (
+                <option key={item.provider} value={item.provider}>
+                  {item.label}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label className="text-sm font-medium text-gray-700">
+            Model
+            <select
+              value={model}
+              onChange={(event) => setModel(event.target.value)}
+              disabled={catalogLoading || !availableModels.length || generating}
+              className={`${inputClass} mt-1 disabled:bg-gray-100`}
+            >
+              {availableModels.map((item) => (
+                <option key={item.id} value={item.id}>
+                  {item.name}
+                </option>
+              ))}
+            </select>
+          </label>
+        </div>
+        {catalogLoading && (
+          <p className="text-sm text-gray-500">Loading available AI models...</p>
+        )}
+        {catalogError && (
+          <p role="alert" className="rounded bg-amber-50 p-2 text-sm text-amber-800">
+            {catalogError}
+          </p>
+        )}
+        {selectedProvider?.error && (
+          <p role="alert" className="rounded bg-amber-50 p-2 text-sm text-amber-800">
+            {selectedProvider.error}
+          </p>
+        )}
         <textarea
           value={prompt}
           onChange={(e) => setPrompt(e.target.value)}
@@ -128,7 +476,7 @@ export default function GenerateCards({ deckId, onSaved }) {
 
           <button
             type="submit"
-            disabled={generating || saving || !prompt.trim()}
+            disabled={generating || saving || catalogLoading || !provider || !model || !prompt.trim()}
             className="bg-blue-600 text-white font-medium px-4 py-2 rounded-lg hover:bg-blue-700 disabled:opacity-50"
           >
             {generating ? "Generating..." : "Generate"}
