@@ -5,6 +5,7 @@ from pathlib import Path
 import ollama
 from langchain_classic.embeddings import CacheBackedEmbeddings
 from langchain_classic.storage import LocalFileStore
+from .Chunk import Chunk
 from .Document import generate_hash
 import chromadb
 
@@ -66,14 +67,16 @@ class CachedEmbedder:
 
             self.cache = chromadb.PersistentClient(Path(__file__).resolve().parents[0])
 
-    def embed_documents(self, texts: list[str] ):
+    def embed_documents(self, texts: list[str], chunks: list[Chunk] ):
+
+        embeddings = None
 
         if (self.mode == "LangChain"):
 
-            return self.cache_embedder.embed_documents(texts)
+            embeddings = self.cache_embedder.embed_documents(texts)
 
+            
         else:
-
             chunk_cache = self.cache.get_or_create_collection(
                 name = "chromadb_chunk_cache"
             )
@@ -90,17 +93,15 @@ class CachedEmbedder:
                     include = ["embeddings", "metadatas"]
                 )
 
+
                 if state["ids"]:
 
-                    """
-                    embeddings.append(state["embeddings"])
-                    """
+                    
+                    embeddings.append(state["embeddings"][0])
+                    
                     
                     continue
 
-
-
-                   
                     
                 
 
@@ -120,14 +121,24 @@ class CachedEmbedder:
 
                     )
 
-            return embeddings
+
+        return [
+                        {
+                            "id": f"{c.document_metadata.get('doc_id')}:{c.chunk_hash}",
+                            "embedding": embedding
+                        }
+
+                        for embedding, c in zip(embeddings, chunks)
+                    ]
 
 
-    def embed_query(self, txt: str):
+    def embed_query(self, txt: str, chunk: Chunk):
+
+        embedding = None
 
         if self.mode == "LangChain":
 
-            return self.cache_embedder.embed_query(txt)
+            embedding = self.cache_embedder.embed_query(txt)
 
         else:
 
@@ -138,17 +149,20 @@ class CachedEmbedder:
             embedding_hash = generate_hash(txt)
             
             state = chunk_cache.get(
-                                where =  {"chunk_hash":embedding_hash }
+                                where =  {"chunk_hash":embedding_hash },
+                                include = ["embeddings"]
                             )
             
             if state["ids"]:
                                 
-                return None
+                embedding = state["embeddings"][0]
 
 
-            embedding = self.embedder.embed_query(txt)
+            else:
 
-            chunk_cache.upsert(
+                embedding = self.embedder.embed_query(txt)
+
+                chunk_cache.upsert(
                                 ids = [f"{self.embedder.model}:{embedding_hash}"],
                                 embeddings = [embedding],
                                 documents = [txt],
@@ -157,7 +171,10 @@ class CachedEmbedder:
                                 }
             
                             )
-            return embedding
+            return {
+                "id": f"{chunk.document_metadata.get('doc_id')}:{chunk.chunk_hash}",
+                "embedding": embedding
+            }
 
 
                 

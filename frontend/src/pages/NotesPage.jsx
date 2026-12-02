@@ -5,6 +5,7 @@ import remarkGfm from "remark-gfm";
 import remarkMath from "remark-math";
 import rehypeKatex from "rehype-katex";
 import api from "../api/apiClient";
+import MiniPrompt from "../components/MiniPrompt";
 
 const emptySection = () => ({ headings: "New Section", content: "", key_terms: [], context: "" });
 
@@ -158,6 +159,15 @@ export default function NotesPage() {
         </aside>
 
         <main className="min-h-[65vh] overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+          <div className="mx-5 mt-5 sm:mx-8">
+            <MiniPrompt kind="notes" onSaved={(savedNote) => {
+              setNotes((current) => current.map((note) => note.id === savedNote.id ? savedNote : note));
+              if (selectedId === savedNote.id) {
+                setTitle(savedNote.title || "");
+                setSections(Array.isArray(savedNote.content?.sections) ? savedNote.content.sections : []);
+              }
+            }} />
+          </div>
           {error && <div role="alert" className="mx-5 mt-5 flex items-start justify-between gap-3 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800 sm:mx-8"><span>{error}</span><button type="button" aria-label="Dismiss error" onClick={() => setError("")} className="font-bold text-rose-600">×</button></div>}
           {loading && !hasDocument ? <div className="space-y-5 p-6 sm:p-10" aria-busy="true"><div className="h-8 w-2/3 animate-pulse rounded bg-slate-100"/><div className="h-4 w-1/3 animate-pulse rounded bg-slate-100"/><div className="h-48 animate-pulse rounded-2xl bg-slate-50"/><p className="sr-only">Preparing your notes…</p></div> : !hasDocument ? <div className="flex min-h-[65vh] flex-col items-center justify-center px-6 py-16 text-center"><div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-indigo-50 text-3xl text-indigo-600" aria-hidden="true">✎</div><h2 className="mt-5 text-xl font-bold tracking-tight">Your study space, ready</h2><p className="mt-2 max-w-sm text-sm leading-6 text-slate-500">Start a note from scratch, or create structured study material with AI in Chat.</p><div className="mt-6 flex flex-wrap justify-center gap-3"><button type="button" onClick={createNewNote} className="rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">Create a note</button><Link to="/chat" className="rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50">Generate in Chat</Link></div></div> : <>
             <div className="border-b border-slate-100 px-5 py-5 sm:px-8 sm:py-6"><div className="flex flex-wrap items-start justify-between gap-4"><div className="min-w-0 flex-1"><p className="text-xs font-semibold uppercase tracking-[.14em] text-indigo-600">{selectedId ? "Study note" : "New note"}</p><label htmlFor="note-title" className="sr-only">Note title</label><input id="note-title" type="text" value={title} onChange={(event) => { setTitle(event.target.value); setStatus(""); }} placeholder="Give your note a title" className="mt-1 w-full min-w-0 border-0 bg-transparent p-0 text-2xl font-bold tracking-tight text-slate-950 outline-none placeholder:text-slate-300 focus:ring-0 sm:text-3xl" />{status && <p role="status" className="mt-2 text-xs font-medium text-emerald-700">✓ {status}</p>}</div><div className="flex w-full items-center gap-2 sm:w-auto"><div role="group" aria-label="Note view" className="flex rounded-xl border border-slate-200 bg-slate-50 p-1"><button type="button" aria-pressed={!preview} onClick={() => setPreview(false)} className={`rounded-lg px-3 py-1.5 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-indigo-600 ${!preview ? "bg-white text-slate-900 shadow-sm" : "text-slate-500 hover:text-slate-800"}`}>Edit</button><button type="button" aria-pressed={preview} onClick={() => setPreview(true)} className={`rounded-lg px-3 py-1.5 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-indigo-600 ${preview ? "bg-white text-slate-900 shadow-sm" : "text-slate-500 hover:text-slate-800"}`}>Read</button></div><button type="button" onClick={saveNote} disabled={saving} className="ml-auto rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 disabled:cursor-wait disabled:opacity-60">{saving ? "Saving…" : "Save note"}</button></div></div></div>

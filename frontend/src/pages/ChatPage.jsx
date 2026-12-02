@@ -5,23 +5,13 @@ import remarkGfm from "remark-gfm";
 import remarkMath from "remark-math";
 import rehypeKatex from "rehype-katex";
 import api from "../api/apiClient";
+import { mergeModelCatalog } from "../api/modelCatalog";
 
 const suggestions = [
   "Explain gradient descent with an intuitive example.",
   "Create concise study notes about cellular respiration.",
   "Make flashcards from the key ideas in linear algebra.",
 ];
-
-const fallbackProviderModels = {
-  "google-groq": [
-    "openai/gpt-oss-120b",
-    "openai/gpt-oss-20b",
-    "qwen/qwen3.8-27b",
-  ].map((id) => ({ id, name: id })),
-  openai: ["gpt-4o", "gpt-4o-mini", "gpt-4.1", "gpt-4.1-mini", "o3-mini"]
-    .map((id) => ({ id, name: id })),
-  "google-genai": [{ id: "gemini-3.1-flash-lite", name: "gemini-3.1-flash-lite" }],
-};
 
 const markdownComponents = {
   h1: ({ children }) => <h1 className="mb-3 mt-5 text-xl font-semibold text-slate-900">{children}</h1>,
@@ -428,10 +418,7 @@ export default function ChatPage() {
   const inputRef = useRef(null);
 
   const availableProviders = useMemo(
-    () => catalog.map((item) => ({
-      ...item,
-      models: item.models?.length ? item.models : (fallbackProviderModels[item.provider] ?? []),
-    })).filter((item) => item.models.length),
+    () => catalog.filter((item) => item.models?.length),
     [catalog]
   );
   const selectedProvider = availableProviders.find((item) => item.provider === provider);
@@ -449,20 +436,21 @@ export default function ChatPage() {
 
       if (!active) return;
       if (catalogResult.status === "fulfilled") {
-        const providers = catalogResult.value.data?.providers ?? [];
+        const providers = mergeModelCatalog(catalogResult.value.data?.providers ?? []);
         setCatalog(providers);
-        const first =
-          providers.find((item) => item.provider === "google-groq") ??
-          providers.find((item) => item.provider === "openai") ??
-          providers.find((item) => item.provider === "google-genai");
+        const first = providers.find((item) => item.configured && item.models?.length);
         if (first) {
           setProvider(first.provider);
-          setModel("");
+          setModel(first.models?.[0]?.id ?? "");
         } else {
           setCatalogError("No supported AI providers are available.");
         }
       } else {
-        setCatalogError("Couldn't load available AI models. Please refresh the page.");
+        const providers = mergeModelCatalog();
+        setCatalog(providers);
+        setProvider(providers[0].provider);
+        setModel(providers[0].models[0].id);
+        setCatalogError("Live model list unavailable; showing built-in provider choices.");
       }
 
       if (documentsResult.status === "fulfilled") {
@@ -490,7 +478,7 @@ export default function ChatPage() {
   const handleProviderChange = (event) => {
     const nextProvider = availableProviders.find((item) => item.provider === event.target.value);
     setProvider(nextProvider?.provider ?? "");
-    setModel("");
+    setModel(nextProvider?.models?.[0]?.id ?? "");
   };
 
   const loadConversation = async (convId) => {
@@ -519,8 +507,6 @@ export default function ChatPage() {
 
   const deleteConversation = async (convId, e) => {
     e.stopPropagation();
-    const conversation = conversations.find((item) => item.id === convId);
-    if (!window.confirm(`Delete "${conversation?.title || "New chat"}"? This cannot be undone.`)) return;
     try {
       await api.delete(`/conversations/${convId}/`);
       setConversations((prev) => prev.filter((c) => c.id !== convId));
@@ -644,7 +630,6 @@ export default function ChatPage() {
   const streamResponse = async (schemaType, fullResponse) => {
     const msgId = `stream-${Date.now()}`;
     if (schemaType === "MultiStepResponse") {
-      const initial = normalizeMultiStepResponse(fullResponse);
       setMessages((current) => [...current, { id: msgId, role: "assistant", schemaType, response: fullResponse }]);
       return;
     }

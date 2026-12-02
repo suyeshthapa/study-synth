@@ -36,6 +36,7 @@ from .serializers import (
 from .model_catalog import get_model_catalog
 from app.rag.rag_pipeline import RAGPipeline
 from app.model.model import Model
+from app.model.schema_router import TASK_ROUTER
 
 logger = logging.getLogger(__name__)
 
@@ -116,7 +117,13 @@ class ChatView(APIView):
                 })
 
         model_instance = Model(mode=values["provider"], model=values["model"])
-        model_instance.set_history(history_messages)
+        for message in history_messages:
+            role = message.get("role")
+            content = message.get("content")
+            if role in {"user", "assistant"} and isinstance(content, str):
+                model_instance.append_and_shrink_if_needed(
+                    f"{role.upper()}:\n{content}"
+                )
 
         pipeline = RAGPipeline(
             chunk_size=900,
@@ -164,6 +171,77 @@ class ChatView(APIView):
             "conversation_title": conversation.title,
             "user_message": ChatMessageSerializer(user_message).data,
             "assistant_message": ChatMessageSerializer(assistant_message).data,
+            "schema_type": result.__class__.__name__,
+            "response": result.model_dump(mode="json"),
+        })
+
+
+class SchemaGenerationView(APIView):
+    """Generate one explicitly selected response schema without chat routing."""
+    permission_classes = [IsAuthenticated]
+    throttle_classes = [AIChatThrottle]
+
+    def post(self, request, schema_type):
+        schema = next(
+            (
+                candidate
+                for candidate in TASK_ROUTER.values()
+                if candidate.__name__ == schema_type
+            ),
+            None,
+        )
+        if schema is None:
+            return Response(
+                {"detail": f"Unsupported response schema: {schema_type}."},
+                status=status.HTTP_404_NOT_FOUND,
+            )
+
+        serializer = ChatRequestSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        values = serializer.validated_data
+        use_documents = values["use_documents"]
+        documents_dir = settings.MEDIA_ROOT / "private_documents" / str(request.user.pk)
+        if use_documents and not Document.objects.filter(owner=request.user).exists():
+            return Response(
+                {"detail": "Upload a source document before using document-based generation."},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+
+        model_instance = Model(mode=values["provider"], model=values["model"])
+        pipeline = RAGPipeline(
+            chunk_size=900,
+            chunk_overlap=120,
+            top_k=8,
+            model_mode=values["provider"],
+        )
+        try:
+            if use_documents:
+                result = pipeline.generate_response(
+                    model=model_instance,
+                    dir=documents_dir,
+                    user_id=request.user.pk,
+                    prompt=values["prompt"],
+                    schema_type=schema,
+                )
+            else:
+                result = pipeline.generate_response_for_user(
+                    prompt=values["prompt"],
+                    model=model_instance,
+                    user_id=request.user.pk,
+                    schema_type=schema,
+                )
+        except Exception:
+            logger.exception(
+                "Explicit %s generation failed for user %s",
+                schema_type,
+                request.user.pk,
+            )
+            return Response(
+                {"detail": "Couldn't generate a response right now. Please try again."},
+                status=status.HTTP_502_BAD_GATEWAY,
+            )
+
+        return Response({
             "schema_type": result.__class__.__name__,
             "response": result.model_dump(mode="json"),
         })

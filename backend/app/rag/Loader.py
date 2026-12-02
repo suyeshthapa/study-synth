@@ -28,10 +28,8 @@ def load_files(files: list[str | Path], search_root = Path(__file__).resolve().p
 
                 if stripped_txt:
 
-                    hash = generate_hash(stripped_txt)
-
                     lines.append(
-                        Document(text=stripped_txt, file_name=path.name, title=path.stem, doc_id = generate_hash(stripped_txt) )
+                        Document(text=stripped_txt, file_name=path.name, title=path.stem, doc_id = generate_hash(path.name), doc_text_id = generate_hash(stripped_txt) )
                     )
     return lines
 

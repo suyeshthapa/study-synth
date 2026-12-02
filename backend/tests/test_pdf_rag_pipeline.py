@@ -95,6 +95,7 @@ class TestPdfRagPipeline(unittest.TestCase):
             top_k=3,
             model_mode="google-groq",
         )
+        pipeline.use_cached_embedder = False
         result = pipeline.generate_response(
             model="openai/gpt-oss-120b",
             dir=str(DOCUMENTS_DIR),

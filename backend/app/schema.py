@@ -21,9 +21,11 @@ class RichContentBlock(BaseModel):
     model_config = ConfigDict(strict=True, extra="forbid")
 
     block_type: Literal["text", "math", "code"] = Field(
+        default="text",
         description="Select text for Markdown prose, math for a LaTeX expression, or code for a source-code snippet."
     )
     content: str = Field(
+        default="",
         description="The block body. Use Markdown for text, raw LaTeX without dollar delimiters for math, and raw source code without Markdown fences for code."
     )
     language: str | None = Field(
@@ -38,10 +40,10 @@ class RichContentBlock(BaseModel):
 
 class NoteSection(BaseModel):
     model_config = ConfigDict(strict=True, extra='forbid')
-    headings: str = Field(max_length = 20, description="Short section heading, ideally a topic name or concise phrase.")
-    content: str = Field(max_length = 1000, description="Markdown fallback for the section. It may include Markdown emphasis, lists, inline LaTeX using $...$, display LaTeX using $$...$$, and fenced code blocks.")
+    headings: str = Field(default="Key ideas", max_length = 80, description="Short section heading, ideally a topic name or concise phrase.")
+    content: str = Field(default="", max_length = 5000, description="Markdown fallback for the section. It may include Markdown emphasis, lists, inline LaTeX using $...$, display LaTeX using $$...$$, and fenced code blocks.")
     key_terms: list[str] = Field(default_factory=list, max_length = 100, description="Important vocabulary or concepts introduced in this section.")
-    context: str = Field(description="Brief explanation of how this section fits into the larger topic or source material.")
+    context: str = Field(default="", description="Brief explanation of how this section fits into the larger topic or source material.")
     content_blocks: list[RichContentBlock] | None = Field(
         default=None,
         description="Optional ordered rich content representation. Use text, math, and code blocks to separate prose, LaTeX equations, and source code. When provided, the frontend renders these blocks instead of the content fallback."
@@ -50,12 +52,12 @@ class NoteSection(BaseModel):
 
 class GeneratedNotes(BaseModel):
     model_config = ConfigDict(strict=True, extra='forbid')
-    title: str = Field(max_length=50, description="A concise, descriptive title for the study notes.")
+    title: str = Field(default="Study Notes", max_length=100, description="A concise, descriptive title for the study notes.")
     sections: list[NoteSection] = Field(default_factory=list, max_length=10, description="Ordered sections that explain the requested topic in a useful study sequence.")
 
 class GenericResponse(BaseModel):
 
-    txt: str = Field(max_length=3000, description="Markdown response text. Use $...$ for inline LaTeX, $$...$$ for display equations, and fenced code blocks with a language label for source code.")
+    txt: str = Field(default="", max_length=5000, description="Markdown response text. Use $...$ for inline LaTeX, $$...$$ for display equations, and fenced code blocks with a language label for source code.")
     content_blocks: list[RichContentBlock] | None = Field(
         default=None,
         description="Optional ordered rich content representation. Use text, math, and code blocks to separate prose, LaTeX equations, and source code. When provided, the frontend renders these blocks instead of txt."
@@ -64,8 +66,8 @@ class GenericResponse(BaseModel):
 
 class Flashcard(BaseModel):
     model_config = ConfigDict(strict=True, extra='forbid')
-    question: str = Field(..., max_length=200, description="A focused question testing one distinct concept. Markdown and inline LaTeX are supported.")
-    answer: str = Field(..., max_length=200, description="A concise, accurate answer to the question. Markdown and inline LaTeX are supported.")
+    question: str = Field(default="", max_length=200, description="A focused question testing one distinct concept. Markdown and inline LaTeX are supported.")
+    answer: str = Field(default="", max_length=200, description="A concise, accurate answer to the question. Markdown and inline LaTeX are supported.")
     source_excerpt: str | None = Field(default=None, max_length=300, description="A short exact excerpt from the supplied source that supports the card, or null when no source excerpt is useful.")
 
     @model_validator(mode="after")
@@ -80,10 +82,10 @@ class Flashcard(BaseModel):
 
 class MultipleChoiceQuestion(BaseModel):
 
-    A: str = Field(..., max_length=200, description="First answer option. Use a plausible, distinct answer.")
-    B: str = Field(..., max_length=200, description="Second answer option. Use a plausible, distinct answer.")
-    C: str = Field(..., max_length=200, description="Third answer option. Use a plausible, distinct answer.")
-    D: str = Field(..., max_length=200, description="Fourth answer option. Use a plausible, distinct answer.")
+    A: str = Field(default="", max_length=200, description="First answer option. Use a plausible, distinct answer.")
+    B: str = Field(default="", max_length=200, description="Second answer option. Use a plausible, distinct answer.")
+    C: str = Field(default="", max_length=200, description="Third answer option. Use a plausible, distinct answer.")
+    D: str = Field(default="", max_length=200, description="Fourth answer option. Use a plausible, distinct answer.")
 
 
 
@@ -93,11 +95,11 @@ class AssessmentQuestion(BaseModel):
     """One quiz item with a provider-friendly, non-union answer shape."""
     model_config = ConfigDict(strict=True, extra="forbid")
 
-    question: str = Field(..., max_length=200, description="A clear question. For multiple answer items, say select all that apply.")
-    options: MultipleChoiceQuestion = Field(description="Exactly four distinct answer choices keyed A, B, C, and D.")
-    correct_answer: Literal["A", "B", "C", "D"] = Field(description="The one correct option label.")
+    question: str = Field(default="", max_length=200, description="A clear question. For multiple answer items, say select all that apply.")
+    options: MultipleChoiceQuestion = Field(default_factory=MultipleChoiceQuestion, description="Exactly four distinct answer choices keyed A, B, C, and D.")
+    correct_answer: Literal["A", "B", "C", "D"] = Field(default="A", description="The one correct option label.")
     multiple_correct_answers: list[Literal["A", "B", "C", "D"]] = Field(default_factory=list, max_length=3, description="For select-all-that-apply questions, include additional correct labels here. For single-answer questions, leave empty.")
-    explanation: str = Field(max_length=1200, description="Explain why the correct answer is right and clarify important misconceptions in distractors.")
+    explanation: str = Field(default="", max_length=2000, description="Explain why the correct answer is right and clarify important misconceptions in distractors.")
 
     @model_validator(mode="after")
     def validate_answers(self):
@@ -115,14 +117,14 @@ class AssessmentQuestion(BaseModel):
 
 class FlashcardDeck(BaseModel):
     model_config = ConfigDict(strict=True, extra='forbid')
-    title: str = Field(max_length=50, description="A concise title describing the flashcard topic.")
+    title: str = Field(default="Flashcards", max_length=100, description="A concise title describing the flashcard topic.")
     cards: list[Flashcard] = Field(..., min_length=1, max_length=20, description="One to twenty distinct cards covering the requested concepts.")
 
 
 class Assessment(BaseModel):
 
     model_config = ConfigDict(strict = True, extra = 'forbid' )
-    questions: list[AssessmentQuestion] = Field(min_length=10, max_length=50, description="Ten to fifty questions. Use one correct_answer label for single choice and multiple labels for select all that apply.")
+    questions: list[AssessmentQuestion] = Field(min_length=1, max_length=50, description="One to fifty questions. Use one correct_answer label for single choice and multiple labels for select all that apply.")
 
 
 class StudySet(BaseModel):
@@ -137,7 +139,7 @@ class StudySet(BaseModel):
 
 class MultiStepResponse(BaseModel):
     """Explicitly requested deliverables, including topic-aligned study bundles."""
-    model_config = ConfigDict(strict=True, extra="forbid")
+    model_config = ConfigDict(extra="forbid")
 
     generic_response: list[RichContentBlock] = Field(
         default_factory=list,

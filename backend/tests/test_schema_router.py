@@ -30,7 +30,6 @@ class TaskRouterTests(unittest.TestCase):
         structured_router.invoke.side_effect = [
             SchemaRouter(schema_type=schema_type, rewritten_prompt=prompt)
             for prompt, schema_type, _ in prompts_and_schemas
-            if schema_type != "MultiStepResponse"
         ]
 
         router = TaskRouter()
@@ -40,17 +39,12 @@ class TaskRouterTests(unittest.TestCase):
                 self.assertIs(selected_schema, expected_schema)
                 self.assertEqual(rewritten.rewritten_prompt, prompt)
 
-        llm_prompts = [
-            (prompt, expected)
-            for prompt, schema_type, expected in prompts_and_schemas
-            if schema_type != "MultiStepResponse"
-        ]
-        self.assertEqual(structured_router.invoke.call_count, len(llm_prompts))
+        self.assertEqual(structured_router.invoke.call_count, len(prompts_and_schemas))
         for call, (prompt, _, _) in zip(
-            structured_router.invoke.call_args_list,
-            [(prompt, schema_type, expected) for prompt, schema_type, expected in prompts_and_schemas if schema_type != "MultiStepResponse"],
+            structured_router.invoke.call_args_list, prompts_and_schemas
         ):
-            self.assertEqual(call.args[0][1], ("human", prompt))
+            self.assertEqual(call.args[0][1]["role"], "user")
+            self.assertEqual(call.args[0][1]["content"], f"TASK:\n{prompt}\n\n")
 
     @patch("app.model.schema_router.ChatGroq")
     def test_main_runs_and_returns_selected_schema(self, chat_groq):

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import api from "../api/apiClient";
+import { mergeModelCatalog } from "../api/modelCatalog";
 
 const inputClass =
   "w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500";
@@ -61,24 +62,24 @@ export default function GenerateCards({ deckId, onSaved }) {
       try {
         const response = await api.get("/model-catalog/");
         if (!active) return;
-        const providers = response.data?.providers ?? [];
+        const providers = mergeModelCatalog(response.data?.providers ?? []);
         setCatalog(providers);
-        const first = providers.find(
-          (item) => item.configured && item.models?.length
-        );
+        const first = providers.find((item) => item.configured && item.models?.length);
         if (first) {
           setProvider(first.provider);
           setModel(first.models[0].id);
         } else {
           setCatalogError(
-            "No supported AI models are available. Check the Gemini and Groq API keys on the backend."
+            "No AI models are available. Configure a supported provider API key."
           );
         }
       } catch (err) {
         if (active) {
-          setCatalogError(
-            getApiErrorMessage(err, "Couldn't load available AI models. Please refresh the page.")
-          );
+          const providers = mergeModelCatalog();
+          setCatalog(providers);
+          setProvider(providers[0].provider);
+          setModel(providers[0].models[0].id);
+          setCatalogError("Live model list unavailable; showing built-in provider choices.");
         }
       } finally {
         if (active) setCatalogLoading(false);

@@ -11,6 +11,7 @@ from .views import (
     CardViewSet,
     ModelCatalogView,
     ChatView,
+    SchemaGenerationView,
     ConversationViewSet,
     SavedNoteViewSet,
     QuizViewSet,
@@ -50,5 +51,10 @@ router.register("quizzes", QuizViewSet, basename="quiz")
 urlpatterns = router.urls + [
     path("model-catalog/", ModelCatalogView.as_view(), name="model-catalog"),
     path("chat/", ChatView.as_view(), name="ai-chat"),
+    path(
+        "generate/<str:schema_type>/",
+        SchemaGenerationView.as_view(),
+        name="schema-generation",
+    ),
     path("quizzes/<int:quiz_id>/attempt/", QuizAttemptView.as_view(), name="quiz-attempt"),
 ]

@@ -17,6 +17,8 @@ langchain-classic == 1.1.0
 langchain-core == 1.8.5
 langchain-google-genai
 langchain-groq
-langchain-openai
+langchain-cohere
+langchain-mistralai
+langchain-openrouter
 chromadb
 

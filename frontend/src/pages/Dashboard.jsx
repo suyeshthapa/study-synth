@@ -115,7 +115,7 @@ export default function Dashboard() {
               to="/decks"
               className="rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50"
             >
-              My Decks
+              Flashcards
             </Link>
             <button
               onClick={handleLogout}

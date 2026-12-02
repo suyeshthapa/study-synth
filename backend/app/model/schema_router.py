@@ -1,14 +1,14 @@
 from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain_groq import ChatGroq
-from langchain_openai import ChatOpenAI
+from langchain_cohere import ChatCohere
+from langchain_mistralai import ChatMistralAI
+from langchain_openrouter import ChatOpenRouter
 from pydantic import BaseModel
 from ..schema import SchemaRouter, GeneratedNotes, FlashcardDeck, GenericResponse, Assessment, MultiStepResponse
 from .generate_and_throw_if_malformed import generate_and_throw_if_malformed
 from dotenv import load_dotenv
 from pathlib import Path
 import os
-import re
-import ollama
 
 TASK_ROUTER = {
     "GeneratedNotes": GeneratedNotes,
@@ -17,57 +17,6 @@ TASK_ROUTER = {
     "Assessment": Assessment,
     "MultiStepResponse": MultiStepResponse,
 }
-
-DELIVERABLE_PATTERNS = {
-    "notes": re.compile(r"\b(?:study\s+)?notes?\b|\bstudy\s+guides?\b", re.IGNORECASE),
-    "flashcards": re.compile(r"\bflash\s*cards?\b", re.IGNORECASE),
-    "quiz": re.compile(
-        r"\bquiz(?:zes)?\b|\btests?\b|\bassessments?\b|"
-        r"\bquestion\s+banks?\b|\bpractice\s+exams?\b",
-        re.IGNORECASE,
-    ),
-    "explanation": re.compile(
-        r"\bexplanations?\b|\bexplain\b|\bsummaries\b|\bsummary\b",
-        re.IGNORECASE,
-    ),
-}
-REQUEST_VERB = re.compile(
-    r"\b(?:create|generate|make|write|prepare|build|produce|draft|develop|"
-    r"give\s+me|provide|need|want|would\s+like)\b",
-    re.IGNORECASE,
-)
-NEGATED_REQUEST = re.compile(
-    r"\b(?:no|not|don['’]?t|do\s+not|without|skip|avoid|exclude)"
-    r"(?:\s+\w+){0,3}\s*$",
-    re.IGNORECASE,
-)
-
-
-def is_explicit_multistep_request(prompt: str) -> bool:
-    """Recognize clear multi-deliverable prompts without relying on LLM choice."""
-    if not isinstance(prompt, str) or not REQUEST_VERB.search(prompt):
-        return False
-
-    requested = set()
-    for deliverable, pattern in DELIVERABLE_PATTERNS.items():
-        for match in pattern.finditer(prompt):
-            preceding_words = prompt[:match.start()].split()[-4:]
-            preceding = " ".join(preceding_words)
-            # "not only notes, but also flashcards" is affirmative.
-            if re.search(r"\bnot\s+only\b", preceding, re.IGNORECASE):
-                requested.add(deliverable)
-            elif not NEGATED_REQUEST.search(preceding):
-                requested.add(deliverable)
-    return len(requested) >= 2
-
-
-class _OllamaTaskRouter:
-    """Adapter consumed by generate_and_throw_if_malformed for Ollama routing."""
-
-    mode = "ollama"
-
-    def __init__(self, model: str):
-        self.llm = model
 
 ENV_PATH  = Path(__file__).resolve().parents[2]
 
@@ -78,23 +27,18 @@ class TaskRouter:
     def __init__(self, provider: str = "google-groq", model: str | None = None, **kwargs):
         load_dotenv(ENV_PATH / "api_key.env")
 
-        selected_model = model or (
-            os.getenv("GROQ_MODEL", "openai/gpt-oss-120b")
-            if provider == "google-groq"
-            else os.getenv("OPENAI_MODEL", "gpt-4o-mini")
-            if provider == "openai"
-            else os.getenv("GEMINI_MODEL", "gemini-3.1-flash-lite")
-        )
+        provider_defaults = {
+            "google-groq": os.getenv("GROQ_MODEL", "openai/gpt-oss-120b"),
+            "google-genai": os.getenv("GEMINI_MODEL", "gemini-3.1-flash-lite"),
+            "cohere": os.getenv("COHERE_MODEL", "command-a-plus-05-2026"),
+            "mistral": os.getenv("MISTRAL_MODEL", "mistral-large-latest"),
+            "openrouter": os.getenv("OPENROUTER_MODEL", ""),
+        }
+        if provider not in provider_defaults:
+            raise ValueError("Unsupported model provider")
+        selected_model = model or provider_defaults[provider]
         if provider == "google-groq":
             self.router = ChatGroq(model=selected_model, temperature=0, **kwargs)
-            self.router = self.router.with_structured_output(
-                schema=SchemaRouter, method="json_schema", strict=True
-            )
-        elif provider == "openai":
-            openai_api_key = os.getenv("OPENAI_API_KEY")
-            if openai_api_key:
-                kwargs.setdefault("api_key", openai_api_key)
-            self.router = ChatOpenAI(model=selected_model, temperature=0, **kwargs)
             self.router = self.router.with_structured_output(
                 schema=SchemaRouter, method="json_schema", strict=True
             )
@@ -105,27 +49,48 @@ class TaskRouter:
             self.router = ChatGoogleGenerativeAI(
                 model=selected_model, temperature=0, **kwargs
             ).with_structured_output(SchemaRouter)
-        elif provider == "ollama":
-            self.router = _OllamaTaskRouter(selected_model)
-        else:
-            raise ValueError("provider must be 'google-groq', 'google-genai', 'openai', or 'ollama'")
-
-
-    def classify_and_rewrite_query(self, prompt: str):
-
-        if is_explicit_multistep_request(prompt):
-            return MultiStepResponse, SchemaRouter(
-                schema_type="MultiStepResponse",
-                rewritten_prompt=prompt.strip(),
+        elif provider == "cohere":
+            kwargs.setdefault("cohere_api_key", os.getenv("COHERE_API_KEY"))
+            self.router = ChatCohere(
+                model=selected_model, temperature=0, **kwargs
+            ).with_structured_output(SchemaRouter, method="json_schema")
+        elif provider == "mistral":
+            kwargs.setdefault("api_key", os.getenv("MISTRAL_API_KEY"))
+            self.router = ChatMistralAI(
+                model=selected_model, temperature=0, **kwargs
+            ).with_structured_output(SchemaRouter, method="json_schema")
+        elif provider == "openrouter":
+            kwargs.setdefault(
+                "api_key", os.getenv("OPENROUTER_API_KEY") or os.getenv("OPEN_ROUTER_API_KEY")
             )
-
-        system_message = """ 
+            self.router = ChatOpenRouter(
+                model=selected_model, temperature=0, **kwargs
+            ).with_structured_output(
+                SchemaRouter, method="json_schema", strict=True
+            )
+    def classify_and_rewrite_query(self, prompt: str):
+        system_message = """
             You are a task classification assistant for an educational
             content generation application.
 
             Your job is to identify which output schema best matches
             the user's requested task.
 
+            All five listed schemas are supported by the downstream model
+            generation pipeline. Never claim that only Generic_Response is
+            supported. Select the schema from the user's requested deliverable:
+            GeneratedNotes for structured notes, FlashcardDeck for flashcards,
+            Assessment for a quiz or test, Generic_Response for an answer or
+            explanation, and MultiStepResponse for two or more distinct
+            explicitly requested deliverable types.
+
+            Classification examples:
+            - "Write study notes about photosynthesis" -> GeneratedNotes
+            - "Make flashcards about cell division" -> FlashcardDeck
+            - "Create a quiz about ecosystems" -> Assessment
+            - "What is photosynthesis?" -> Generic_Response
+            - "Explain photosynthesis and make flashcards" -> MultiStepResponse
+            - "Create notes and a quiz about cellular respiration" -> MultiStepResponse
 
             Classification rules:
             1. Choose the schema that most closely matches the user's
@@ -184,12 +149,19 @@ class TaskRouter:
                programming languages, and output-format requirements.
 
 """
+        user_dict = {
+            "role": "user",
+            "content": f"TASK:\n{prompt}\n\n",
+        }
+        messages = [
+            {"role": "system", "content": system_message},
+            user_dict,
+        ]
         output: BaseModel = generate_and_throw_if_malformed(
-            prompt,
+            messages,
             self.router,
             3,
             SchemaRouter,
-            system_message=system_message,
         )
 
         return TASK_ROUTER[output.schema_type], output
