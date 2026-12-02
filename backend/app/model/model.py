@@ -77,33 +77,16 @@ PROMPT_INSTRUCTION = {
         "alternatives are wrong. Follow the Assessment schema exactly."
     ),
     MultiStepResponse: (
-        "Generate only the deliverable types explicitly requested by the user. "
-        "The generic_response field is an ordered list of RichContentBlock items "
-        "and is used only for a separately requested explanation; use text blocks "
-        "for Markdown prose, math blocks for raw LaTeX without dollar delimiters, "
-        "and code blocks for source code without Markdown fences. Leave this list "
-        "empty when no separate explanation was requested. Populate notes with "
-        "one to ten valid GeneratedNotes objects only when notes were requested; "
-        "otherwise set it to null. Populate flashcards with one to ten valid "
-        "FlashcardDeck objects only when flashcards were requested; otherwise "
-        "set it to null. Populate quiz with one to ten valid Assessment objects "
-        "only when a quiz, test, or practice assessment was "
-        "requested; otherwise set it to null. Do not add deliverables merely "
-        "because they would be useful, and do not treat an ordinary question's "
-        "implied answer as a separately requested explanation. Follow the "
-        "MultiStepResponse schema exactly, and ensure each populated sub-schema "
-        "independently satisfies its validation rules. When the user requests "
-        "repeated deliverables tied to different topics (for example, two sets "
-        "of notes on different topics and a corresponding flashcard deck and quiz "
-        "for each), use study_sets. Create one study_sets entry per requested "
-        "topic, up to the schema maximum of ten, in the user's order. Put only that topic's notes, matching "
-        "flashcards, and matching quiz inside the same entry. Never flatten "
-        "topic-paired outputs into unrelated top-level lists. Preserve requested "
-        "counts per topic: 'two sets' means two study_sets entries, not two total "
-        "notes sections, decks, or questions. Do not merge topics or reuse one "
-        "topic's material in another set. If the prompt asks for different "
-        "combinations per topic, use study_sets for paired groups and top-level "
-        "deliverable arrays only for explicitly requested unpaired extras."
+        "Generate only deliverable types explicitly requested by the user. Use "
+        "generic_response for a separately requested explanation, notes for "
+        "requested study notes, flashcards for requested cards, and quiz for a "
+        "requested assessment. Leave unrequested fields empty or null. For "
+        "requests covering several topics, preserve topic order in titles and "
+        "content, and keep each requested deliverable clearly associated with "
+        "its topic within the corresponding top-level array. Follow the "
+        "MultiStepResponse schema and each populated item schema. Do not add "
+        "unrequested deliverables or treat an ordinary question's implied answer "
+        "as a separately requested explanation."
     ),
 }
 
@@ -164,10 +147,9 @@ def generation_config(mode: str, model: str, schema_type: type[BaseModel]) -> di
 
 load_dotenv(ENV_PATH / "api_key.env")
 
-MAX_HISTORY_TOKENS = 100_000
+MAX_HISTORY_TOKENS = 10000
 
 class Model:
-    history: list[str] | None
 
     def __init__(self, mode: str, model: str, **kwargs):
 
@@ -284,7 +266,7 @@ class Model:
         if self.mode == "google-genai" and schema_type is MultiStepResponse:
             system_message += (
                 " Return one JSON object with exactly these top-level keys: "
-                "generic_response, notes, flashcards, quiz, study_sets. "
+                "generic_response, notes, flashcards, and quiz. "
                 "Each generic_response item must use block_type and content "
                 "(block_type is text, math, or code). Each notes item must use "
                 "title and sections; sections is an array. Each section must "
@@ -292,8 +274,7 @@ class Model:
                 "as an array of strings, and context as one string. Each "
                 "generic_response item must contain block_type and content. "
                 "Set unrequested notes, flashcards, "
-                "and quiz fields to null, and set study_sets to an empty array "
-                "unless the request explicitly pairs deliverables by topic. "
+                "and quiz fields to null when unrequested. "
                 "Use the exact key names; do not substitute aliases such as "
                 "type, text, heading, or summary."
             )

@@ -256,19 +256,16 @@ function normalizeMultiStepResponse(value) {
   const notes = asList(response.notes);
   const flashcards = asList(response.flashcards);
   const quiz = asList(response.quiz);
-  const studySets = Array.isArray(response.study_sets) ? response.study_sets : [];
   return {
     generic_response: Array.isArray(response.generic_response) ? response.generic_response : [],
     notes: notes.filter((item) => isObject(item) && Array.isArray(item.sections)),
     flashcards: flashcards.filter((item) => isObject(item) && Array.isArray(item.cards)),
     quiz: quiz.filter((item) => isObject(item) && Array.isArray(item.questions)),
-    study_sets: studySets.filter((item) => isObject(item) && isObject(item.notes) && isObject(item.flashcards) && isObject(item.quiz)),
     invalidFields: [
       ...(notes.some((item) => !isObject(item) || !Array.isArray(item.sections)) ? ["notes"] : []),
       ...(flashcards.some((item) => !isObject(item) || !Array.isArray(item.cards)) ? ["flashcards"] : []),
       ...(quiz.some((item) => !isObject(item) || !Array.isArray(item.questions)) ? ["quiz"] : []),
       ...(response.generic_response !== undefined && !Array.isArray(response.generic_response) ? ["generic_response"] : []),
-      ...(studySets.some((item) => !isObject(item) || !isObject(item.notes) || !isObject(item.flashcards) || !isObject(item.quiz)) ? ["study_sets"] : []),
     ],
   };
 }
@@ -281,7 +278,6 @@ function MultiStepContent({ response, onSaveNotes, onSaveQuiz, onSaveFlashcards 
     ...(normalized.notes.length ? [{ key: "notes", label: `Notes (${normalized.notes.length})` }] : []),
     ...(normalized.flashcards.length ? [{ key: "flashcards", label: `Flashcards (${normalized.flashcards.length})` }] : []),
     ...(normalized.quiz.length ? [{ key: "quiz", label: `Quizzes (${normalized.quiz.length})` }] : []),
-    ...(normalized.study_sets.length ? [{ key: "study_sets", label: `Study sets (${normalized.study_sets.length})` }] : []),
   ];
   const selectedTab = tabs.some((tab) => tab.key === activeTab) ? activeTab : tabs[0]?.key ?? "";
 
@@ -326,27 +322,6 @@ function MultiStepContent({ response, onSaveNotes, onSaveQuiz, onSaveFlashcards 
       )}
       {selectedTab === "quiz" && normalized.quiz.length > 0 && (
         <div className="space-y-5">{normalized.quiz.map((item, index) => <AssessmentContent key={`quiz-${index}`} response={item} onSave={onSaveQuiz} />)}</div>
-      )}
-      {selectedTab === "study_sets" && normalized.study_sets.length > 0 && (
-        <div className="space-y-6">
-          {normalized.study_sets.map((studySet, index) => (
-            <section key={`study-set-${index}`} className="space-y-4 rounded-2xl border border-indigo-100 bg-indigo-50/40 p-4">
-              <h3 className="text-lg font-semibold text-slate-900">{studySet.topic || `Study set ${index + 1}`}</h3>
-              <div className="space-y-4 rounded-xl bg-white p-4">
-                <h4 className="font-semibold text-slate-800">Notes</h4>
-                <NotesContent response={studySet.notes} onSave={onSaveNotes} />
-              </div>
-              <div className="space-y-4 rounded-xl bg-white p-4">
-                <h4 className="font-semibold text-slate-800">Flashcards</h4>
-                <InteractiveFlashcards response={studySet.flashcards} onSave={onSaveFlashcards} />
-              </div>
-              <div className="space-y-4 rounded-xl bg-white p-4">
-                <h4 className="font-semibold text-slate-800">Quiz</h4>
-                <AssessmentContent response={studySet.quiz} onSave={onSaveQuiz} />
-              </div>
-            </section>
-          ))}
-        </div>
       )}
       {normalized.invalidFields.includes("generic_response") && <p role="status" className="text-xs text-amber-700">The explanation field has an invalid response shape.</p>}
       {normalized.invalidFields.length > 0 && <p role="status" className="text-xs text-amber-700">Some fields were populated but have an invalid response shape: {normalized.invalidFields.join(", ")}.</p>}

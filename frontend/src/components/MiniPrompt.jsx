@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import api from "../api/apiClient";
 import { schemaGenerators } from "../api/schemaGeneration";
 import { mergeModelCatalog } from "../api/modelCatalog";
@@ -108,10 +108,7 @@ function GeneratedPreview({ result }) {
     );
   }
 
-  if (schema === "MultiStepResponse") {
-    const sets = response.study_sets ?? [];
-    return sets.length ? <ul className="space-y-2 text-sm text-slate-700">{sets.map((set, index) => <li key={`${set.topic}-${index}`} className="rounded-lg bg-white p-3"><p className="font-semibold">{set.topic}</p><p className="mt-1 text-slate-500">{set.notes?.sections?.length ?? 0} note sections · {set.flashcards?.cards?.length ?? 0} flashcards · {set.quiz?.questions?.length ?? 0} quiz questions</p></li>)}</ul> : <p className="whitespace-pre-wrap text-sm text-slate-700">{response.generic_response?.map((block) => block.content).filter(Boolean).join("\n") || "Generated successfully."}</p>;
-  }
+  if (schema === "MultiStepResponse") return <p className="whitespace-pre-wrap text-sm text-slate-700">{response.generic_response?.map((block) => block.content).filter(Boolean).join("\n") || "Generated successfully."}</p>;
   if (schema === "GenericResponse") return <p className="whitespace-pre-wrap text-sm leading-6 text-slate-700">{response.txt}</p>;
   return <p className="text-sm text-slate-700">Generated successfully.</p>;
 }
@@ -130,6 +127,10 @@ export default function MiniPrompt({ kind, onSaved }) {
   const [saving, setSaving] = useState(false);
   const [saveStatus, setSaveStatus] = useState("");
   const [added, setAdded] = useState(false);
+  const [documents, setDocuments] = useState([]);
+  const [useDocuments, setUseDocuments] = useState(false);
+  const [uploading, setUploading] = useState(false);
+  const fileInputRef = useRef(null);
 
   useEffect(() => {
     let active = true;
@@ -145,6 +146,14 @@ export default function MiniPrompt({ kind, onSaved }) {
 
   useEffect(() => {
     let active = true;
+    api.get("/documents/").then(({ data }) => {
+      if (active) setDocuments(Array.isArray(data) ? data : data?.results ?? []);
+    }).catch(() => { if (active) setError("Couldn't load your source files."); });
+    return () => { active = false; };
+  }, []);
+
+  useEffect(() => {
+    let active = true;
     if (!result) { setCollections([]); setCollectionId(""); return () => { active = false; }; }
     api.get(config.collectionPath).then(({ data }) => {
       if (!active) return;
@@ -155,18 +164,76 @@ export default function MiniPrompt({ kind, onSaved }) {
     return () => { active = false; };
   }, [config, result]);
 
+  const uploadFiles = async (event) => {
+    const files = Array.from(event.target.files ?? []);
+    if (!files.length) return;
+    const allowed = [".pdf", ".txt", ".docx", ".md"];
+    if (files.some((file) => !allowed.some((ext) => file.name.toLowerCase().endsWith(ext)))) {
+      setError("Choose PDF, TXT, DOCX, or MD files.");
+      event.target.value = "";
+      return;
+    }
+    if (files.length > 8 || documents.length + files.length > 20) {
+      setError(files.length > 8 ? "Select up to 8 files per upload." : "You can store up to 20 source files.");
+      event.target.value = "";
+      return;
+    }
+    setUploading(true); setError("");
+    try {
+      for (const file of files) {
+        const formData = new FormData();
+        formData.append("file", file);
+        await api.post("/documents/", formData, { headers: { "Content-Type": "multipart/form-data" } });
+      }
+      const { data } = await api.get("/documents/");
+      setDocuments(Array.isArray(data) ? data : data?.results ?? []);
+      setUseDocuments(true);
+    } catch (uploadError) {
+      setError(uploadError.response?.data?.detail || "Couldn't upload those files. Please try again.");
+    } finally {
+      setUploading(false);
+      event.target.value = "";
+    }
+  };
+
   const submit = async (event) => {
     event.preventDefault();
     const cleanPrompt = prompt.trim();
     if (!cleanPrompt || !modelChoice || generating) return;
     setGenerating(true); setError(""); setResult(null); setSaveStatus(""); setAdded(false);
     try {
-      const { data } = await schemaGenerators[config.schemaType]({ prompt: config.instruction(cleanPrompt), provider: modelChoice.provider, model: modelChoice.model, use_documents: false });
+      const { data } = await schemaGenerators[config.schemaType]({ prompt: config.instruction(cleanPrompt), provider: modelChoice.provider, model: modelChoice.model, use_documents: useDocuments });
       setResult({ schema_type: data.schema_type, response: data.response });
       setPrompt("");
     } catch (requestError) {
       setError(requestError.response?.data?.detail || "Couldn't generate that right now. Please try again.");
     } finally { setGenerating(false); }
+  };
+
+  const saveFlashcardsAsDeck = async () => {
+    if (kind !== "flashcards" || !result || saving || added) return;
+    const cards = result.response.cards ?? [];
+    if (!cards.length) { setSaveStatus("There are no flashcards to save."); return; }
+    setSaving(true); setSaveStatus("");
+    try {
+      const { data: deck } = await api.post("/decks/", {
+        title: result.response.title || "Generated Flashcards",
+        description: `${cards.length} AI-generated flashcards`,
+      });
+      const saved = await Promise.allSettled(cards.map((card) => api.post("/cards/", {
+        deck: deck.id, front: card.question, back: card.answer,
+      })));
+      const savedCount = saved.filter((item) => item.status === "fulfilled").length;
+      if (savedCount === cards.length) {
+        setSaveStatus(`Saved ${savedCount} flashcards to ${deck.title}.`);
+        setAdded(true);
+      } else {
+        setSaveStatus(`Created ${deck.title}; saved ${savedCount} of ${cards.length} flashcards.`);
+        setAdded(savedCount === cards.length);
+      }
+    } catch (saveError) {
+      setSaveStatus(saveError.response?.data?.detail || "Couldn't save this flashcard deck.");
+    } finally { setSaving(false); }
   };
 
   const addToCollection = async () => {
@@ -207,6 +274,12 @@ export default function MiniPrompt({ kind, onSaved }) {
         <label className="text-xs font-medium text-slate-600">Provider<select value={modelChoice?.provider ?? ""} onChange={(event) => { const next = catalog.find((item) => item.provider === event.target.value); setModelChoice(next ? { provider: next.provider, model: next.models[0]?.id ?? "" } : null); }} className="mt-1 block w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm">{catalog.filter((item) => item.configured && item.models?.length).map((item) => <option key={item.provider} value={item.provider}>{item.label}</option>)}</select></label>
         <label className="text-xs font-medium text-slate-600">Model<select value={modelChoice?.model ?? ""} onChange={(event) => setModelChoice((current) => current ? { ...current, model: event.target.value } : current)} className="mt-1 block w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm">{(catalog.find((item) => item.provider === modelChoice?.provider)?.models ?? []).map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}</select></label>
       </div>
+      <div className="mb-3 flex flex-wrap items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 p-3">
+        <input ref={fileInputRef} type="file" multiple accept=".pdf,.txt,.docx,.md" onChange={uploadFiles} className="sr-only" />
+        <button type="button" onClick={() => fileInputRef.current?.click()} disabled={uploading} className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100 disabled:opacity-50">{uploading ? "Uploading?" : "Upload files"}</button>
+        <label className="flex items-center gap-2 text-xs text-slate-600"><input type="checkbox" checked={useDocuments} onChange={(event) => setUseDocuments(event.target.checked)} disabled={!documents.length || uploading} />Use my source files ({documents.length})</label>
+        {documents.length > 0 && <span className="w-full truncate text-xs text-slate-500">{documents.map((file) => file.original_name || file.filename || file.name).join(", ")}</span>}
+      </div>
       <form onSubmit={submit} className="flex flex-col gap-2 sm:flex-row sm:items-end">
         <label className="sr-only" htmlFor={`mini-prompt-${kind}`}>{config.placeholder}</label>
         <textarea id={`mini-prompt-${kind}`} value={prompt} onChange={(event) => setPrompt(event.target.value)} maxLength={5000} rows={2} placeholder={config.placeholder} className="min-h-11 w-full resize-y rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm text-slate-800 outline-none placeholder:text-slate-400 focus:border-indigo-400 focus:bg-white focus:ring-2 focus:ring-indigo-100" />
@@ -215,6 +288,7 @@ export default function MiniPrompt({ kind, onSaved }) {
       {error && <p role="alert" className="mt-2 text-sm text-rose-700">{error}</p>}
       {result && <div className="mt-4 rounded-xl border border-indigo-100 bg-indigo-50/60 p-3" aria-live="polite">
         <div className="max-h-80 overflow-y-auto"><GeneratedPreview key={`${result.schema_type}-${result.response?.title ?? "result"}`} result={result} /></div>
+        {kind === "flashcards" && <button type="button" onClick={saveFlashcardsAsDeck} disabled={saving || added} className="mt-3 rounded-lg bg-indigo-600 px-3 py-2 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-50">{saving ? "Saving?" : added ? "Saved as deck" : "Save flashcards as a new deck"}</button>}
         {!["MultiStepResponse", "GenericResponse"].includes(result.schema_type) && <div className="mt-3 flex flex-col gap-2 border-t border-indigo-100 pt-3 sm:flex-row sm:items-center">
           {collections.length ? <><label className="sr-only" htmlFor={`collection-${kind}`}>Choose an existing {config.collectionLabel}</label><select id={`collection-${kind}`} value={collectionId} onChange={(event) => setCollectionId(event.target.value)} className="min-w-0 flex-1 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm">{collections.map((item) => <option key={item.id} value={item.id}>{item.title || `Untitled ${config.collectionLabel}`}</option>)}</select><button type="button" disabled={saving || added || !collectionId} onClick={addToCollection} className="rounded-lg bg-indigo-600 px-3 py-2 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-50">{saving ? "Adding…" : added ? "Added" : `Add to existing ${config.collectionLabel}`}</button></> : <p className="text-sm text-slate-600">Create a {config.collectionLabel} first to save this output.</p>}
         </div>}

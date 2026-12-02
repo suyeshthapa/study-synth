@@ -31,7 +31,7 @@ GROQ_MODELS = {
 }
 COHERE_MODELS = {"command-a-03-2025", "command-a-plus-05-2026"}
 MISTRAL_MODELS = {"mistral-large-latest", "mistral-small-latest", "ministral-8b-latest"}
-OPENROUTER_MODELS: set[str] = {"openai/gpt-oss-120b:free"}
+OPENROUTER_MODELS: set[str] = {"deepseek/deepseek-r1:free", "qwen/qwen3-235b-a22b:free"}
 
 _CACHE_SECONDS = 300
 _catalog_cache: dict | None = None

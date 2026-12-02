@@ -26,7 +26,6 @@ class GeminiMultiStepGenerationTests(unittest.TestCase):
             }],
             "flashcards": None,
             "quiz": None,
-            "study_sets": [],
         }
         raw_llm = Mock()
         raw_llm.bind.return_value = RunnableLambda(
