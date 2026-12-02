@@ -127,19 +127,9 @@ class Assessment(BaseModel):
     questions: list[AssessmentQuestion] = Field(min_length=1, max_length=50, description="One to fifty questions. Use one correct_answer label for single choice and multiple labels for select all that apply.")
 
 
-class StudySet(BaseModel):
-    """A topic-scoped group of deliverables that must remain associated."""
-    model_config = ConfigDict(strict=True, extra="forbid")
-
-    topic: str = Field(min_length=1, max_length=160, description="The topic covered by this complete study set.")
-    notes: GeneratedNotes = Field(description="Notes for this topic only.")
-    flashcards: FlashcardDeck = Field(description="Flashcards for this topic only; do not mix cards from another study set.")
-    quiz: Assessment = Field(description="A quiz for this topic only; do not mix questions from another study set.")
-
-
 class MultiStepResponse(BaseModel):
-    """Explicitly requested deliverables, including topic-aligned study bundles."""
-    model_config = ConfigDict(extra="forbid")
+    """Combined response containing only the explicitly requested deliverables."""
+    model_config = ConfigDict(extra="ignore", strict=False)
 
     generic_response: list[RichContentBlock] = Field(
         default_factory=list,
@@ -147,41 +137,19 @@ class MultiStepResponse(BaseModel):
     )
     notes: list[GeneratedNotes] | None = Field(
         default=None,
-        min_length=1,
         max_length=10,
-        description="One to ten structured study note documents. Populate only when the user explicitly requested notes; otherwise null."
+        description="Zero to ten structured study note documents. Populate only when the user explicitly requested notes; otherwise null."
     )
     flashcards: list[FlashcardDeck] | None = Field(
         default=None,
-        min_length=1,
         max_length=10,
-        description="One to ten flashcard decks. Populate only when the user explicitly requested flashcards; otherwise null."
+        description="Zero to ten flashcard decks. Populate only when the user explicitly requested flashcards; otherwise null."
     )
     quiz: list[Assessment] | None = Field(
         default=None,
-        min_length=1,
         max_length=10,
-        description="One to ten practice assessments. Populate only when the user explicitly requested quizzes, tests, or practice assessments; otherwise null."
+        description="Zero to ten practice assessments. Populate only when the user explicitly requested quizzes, tests, or practice assessments; otherwise null."
     )
-    study_sets: list[StudySet] = Field(
-        default_factory=list,
-        max_length=10,
-        description="Use for repeated per-topic requests such as 'for each topic generate notes, flashcards, and a quiz'. Create one item per requested topic (up to ten), keeping that topic's notes, flashcards, and quiz together and in the requested order. Leave empty unless the user asks for paired or corresponding deliverables."
-    )
-
-    @model_validator(mode="after")
-    def require_multiple_deliverables(self):
-        populated = sum(
-            (
-                bool(self.generic_response),
-                bool(self.notes),
-                bool(self.flashcards),
-                bool(self.quiz),
-            )
-        ) + (3 if self.study_sets else 0)
-        if populated < 2:
-            raise ValueError("MultiStepResponse requires at least two requested deliverables")
-        return self
 
 
 

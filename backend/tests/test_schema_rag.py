@@ -16,7 +16,6 @@ from app.schema import (
     FlashcardDeck,
     GeneratedNotes,
     MultiStepResponse,
-    StudySet,
 )
 
 
@@ -65,27 +64,16 @@ def valid_deck(title="Cards", count=1):
     )
 
 
-def valid_study_set(topic):
-    return StudySet(
-        topic=topic,
-        notes=valid_notes(f"{topic} notes"),
-        flashcards=valid_deck(f"{topic} cards"),
-        quiz=valid_assessment(),
-    )
-
-
 class MultiStepResponsePathologicalTests(unittest.TestCase):
-    def test_rejects_single_deliverable_in_every_permutation(self):
-        single_fields = (
+    def test_accepts_partial_single_deliverables(self):
+        for field in (
             {"generic_response": [{"block_type": "text", "content": "Only prose"}]},
             {"notes": [valid_notes()]},
             {"flashcards": [valid_deck()]},
             {"quiz": [valid_assessment()]},
-        )
-        for field in single_fields:
+        ):
             with self.subTest(field=tuple(field)):
-                with self.assertRaises(ValidationError):
-                    MultiStepResponse(**field)
+                self.assertIsInstance(MultiStepResponse(**field), MultiStepResponse)
 
     def test_accepts_each_pair_of_distinct_deliverable_types(self):
         types = {
@@ -147,68 +135,11 @@ class MultiStepResponsePathologicalTests(unittest.TestCase):
         self.assertEqual(len(parsed.flashcards), 3)
         self.assertEqual(len(parsed.quiz), 3)
 
-    def test_accepts_five_topic_aligned_complete_study_sets(self):
-        topics = ["Cell biology", "Ecology", "Genetics", "Geology", "Physics"]
-        parsed = MultiStepResponse(study_sets=[valid_study_set(topic) for topic in topics])
-        self.assertEqual([item.topic for item in parsed.study_sets], topics)
-        self.assertEqual(parsed.study_sets[1].notes.title, "Ecology notes")
-        self.assertEqual(parsed.study_sets[1].flashcards.title, "Ecology cards")
-
-    def test_rejects_empty_study_sets(self):
-        with self.assertRaises(ValidationError):
-            MultiStepResponse(study_sets=[])
-
-    def test_accepts_maximum_ten_study_sets(self):
-        parsed = MultiStepResponse(
-            study_sets=[valid_study_set(f"Topic {i}") for i in range(10)]
-        )
-        self.assertEqual(len(parsed.study_sets), 10)
-
-    def test_rejects_more_than_ten_study_sets(self):
-        with self.assertRaises(ValidationError):
-            MultiStepResponse(study_sets=[valid_study_set(str(i)) for i in range(11)])
-
-    def test_study_set_requires_all_corresponding_components(self):
-        for missing in ("notes", "flashcards", "quiz"):
-            fields = {
-                "topic": "Ecology",
-                "notes": valid_notes(),
-                "flashcards": valid_deck(),
-                "quiz": valid_assessment(),
-            }
-            fields.pop(missing)
-            with self.subTest(missing=missing):
-                with self.assertRaises(ValidationError):
-                    StudySet(**fields)
-
-    def test_study_set_rejects_empty_topic_and_unknown_keys(self):
-        base = {
-            "notes": valid_notes(),
-            "flashcards": valid_deck(),
-            "quiz": valid_assessment(),
-        }
-        with self.assertRaises(ValidationError):
-            StudySet(topic="", **base)
-        with self.assertRaises(ValidationError):
-            StudySet(topic="Topic", extra="unexpected", **base)
-
-    def test_rejects_four_hundred_character_study_set_topic(self):
-        with self.assertRaises(ValidationError):
-            StudySet(
-                topic="x" * 161,
-                notes=valid_notes(),
-                flashcards=valid_deck(),
-                quiz=valid_assessment(),
-            )
-
-    def test_rejects_empty_optional_lists(self):
+    def test_accepts_empty_optional_lists(self):
         for field in ("notes", "flashcards", "quiz"):
             with self.subTest(field=field):
-                with self.assertRaises(ValidationError):
-                    MultiStepResponse(
-                        generic_response=[{"block_type": "text", "content": "Overview"}],
-                        **{field: []},
-                    )
+                parsed = MultiStepResponse(**{field: []})
+                self.assertEqual(getattr(parsed, field), [])
 
     def test_rejects_eleven_optional_items_per_field(self):
         over_limit = {
@@ -258,13 +189,12 @@ class MultiStepResponsePathologicalTests(unittest.TestCase):
                         notes=value,
                     )
 
-    def test_rejects_unknown_top_level_keys(self):
-        with self.assertRaises(ValidationError):
-            MultiStepResponse(
-                generic_response=[{"block_type": "text", "content": "Overview"}],
-                notes=[valid_notes()],
-                surprise="must not be silently accepted",
-            )
+    def test_ignores_unknown_top_level_keys(self):
+        parsed = MultiStepResponse(
+            notes=[valid_notes()],
+            surprise="ignored by the permissive top-level schema",
+        )
+        self.assertEqual(len(parsed.notes), 1)
 
     def test_rejects_malformed_nested_notes_and_decks(self):
         malformed_cases = (
@@ -332,18 +262,6 @@ class MultiStepResponsePathologicalTests(unittest.TestCase):
         self.assertEqual(parsed.model_dump(mode="json"), original.model_dump(mode="json"))
         self.assertEqual(len(json.loads(encoded)["quiz"]), 2)
 
-    def test_json_round_trip_preserves_topic_pairings_and_order(self):
-        topics = ["Volcanoes", "Earthquakes"]
-        parsed = MultiStepResponse.model_validate_json(
-            MultiStepResponse(
-                study_sets=[valid_study_set(topic) for topic in topics]
-            ).model_dump_json()
-        )
-        self.assertEqual([item.topic for item in parsed.study_sets], topics)
-        for item in parsed.study_sets:
-            self.assertTrue(item.notes.title.startswith(item.topic))
-            self.assertTrue(item.flashcards.title.startswith(item.topic))
-
     def test_schema_is_nullable_list_with_provider_visible_bounds(self):
         schema = MultiStepResponse.model_json_schema()
         for field in ("notes", "flashcards", "quiz"):
@@ -353,7 +271,7 @@ class MultiStepResponsePathologicalTests(unittest.TestCase):
                     item for item in field_schema["anyOf"]
                     if item.get("type") == "array"
                 )
-                self.assertEqual(list_schema["minItems"], 1)
+                self.assertNotIn("minItems", list_schema)
                 self.assertEqual(list_schema["maxItems"], 10)
 
 
@@ -446,29 +364,6 @@ class MultiStepRouterAndRagTests(unittest.TestCase):
         model_class.return_value.chat.assert_called_once_with(
             "Rewrite", "", MultiStepResponse
         )
-
-    @patch("app.rag.rag_pipeline.TaskRouter")
-    @patch("app.rag.rag_pipeline.Model")
-    @patch("app.rag.rag_pipeline.Embedder")
-    @patch("app.rag.rag_pipeline.VectorDB")
-    def test_rag_returns_ordered_topic_matched_sets_unchanged(
-        self, vector_db, embedder, model_class, task_router
-    ):
-        prompt = "Generate two paired topic bundles."
-        task_router.return_value.classify_and_rewrite_query.return_value = (
-            MultiStepResponse,
-            SimpleNamespace(rewritten_prompt=prompt),
-        )
-        expected = MultiStepResponse(
-            study_sets=[valid_study_set("Topic A"), valid_study_set("Topic B")]
-        )
-        model_class.return_value.chat.return_value = expected
-        pipeline = RAGPipeline(chunk_size=64, chunk_overlap=8, top_k=1)
-        result = pipeline.generate_response_for_user(
-            prompt, "test-model", user_id=4, source_context="reference"
-        )
-        self.assertIs(result, expected)
-        self.assertEqual([item.topic for item in result.study_sets], ["Topic A", "Topic B"])
 
 
 if __name__ == "__main__":

@@ -17,12 +17,10 @@ class MultiStepResponseTests(unittest.TestCase):
 
         self.assertEqual(len(response.notes), 2)
 
-    def test_optional_deliverable_lists_reject_empty_lists(self):
-        with self.assertRaises(ValidationError):
-            MultiStepResponse(
-                generic_response=[{"block_type": "text", "content": "Overview"}],
-                notes=[],
-            )
+    def test_accepts_partial_and_empty_deliverables(self):
+        response = MultiStepResponse(notes=[], flashcards=None, unexpected="ignored")
+        self.assertEqual(response.notes, [])
+        self.assertIsNone(response.flashcards)
 
     def test_optional_deliverable_lists_reject_more_than_ten_items(self):
         with self.assertRaises(ValidationError):

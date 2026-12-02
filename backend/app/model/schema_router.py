@@ -126,18 +126,10 @@ class TaskRouter:
                 notes and flashcards", "create flashcards plus notes", "give me
                 notes along with a quiz", and "explain the topic, then make notes
                 and flashcards". Never collapse these into a single schema.
-            12. Recognize aligned/repeated requests such as "generate two sets of
-                notes covering different topics, then make a corresponding set of
-                flashcards and a quiz for each note." Route this to
-                MultiStepResponse. Preserve the requested set count and topic
-                order in the rewritten prompt. Tell the generation stage to create
-                one study_sets entry per topic, with that topic's notes, flashcards,
-                and quiz together. Do not combine topics, swap their materials,
-                or flatten the paired results into unrelated arrays.
-            13. Treat words such as "each", "corresponding", "respectively",
-                "for every topic", and "one set per topic" as alignment constraints.
-                Keep those constraints in rewritten_prompt verbatim or in a clear
-                equivalent; never simplify them away.
+            12. For requests covering multiple topics, preserve their order and
+                include each explicitly requested deliverable in the corresponding
+                top-level MultiStepResponse field. Keep topic names clear in titles
+                and content; do not invent another response schema.
 
             Additionally, you must rewrite the user prompt in the following manner.
 
