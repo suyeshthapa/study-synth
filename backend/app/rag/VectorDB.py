@@ -105,11 +105,11 @@ class VectorDB:
         return collection
 
 
-    def add(self, user_id: str, chunks: list[Chunk], embeddings: list[list[float]]):
+    def add(self, user_id: str, doc_id: str, new_ids: list[str],  chunks: list[Chunk], embeddings: list[list[float]]):
 
         collection = self.get_or_create_db_for_user(user_id)
 
-        ids = [f"{c.document_metadata.get('doc_id')}:{c.index}" for c in chunks]
+        ids = [f"{c.document_metadata.get('doc_id')}:{c.chunk_hash}" for c in chunks]
 
         docs = [c.text for c in chunks]
 
@@ -127,6 +127,24 @@ class VectorDB:
             for c in chunks
 
         ]
+
+        if (new_ids):
+
+            old_ids = set(collection.get(
+            where = {"doc_id": doc_id},
+            include = []
+            )["ids"])
+
+            new_ids = set(new_ids)
+
+            stale_ids = set(old_ids) - set(new_ids)
+
+            if stale_ids:
+
+                collection.delete(ids = list(old_ids))
+
+
+        
 
         collection.add(
             ids = ids,
@@ -147,6 +165,8 @@ class VectorDB:
         for doc, dist, metadata in zip(query_info["documents"][0], query_info["distances"][0], query_info["metadatas"][0]):
 
             metadata.pop("chunk_hash")
+
+            metadata.pop("doc_text_id")
 
             sim_lst.append( sim_scores(doc, score = float(dist), **metadata) )
 
@@ -169,8 +189,7 @@ def main():
     Vector databases store embeddings and allow similarity searches.
     ChromaDB is a popular vector database.
 
-    Ollama allows developers to run language models locally.
-    It also provides embedding models for semantic search.
+    Ollama provides local embedding models for semantic search.
     """
 
     # Chunk document

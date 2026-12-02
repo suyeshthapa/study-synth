@@ -105,20 +105,39 @@ export default function StudyPage() {
               Card {index + 1} of {cards.length}
             </p>
 
-            {/* the card that can be clicked to flip */}
+            {/* Flip the study card in 3D while keeping both sides in the layout. */}
             <button
               type="button"
               onClick={() => setShowBack(!showBack)}
-              className="w-full mt-6 min-h-[240px] bg-white rounded-xl shadow-md p-8 flex flex-col items-center justify-center text-center hover:shadow-lg transition"
+              aria-label={showBack ? "Show question" : "Show answer"}
+              aria-pressed={showBack}
+              className="study-flip-scene mt-6 w-full rounded-xl text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-indigo-600"
             >
-              <span className="text-xs uppercase tracking-wide text-gray-500">
-                {showBack ? "Answer" : "Question"} · click to flip
-              </span>
-              <span className="mt-3 text-xl text-gray-900 whitespace-pre-wrap">
-                {showBack ? card.back : card.front}
+              <span className={`study-flip-card${showBack ? " is-flipped" : ""}`}>
+                <span
+                  aria-hidden={showBack}
+                  className="study-flip-face rounded-xl border border-indigo-100 bg-white p-8 text-center shadow-md transition-shadow hover:shadow-lg"
+                >
+                  <span className="text-xs font-semibold uppercase tracking-wide text-indigo-600">
+                    Question · click to reveal
+                  </span>
+                  <span className="mt-4 text-xl text-gray-900 whitespace-pre-wrap">
+                    {card.front}
+                  </span>
+                </span>
+                <span
+                  aria-hidden={!showBack}
+                  className="study-flip-face study-flip-back rounded-xl border border-emerald-100 bg-emerald-50 p-8 text-center shadow-md"
+                >
+                  <span className="text-xs font-semibold uppercase tracking-wide text-emerald-700">
+                    Answer · click to return
+                  </span>
+                  <span className="mt-4 text-xl text-gray-900 whitespace-pre-wrap">
+                    {card.back}
+                  </span>
+                </span>
               </span>
             </button>
-
             <div className="flex items-center justify-between mt-6">
               <button
                 onClick={goPrev}

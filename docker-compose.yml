@@ -28,6 +28,7 @@ services:
       - DEBUG=True
       - OLLAMA_HOST=${OLLAMA_HOST:-http://host.docker.internal:11434}
       - RAG_EMBEDDING_MODEL=${RAG_EMBEDDING_MODEL:-hf.co/CompendiumLabs/bge-base-en-v1.5-gguf:Q4_K_M}
+      - RAG_USE_CACHED_EMBEDDER=${RAG_USE_CACHED_EMBEDDER:-true}
     networks:
       - webapp_network
   frontend:

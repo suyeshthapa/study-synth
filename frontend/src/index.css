@@ -14,3 +14,32 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+.study-flip-scene {
+  perspective: 1000px;
+}
+
+.study-flip-card {
+  display: grid;
+  transform-style: preserve-3d;
+  transition: transform 600ms cubic-bezier(0.2, 0.75, 0.25, 1);
+}
+
+.study-flip-card.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.study-flip-face {
+  grid-area: 1 / 1;
+  display: flex;
+  min-height: 240px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.study-flip-back {
+  transform: rotateY(180deg);
+}

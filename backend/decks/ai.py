@@ -48,12 +48,14 @@ def generate_cards(
             dir=documents_dir,
             user_id=user_id,
             prompt=prompt,
+            schema_type=FlashcardDeck,
         )
     else:
         generated = pipeline.generate_response_for_user(
             prompt=prompt,
             model=selected_model,
             user_id=user_id,
+            schema_type=FlashcardDeck,
         )
 
     if not isinstance(generated, FlashcardDeck):

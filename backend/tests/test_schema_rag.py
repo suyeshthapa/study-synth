@@ -114,6 +114,28 @@ class MultiStepResponsePathologicalTests(unittest.TestCase):
             (1, 1, 1, 1),
         )
 
+    def test_accepts_omitted_nested_fields_with_schema_defaults(self):
+        parsed = MultiStepResponse(
+            generic_response=[{}],
+            notes=[{}],
+        )
+        self.assertEqual(parsed.generic_response[0].block_type, "text")
+        self.assertEqual(parsed.generic_response[0].content, "")
+        self.assertEqual(parsed.notes[0].title, "Study Notes")
+        self.assertEqual(parsed.notes[0].sections, [])
+
+        question = AssessmentQuestion()
+        self.assertEqual(question.correct_answer, "A")
+        self.assertEqual(question.options.A, "")
+
+    def test_multistep_top_level_uses_lax_validation(self):
+        parsed = MultiStepResponse(
+            generic_response=({"content": "Overview"},),
+            notes=({},),
+        )
+        self.assertIsInstance(parsed.generic_response, list)
+        self.assertIsInstance(parsed.notes, list)
+
     def test_accepts_three_items_in_each_optional_deliverable(self):
         parsed = MultiStepResponse(
             generic_response=[{"block_type": "text", "content": "Overview"}],
@@ -277,11 +299,18 @@ class MultiStepResponsePathologicalTests(unittest.TestCase):
         ))
         self.assertEqual(parsed.multiple_correct_answers, ["B", "C"])
 
-    def test_rejects_assessment_below_minimum_question_count(self):
+    def test_accepts_assessment_with_one_question(self):
+        parsed = MultiStepResponse(
+            generic_response=[{"block_type": "text", "content": "Overview"}],
+            quiz=[valid_assessment(1)],
+        )
+        self.assertEqual(len(parsed.quiz[0].questions), 1)
+
+    def test_rejects_assessment_with_no_questions(self):
         with self.assertRaises(ValidationError):
             MultiStepResponse(
                 generic_response=[{"block_type": "text", "content": "Overview"}],
-                quiz=[valid_assessment(9)],
+                quiz=[valid_assessment(0)],
             )
 
     def test_rejects_assessment_above_maximum_question_count(self):

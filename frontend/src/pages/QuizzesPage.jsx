@@ -5,6 +5,7 @@ import remarkGfm from "remark-gfm";
 import remarkMath from "remark-math";
 import rehypeKatex from "rehype-katex";
 import api from "../api/apiClient";
+import MiniPrompt from "../components/MiniPrompt";
 
 function MarkdownText({ children }) {
   if (typeof children !== "string" || !children.trim()) return null;
@@ -178,6 +179,11 @@ export default function QuizzesPage() {
             <p className="mt-2 text-2xl font-semibold text-emerald-600">{metrics.bestScore}</p>
           </div>
         </section>
+
+        <MiniPrompt kind="quiz" onSaved={(savedQuiz) => {
+          setQuizzes((current) => current.map((quiz) => quiz.id === savedQuiz.id ? savedQuiz : quiz));
+          if (activeQuiz?.id === savedQuiz.id) setActiveQuiz(savedQuiz);
+        }} />
 
         {activeQuiz ? (
           <section className="rounded-2xl border border-slate-200 bg-white p-6">

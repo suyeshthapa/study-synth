@@ -4,54 +4,58 @@ from unittest.mock import patch
 
 from app.model.model import Model, PROMPT_INSTRUCTION
 from app.rag.rag_pipeline import RAGPipeline
-from app.schema import FlashcardDeck, GeneratedNotes, GenericResponse
+from app.schema import (
+    Assessment,
+    FlashcardDeck,
+    GeneratedNotes,
+    GenericResponse,
+    MultiStepResponse,
+)
 
 
 class ModelTests(unittest.TestCase):
     def test_prompt_instructions_cover_each_supported_schema(self):
         self.assertEqual(
             set(PROMPT_INSTRUCTION),
-            {FlashcardDeck, GeneratedNotes, GenericResponse},
+            {FlashcardDeck, GeneratedNotes, GenericResponse, Assessment, MultiStepResponse},
         )
         self.assertTrue(all(PROMPT_INSTRUCTION.values()))
 
-    @patch("app.model.model.ollama.chat")
-    @patch("app.model.model.TaskRouter")
-    def test_ollama_chat_uses_selected_schema_and_context(
-        self, task_router, ollama_chat
-    ):
-        task_router.return_value.classify_and_rewrite_query.return_value = FlashcardDeck
-        ollama_chat.return_value = SimpleNamespace(
-            message=SimpleNamespace(
-                content=(
-                    '{"title":"Origins","cards":[{"question":"When was it built?",'
-                    '"answer":"In 1800.","source_excerpt":null}]}'
-                )
-            )
+    @patch("app.model.model.generate_and_throw_if_malformed")
+    def test_groq_chat_uses_selected_schema_and_context(self, generate):
+        expected = FlashcardDeck(
+            title="Origins",
+            cards=[{"question": "When was it built?", "answer": "In 1800."}],
+        )
+        generate.return_value = expected
+        model = Model(mode="google-groq", model="test-model")
+
+        result = model.chat(
+            "Create flashcards about its origins.",
+            "Built in 1800.",
+            FlashcardDeck,
         )
 
-        result = Model(mode="ollama", model="test-model").chat(
-            "Create flashcards about its origins.", "Built in 1800."
-        )
-
-        self.assertIsInstance(result, FlashcardDeck)
-        messages = ollama_chat.call_args.kwargs["messages"]
-        self.assertIn(PROMPT_INSTRUCTION[FlashcardDeck], messages[0]["content"])
-        self.assertIn("Built in 1800.", messages[1]["content"])
+        self.assertIs(result, expected)
+        args, kwargs = generate.call_args
+        self.assertIn("Built in 1800.", args[0])
+        self.assertEqual(args[2], 5)
+        self.assertIs(args[3], FlashcardDeck)
+        self.assertIn(PROMPT_INSTRUCTION[FlashcardDeck], kwargs["system_message"])
 
 
 class RAGPipelineTests(unittest.TestCase):
+    @patch("app.rag.rag_pipeline.TaskRouter")
     @patch("app.rag.rag_pipeline.Model")
-    @patch("app.rag.rag_pipeline.Embedder")
-    @patch("app.rag.rag_pipeline.VectorDB")
-    def test_generate_response_uses_model_abstraction(
-        self, vector_db, embedder, model_class
+    def test_generate_response_routes_schema_and_passes_source_context(
+        self, model_class, task_router
     ):
-        pipeline = RAGPipeline(chunk_size=100, chunk_overlap=10, top_k=2)
-        pipeline.provide_context = lambda prompt, user_id, document_id: [
-            SimpleNamespace(text="Retrieved fact.")
-        ]
-        model_class.return_value.chat.return_value = FlashcardDeck(
+        rewritten_prompt = "Create three flashcards about the retrieved fact."
+        task_router.return_value.classify_and_rewrite_query.return_value = (
+            FlashcardDeck,
+            SimpleNamespace(rewritten_prompt=rewritten_prompt),
+        )
+        expected = FlashcardDeck(
             title="Facts",
             cards=[
                 {
@@ -60,74 +64,22 @@ class RAGPipelineTests(unittest.TestCase):
                 }
             ],
         )
+        model_class.return_value.chat.return_value = expected
+        pipeline = RAGPipeline(chunk_size=100, chunk_overlap=10, top_k=2)
 
-        result = pipeline.generate_response(
+        result = pipeline.generate_response_for_user(
             prompt="About the topic",
             model="test-model",
             user_id=1,
-            document_id="doc-1",
-            response_type="flashcards",
+            source_context="Retrieved fact.",
         )
 
-        self.assertIsInstance(result, FlashcardDeck)
-        model_class.assert_called_once_with(mode="ollama", model="test-model")
+        self.assertIs(result, expected)
+        task_router.assert_called_once_with(provider="google-groq", model="test-model")
+        model_class.assert_called_once_with(mode="google-groq", model="test-model")
         model_class.return_value.chat.assert_called_once_with(
-            "Create flashcards.\nAbout the topic",
-            "Retrieved fact.",
+            rewritten_prompt, "Retrieved fact.", FlashcardDeck
         )
-
-    @patch("app.rag.rag_pipeline.Model")
-    @patch("app.rag.rag_pipeline.Embedder")
-    @patch("app.rag.rag_pipeline.VectorDB")
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
->>>>>>> c28f6f5 (Fixed gitignore)
-    def test_generate_response_reuses_supplied_model_instance(
-        self, vector_db, embedder, model_class
-    ):
-        pipeline = RAGPipeline(chunk_size=100, chunk_overlap=10, top_k=2)
-        pipeline.provide_context = lambda prompt, user_id, document_id: []
-        model = unittest.mock.Mock()
-        model.chat.return_value = GenericResponse(txt="Answer")
-
-        result = pipeline.generate_response(
-            prompt="Question",
-            model=model,
-            user_id=1,
-            document_id="doc-1",
-        )
-
-        self.assertIs(result, model.chat.return_value)
-        model.chat.assert_called_once_with(
-            "Create structured study notes.\nQuestion",
-            "",
-        )
-        model_class.assert_not_called()
-
-    @patch("app.rag.rag_pipeline.Model")
-    @patch("app.rag.rag_pipeline.Embedder")
-    @patch("app.rag.rag_pipeline.VectorDB")
-<<<<<<< HEAD
-=======
-=======
->>>>>>> 7df2c16 (Finished RAG pipeline)
->>>>>>> c28f6f5 (Fixed gitignore)
-    def test_generate_response_rejects_unknown_response_type(
-        self, vector_db, embedder, model_class
-    ):
-        pipeline = RAGPipeline(chunk_size=100, chunk_overlap=10, top_k=2)
-
-        with self.assertRaisesRegex(ValueError, "response_type"):
-            pipeline.generate_response(
-                prompt="Question",
-                model="test-model",
-                user_id=1,
-                document_id="doc-1",
-                response_type="unknown",
-            )
-
-        model_class.assert_not_called()
 
 
 if __name__ == "__main__":
