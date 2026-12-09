@@ -1,8 +1,10 @@
 from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain_groq import ChatGroq
 from langchain_cohere import ChatCohere
-from langchain_mistralai import ChatMistralAI
 from langchain_openrouter import ChatOpenRouter
+from langchain_ollama import ChatOllama
+from langchain_openai import ChatOpenAI
+from langchain_nvidia_ai_endpoints import ChatNVIDIA
 from pydantic import BaseModel
 from ..schema import SchemaRouter, GeneratedNotes, FlashcardDeck, GenericResponse, Assessment, MultiStepResponse
 from .generate_and_throw_if_malformed import generate_and_throw_if_malformed
@@ -24,50 +26,69 @@ ENV_PATH  = Path(__file__).resolve().parents[2]
 
 class TaskRouter:
 
-    def __init__(self, provider: str = "google-groq", model: str | None = None, **kwargs):
+    def __init__(self, provider: str = "google-genai", model: str | None = None, **kwargs):
         load_dotenv(ENV_PATH / "api_key.env")
+        kwargs.setdefault("temperature", 0)
 
-        provider_defaults = {
-            "google-groq": os.getenv("GROQ_MODEL", "openai/gpt-oss-120b"),
-            "google-genai": os.getenv("GEMINI_MODEL", "gemini-3.1-flash-lite"),
-            "cohere": os.getenv("COHERE_MODEL", "command-a-plus-05-2026"),
-            "mistral": os.getenv("MISTRAL_MODEL", "mistral-large-latest"),
-            "openrouter": os.getenv("OPENROUTER_MODEL", ""),
-        }
-        if provider not in provider_defaults:
-            raise ValueError("Unsupported model provider")
-        selected_model = model or provider_defaults[provider]
         if provider == "google-groq":
-            self.router = ChatGroq(model=selected_model, temperature=0, **kwargs)
+            selected_model = model or "openai/gpt-oss-20b"
+            self.router = ChatGroq(model=selected_model, **kwargs)
             self.router = self.router.with_structured_output(
                 schema=SchemaRouter, method="json_schema", strict=True
             )
         elif provider == "google-genai":
+            selected_model = model or "gemini-3.1-flash-lite"
             api_key = os.getenv("GOOGLE_API_KEY") or os.getenv("GEMINI_API_KEY")
             if api_key:
                 kwargs.setdefault("google_api_key", api_key)
             self.router = ChatGoogleGenerativeAI(
-                model=selected_model, temperature=0, **kwargs
+                model=selected_model, **kwargs
             ).with_structured_output(SchemaRouter)
         elif provider == "cohere":
+            selected_model = model or os.getenv("COHERE_MODEL", "command-a-plus-05-2026")
             kwargs.setdefault("cohere_api_key", os.getenv("COHERE_API_KEY"))
-            self.router = ChatCohere(
-                model=selected_model, temperature=0, **kwargs
-            ).with_structured_output(SchemaRouter, method="json_schema")
-        elif provider == "mistral":
-            kwargs.setdefault("api_key", os.getenv("MISTRAL_API_KEY"))
-            self.router = ChatMistralAI(
-                model=selected_model, temperature=0, **kwargs
-            ).with_structured_output(SchemaRouter, method="json_schema")
+            self.router = ChatCohere(model=selected_model, **kwargs).with_structured_output(SchemaRouter)
         elif provider == "openrouter":
+            selected_model = model or os.getenv("OPENROUTER_MODEL", "")
+            kwargs.setdefault("api_key", os.getenv("OPENROUTER_API_KEY") or os.getenv("OPEN_ROUTER_API_KEY"))
+            # Routing only needs a short schema response. Avoid provider defaults
+            # that reserve tens of thousands of tokens and reject low-credit calls.
+            kwargs.setdefault("max_tokens", 256)
+            if os.getenv("MODEL_PROBE_TIMEOUT"):
+                kwargs.setdefault("timeout", float(os.getenv("MODEL_PROBE_TIMEOUT", "30")))
+            self.router = ChatOpenRouter(model=selected_model, **kwargs).with_structured_output(
+                schema=SchemaRouter, method="json_schema"
+            )
+        elif provider == "nvidia":
+            selected_model = model or os.getenv("NVIDIA_MODEL", "")
+            kwargs.setdefault("max_tokens", 256)
+            self.router = ChatNVIDIA(model=selected_model, **kwargs).with_structured_output(
+                schema=SchemaRouter, method="function_calling"
+            )
+        elif provider == "modelscope":
+            selected_model = model or os.getenv("MODEL_SCOPE_MODEL", "")
+            kwargs.setdefault("api_key", os.getenv("MODEL_SCOPE_API_KEY"))
+            kwargs.setdefault("max_tokens", 256)
             kwargs.setdefault(
-                "api_key", os.getenv("OPENROUTER_API_KEY") or os.getenv("OPEN_ROUTER_API_KEY")
+                "base_url",
+                os.getenv("MODEL_SCOPE_BASE_URL", "https://api-inference.modelscope.cn/v1"),
             )
-            self.router = ChatOpenRouter(
-                model=selected_model, temperature=0, **kwargs
-            ).with_structured_output(
-                SchemaRouter, method="json_schema", strict=True
+            self.router = ChatOpenAI(model=selected_model, **kwargs).with_structured_output(
+                schema=SchemaRouter, method="json_schema"
             )
+        elif provider == "ollama":
+            selected_model = model or os.getenv("OLLAMA_MODEL", "qwen3:4b")
+            kwargs.setdefault(
+                "base_url",
+                os.getenv("OLLAMA_BASE_URL", os.getenv("OLLAMA_HOST", "http://localhost:11434")),
+            )
+            kwargs.setdefault("reasoning", False)
+            kwargs.setdefault("sync_client_kwargs", {"timeout": 45})
+            self.router = ChatOllama(model=selected_model, **kwargs).with_structured_output(
+                schema=SchemaRouter, method="json_schema"
+            )
+        else:
+            raise ValueError(f"TaskRouter does not support provider {provider!r}")
     def classify_and_rewrite_query(self, prompt: str):
         system_message = """
             You are a task classification assistant for an educational
@@ -131,7 +152,16 @@ class TaskRouter:
                 top-level MultiStepResponse field. Keep topic names clear in titles
                 and content; do not invent another response schema.
 
-            Additionally, you must rewrite the user prompt in the following manner.
+
+            CRUCIAL PROMPT REWRITE RULES PREFACE (READ AND FOLLOW THIS EXTENSIVELY)
+            **You will take a user's query and
+            turns it into a short statement or paragraph so that it can
+            be used in a semantic similarity search on a vector database
+            to return the most similar chunks of content based on the
+            rewritten query. Please make no comments, just return the
+            rewritten query..**
+
+
 
             Prompt Rewrite rules:
             1. Clarify User intent while preserving the prompt's meaning
@@ -152,11 +182,11 @@ class TaskRouter:
         output: BaseModel = generate_and_throw_if_malformed(
             messages,
             self.router,
-            3,
+            int(os.getenv("MODEL_PROBE_ATTEMPTS", "3")),
             SchemaRouter,
         )
 
-        return TASK_ROUTER[output.schema_type], output
+        return TASK_ROUTER[output.schema_type], output.rewritten_prompt
 
 
 def main(prompt: str = "Create flashcards about photosynthesis."):
@@ -164,13 +194,13 @@ def main(prompt: str = "Create flashcards about photosynthesis."):
     load_dotenv(ENV_PATH / "api_key.env")
 
     api_key = os.getenv("GOOGLE_API_KEY")
-    
+
     print("GOOGLE_API_KEY loaded:", bool(api_key))
 
     selected_schema, _ = TaskRouter().classify_and_rewrite_query(prompt)
 
     print(f"Selected schema: {selected_schema.__name__}")
-    
+
     return selected_schema
 
 

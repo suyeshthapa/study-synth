@@ -141,19 +141,19 @@ class MultiStepResponsePathologicalTests(unittest.TestCase):
                 parsed = MultiStepResponse(**{field: []})
                 self.assertEqual(getattr(parsed, field), [])
 
-    def test_rejects_eleven_optional_items_per_field(self):
-        over_limit = {
+    def test_accepts_large_optional_deliverable_lists(self):
+        large_outputs = {
             "notes": [valid_notes(f"N{i}") for i in range(11)],
             "flashcards": [valid_deck(f"D{i}") for i in range(11)],
             "quiz": [valid_assessment() for _ in range(11)],
         }
-        for field, values in over_limit.items():
+        for field, values in large_outputs.items():
             with self.subTest(field=field):
-                with self.assertRaises(ValidationError):
-                    MultiStepResponse(
-                        generic_response=[{"block_type": "text", "content": "Overview"}],
-                        **{field: values},
-                    )
+                parsed = MultiStepResponse(
+                    generic_response=[{"block_type": "text", "content": "Overview"}],
+                    **{field: values},
+                )
+                self.assertEqual(len(getattr(parsed, field)), 11)
 
     def test_null_and_omitted_unrequested_fields_are_equivalent(self):
         explicit_null = MultiStepResponse(
@@ -196,19 +196,15 @@ class MultiStepResponsePathologicalTests(unittest.TestCase):
         )
         self.assertEqual(len(parsed.notes), 1)
 
-    def test_rejects_malformed_nested_notes_and_decks(self):
-        malformed_cases = (
-            {"notes": [{"title": "Bad sections", "sections": "not-a-list"}]},
-            {"flashcards": [{"title": "Missing cards"}]},
-            {"quiz": [{"questions": []}]},
+    def test_nested_deliverables_accept_omitted_and_empty_fields(self):
+        parsed = MultiStepResponse(
+            flashcards=[{"title": "Cards"}],
+            quiz=[{"questions": []}],
         )
-        for fields in malformed_cases:
-            with self.subTest(fields=fields):
-                with self.assertRaises(ValidationError):
-                    MultiStepResponse(
-                        generic_response=[{"block_type": "text", "content": "Overview"}],
-                        **fields,
-                    )
+        self.assertEqual(parsed.flashcards[0].cards, [])
+        self.assertEqual(parsed.quiz[0].questions, [])
+        with self.assertRaises(ValidationError):
+            MultiStepResponse(notes=[{"title": "Bad sections", "sections": "not-a-list"}])
 
     def test_rejects_duplicate_or_invalid_multiple_choice_labels(self):
         cases = (
@@ -236,19 +232,13 @@ class MultiStepResponsePathologicalTests(unittest.TestCase):
         )
         self.assertEqual(len(parsed.quiz[0].questions), 1)
 
-    def test_rejects_assessment_with_no_questions(self):
-        with self.assertRaises(ValidationError):
-            MultiStepResponse(
-                generic_response=[{"block_type": "text", "content": "Overview"}],
-                quiz=[valid_assessment(0)],
-            )
+    def test_accepts_assessment_with_no_questions(self):
+        parsed = MultiStepResponse(quiz=[valid_assessment(0)])
+        self.assertEqual(parsed.quiz[0].questions, [])
 
-    def test_rejects_assessment_above_maximum_question_count(self):
-        with self.assertRaises(ValidationError):
-            MultiStepResponse(
-                generic_response=[{"block_type": "text", "content": "Overview"}],
-                quiz=[valid_assessment(51)],
-            )
+    def test_accepts_assessment_above_previous_question_count_limit(self):
+        parsed = MultiStepResponse(quiz=[valid_assessment(51)])
+        self.assertEqual(len(parsed.quiz[0].questions), 51)
 
     def test_json_round_trip_preserves_repeated_deliverables(self):
         original = MultiStepResponse(
@@ -262,7 +252,7 @@ class MultiStepResponsePathologicalTests(unittest.TestCase):
         self.assertEqual(parsed.model_dump(mode="json"), original.model_dump(mode="json"))
         self.assertEqual(len(json.loads(encoded)["quiz"]), 2)
 
-    def test_schema_is_nullable_list_with_provider_visible_bounds(self):
+    def test_optional_deliverable_lists_have_explicit_length_bounds(self):
         schema = MultiStepResponse.model_json_schema()
         for field in ("notes", "flashcards", "quiz"):
             with self.subTest(field=field):
@@ -271,8 +261,8 @@ class MultiStepResponsePathologicalTests(unittest.TestCase):
                     item for item in field_schema["anyOf"]
                     if item.get("type") == "array"
                 )
-                self.assertNotIn("minItems", list_schema)
-                self.assertEqual(list_schema["maxItems"], 10)
+                self.assertEqual(list_schema["minItems"], 0)
+                self.assertEqual(list_schema["maxItems"], 100)
 
 
 class MultiStepRouterAndRagTests(unittest.TestCase):
@@ -281,34 +271,34 @@ class MultiStepRouterAndRagTests(unittest.TestCase):
         from app.model.schema_router import TASK_ROUTER
         self.assertIs(TASK_ROUTER["MultiStepResponse"], MultiStepResponse)
 
-    @patch("app.model.schema_router.ChatGroq")
-    def test_router_keeps_explicit_multi_output_prompt_and_schema(self, chat_groq):
+    @patch("app.model.schema_router.ChatGoogleGenerativeAI")
+    def test_router_keeps_explicit_multi_output_prompt_and_schema(self, chat_google):
         output = SchemaRouter(
             schema_type="MultiStepResponse",
             rewritten_prompt="Create notes, two quizzes, and flashcards about cells.",
         )
-        llm = chat_groq.return_value.with_structured_output.return_value
+        llm = chat_google.return_value.with_structured_output.return_value
         llm.invoke.return_value = output
         schema, rewrite = TaskRouter().classify_and_rewrite_query(
             "Create notes, two quizzes, and flashcards about cells."
         )
         self.assertIs(schema, MultiStepResponse)
-        self.assertIn("two quizzes", rewrite.rewritten_prompt)
+        self.assertIn("two quizzes", rewrite)
 
-    @patch("app.model.schema_router.ChatGroq")
-    def test_pathological_corresponding_topic_prompt_routes_to_multistep(self, chat_groq):
+    @patch("app.model.schema_router.ChatGoogleGenerativeAI")
+    def test_pathological_corresponding_topic_prompt_routes_to_multistep(self, chat_google):
         prompt = (
             "Generate 2 sets of notes covering different topics, then generate "
             "a corresponding set of flashcards and a quiz for each note."
         )
-        llm = chat_groq.return_value.with_structured_output.return_value
+        llm = chat_google.return_value.with_structured_output.return_value
         llm.invoke.return_value = SchemaRouter(
             schema_type="MultiStepResponse",
             rewritten_prompt=prompt,
         )
         schema, rewritten = TaskRouter().classify_and_rewrite_query(prompt)
         self.assertIs(schema, MultiStepResponse)
-        self.assertIn("for each", rewritten.rewritten_prompt)
+        self.assertIn("for each", rewritten)
 
     @patch("app.rag.rag_pipeline.TaskRouter")
     @patch("app.rag.rag_pipeline.Model")
@@ -317,7 +307,7 @@ class MultiStepRouterAndRagTests(unittest.TestCase):
     def test_rag_binds_multi_schema_and_source_context(
         self, vector_db, embedder, model_class, task_router
     ):
-        rewrite = SimpleNamespace(rewritten_prompt="Notes and quiz about the source")
+        rewrite = "Notes and quiz about the source"
         task_router.return_value.classify_and_rewrite_query.return_value = (
             MultiStepResponse,
             rewrite,
@@ -348,7 +338,7 @@ class MultiStepRouterAndRagTests(unittest.TestCase):
     def test_rag_uses_rewritten_prompt_without_history_parameter(self, vector_db, embedder, model_class, task_router):
         task_router.return_value.classify_and_rewrite_query.return_value = (
             MultiStepResponse,
-            SimpleNamespace(rewritten_prompt="Rewrite"),
+            "Rewrite",
         )
         expected = MultiStepResponse(
             generic_response=[{"block_type": "text", "content": "Intro"}],

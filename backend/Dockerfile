@@ -15,6 +15,7 @@ RUN apt-get update && apt-get install -y \
     libpq-dev \
     postgresql-client \
     netcat-openbsd \
+    tesseract-ocr \
     && rm -rf /var/lib/apt/lists/*
 # delete list to reduce image size
 

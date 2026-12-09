@@ -38,7 +38,7 @@ class sim_scores:
 
 
 
-    
+
 
 
 CHROMA_HOST = os.getenv("CHROMA_HOST", "localhost")
@@ -49,10 +49,9 @@ print(CHROMA_HOST, CHROMA_PORT)
 
 class VectorDB:
 
-    def __init__(self, db_path = str(Path(__file__).resolve().parent / "chroma_data") , mode : str = "Debug"  ):
+    def __init__(self, db_path=None, mode: str = "Debug"):
 
         """
-
         self.db_path = Path(db_path)
 
         self.db_path.mkdir(exist_ok = True)
@@ -61,11 +60,15 @@ class VectorDB:
 
         self.mode = mode
 
-        self.db_path = db_path
+        self.db_path = Path(db_path) if db_path else (
+            Path(__file__).resolve().parent / "vector_db_cache" / "chroma_data"
+        )
+
+        self.db_path.mkdir(parents=True, exist_ok=True)
 
         if (mode == "Debug"):
             self.__ch_client: ClientAPI = chromadb.PersistentClient(
-            path= db_path
+            path=str(self.db_path)
         )
 
         else:
@@ -74,7 +77,7 @@ class VectorDB:
                 host = CHROMA_HOST, port = CHROMA_PORT
             )
 
-    
+
     def get_or_create_db_for_user(self, user_id):
 
         if self.mode == "Debug":
@@ -89,14 +92,14 @@ class VectorDB:
 
             self.__ch_client.get_or_create_database(
             name = dbse,
-            tenant = DEFAULT_TENANT 
+            tenant = DEFAULT_TENANT
             )
 
             self.__ch_client.set_database(dbse)
 
             collection_name = "documents"
 
-        
+
 
         collection = self.__ch_client.get_or_create_collection(
             name = collection_name
@@ -144,12 +147,12 @@ class VectorDB:
                 collection.delete(ids = list(old_ids))
 
 
-        
+
 
         collection.add(
             ids = ids,
             documents = docs,
-            embeddings = embeddings,  
+            embeddings = embeddings,
             metadatas = metadatas
         )
 

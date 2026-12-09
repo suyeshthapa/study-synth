@@ -77,9 +77,27 @@ def extract_text(file_path_obj: Path):
 
             return "\n\n".join(lst)
 
+    elif file_suffix in {".png", ".jpg", ".jpeg", ".webp", ".tif", ".tiff"}:
+        try:
+            import pytesseract
+            from PIL import Image, ImageOps
+        except ImportError as exc:
+            raise RuntimeError("Image text extraction is unavailable. Install the image OCR dependencies.") from exc
+        try:
+            with Image.open(file_path_obj) as image:
+                image = ImageOps.exif_transpose(image).convert("RGB")
+                text = pytesseract.image_to_string(image).strip()
+        except pytesseract.TesseractNotFoundError as exc:
+            raise RuntimeError("Image text extraction is unavailable because the Tesseract OCR engine is not installed.") from exc
+        except Exception as exc:
+            raise RuntimeError(f"Could not read text from image '{file_path_obj.name}'. Ensure it is a valid image.") from exc
+        if not text:
+            raise RuntimeError(f"No readable text was found in image '{file_path_obj.name}'.")
+        return text
+
     else:
 
-        raise RuntimeError("Unsupported file type. Please only upload files ending in .pdf, .txt, .docx, or .md")
+        raise RuntimeError("Unsupported file type. Upload PDF, TXT, DOCX, MD, or a supported image file.")
     
 
 

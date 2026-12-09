@@ -51,12 +51,15 @@ class CachedEmbedder:
 
     def __init__(self, embedder: Embedder, cache_mode: str = "default"):
 
+
         self.cache_mode = cache_mode
+        cache_root = Path(__file__).resolve().parent / "vector_db_cache" / "embedding_cache"
+        cache_root.mkdir(parents=True, exist_ok=True)
 
         if (self.cache_mode == "LangChain"):
             self.cache_embedder: CacheBackedEmbeddings = CacheBackedEmbeddings.from_bytes_store(
               underlying_embeddings = embedder,
-              doument_embedding_cache = LocalFileStore(Path(__file__).resolve().parents[0] / "chroma_data"),
+              doument_embedding_cache = LocalFileStore(cache_root / "langchain"),
               namespace = "nomic-embed-text",
               key_encoder = "sha256"
             )  
@@ -65,7 +68,7 @@ class CachedEmbedder:
 
             self.embedder = embedder
 
-            self.cache = chromadb.PersistentClient(Path(__file__).resolve().parents[0])
+            self.cache = chromadb.PersistentClient(path=str(cache_root / "chroma"))
 
     def embed_documents(self, texts: list[str], chunks: list[Chunk] ):
 

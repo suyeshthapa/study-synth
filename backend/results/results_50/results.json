@@ -1,0 +1,2056 @@
+{
+  "generated_at": "2026-12-09T00:17:53.704814+00:00",
+  "document_dir": "C:\\Users\\nitro\\Documents\\GitHub\\study-synth\\backend\\app\\rag\\test_documents",
+  "method_note": "Cases with generation failures are recorded but excluded from all aggregate benchmark metrics. Retrieval relevance uses labeled evidence terms and multi-term relevance groups. Ragas faithfulness and context recall use the two highest-ranked retrieved chunks for sampled answerable cases; unsupported-source cases are included only when generation succeeds.",
+  "summary": {
+    "total_cases": 50,
+    "generation_provider": "ollama",
+    "generation_model": "qwen3:4b",
+    "generation_model_pool": [
+      {
+        "provider": "ollama",
+        "model": "qwen3:4b"
+      }
+    ],
+    "retrieved_candidate_chunks": 20,
+    "context_chunks": 8,
+    "comparison": {
+      "without_reranker": {
+        "successful_cases": 50,
+        "failed_cases": 0,
+        "ragas_answerable_cases": 41,
+        "ragas_scored_cases": 3,
+        "ragas_case_ids": [
+          "direct_algorithm",
+          "multi_chunk_time_memory_tradeoff",
+          "nist_four_functions"
+        ],
+        "recall_at_5": 0.934959349593496,
+        "precision_at_5": 0.0975609756097561,
+        "mrr": 0.41239837398373985,
+        "faithfulness": 0.6666666666666666,
+        "context_recall": 0.3333333333333333,
+        "answer_content_coverage": 0.6402439024390244
+      },
+      "with_reranker": {
+        "successful_cases": 50,
+        "failed_cases": 0,
+        "ragas_answerable_cases": 41,
+        "ragas_scored_cases": 3,
+        "ragas_case_ids": [
+          "direct_algorithm",
+          "multi_chunk_time_memory_tradeoff",
+          "nist_four_functions"
+        ],
+        "recall_at_5": 0.9674796747967479,
+        "precision_at_5": 0.11890243902439024,
+        "mrr": 0.6341463414634146,
+        "faithfulness": 0.4166666666666667,
+        "context_recall": 0.3333333333333333,
+        "answer_content_coverage": 0.4776422764227642
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "direct_algorithm",
+      "category": "direct",
+      "generation_provider": "ollama",
+      "generation_model": "qwen3:4b",
+      "source_answerable": true,
+      "candidate_chunks": 20,
+      "variants": {
+        "without_reranker": {
+          "counted_in_benchmark": true,
+          "answer": "What is an algorithm?",
+          "answer_content_coverage": 0.3333333333333333,
+          "retrieval": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.0,
+            "mrr": 0.0
+          },
+          "retrieved_documents": [
+            "Nievergelt_Algorithms and Data Structures08.pdf"
+          ],
+          "ragas": {
+            "faithfulness": 0.0,
+            "context_recall": 0.0
+          }
+        },
+        "with_reranker": {
+          "counted_in_benchmark": true,
+          "answer": "What is an algorithm?",
+          "answer_content_coverage": 0.3333333333333333,
+          "retrieval": {
+            "recall_at_k": 0.6666666666666666,
+            "precision_at_k": 0.0,
+            "mrr": 0.0
+          },
+          "retrieved_documents": [
+            "Nievergelt_Algorithms and Data Structures08.pdf"
+          ],
+          "ragas": {
+            "faithfulness": 0.0,
+            "context_recall": 0.0
+          }
+        }
+      },
+      "counted_in_benchmark": true
+    },
+    {
+      "id": "direct_algorithm_prompt_04",
+      "category": "direct",
+      "generation_provider": "ollama",
+      "generation_model": "qwen3:4b",
+      "source_answerable": true,
+      "candidate_chunks": 20,
+      "variants": {
+        "without_reranker": {
+          "counted_in_benchmark": true,
+          "answer": "An algorithm is a procedure or program (fragment) that expresses the algorithm in a formally defined programming language. Theoretical computer science treats algorithm as a formal concept, rigorously defined in a number of ways, such as Turing machines or lambda calculus. But in the context of programming, algorithm is typically used as an intuitive concept designed to help people express solutions to their problems.",
+          "answer_content_coverage": 0.6666666666666666,
+          "retrieval": {
+            "recall_at_k": 0.6666666666666666,
+            "precision_at_k": 0.0,
+            "mrr": 0.0
+          },
+          "retrieved_documents": [
+            "Nievergelt_Algorithms and Data Structures08.pdf"
+          ],
+          "ragas": {}
+        },
+        "with_reranker": {
+          "counted_in_benchmark": true,
+          "answer": "An algorithm is a procedure or program (fragment) that expresses the algorithm in a formally defined programming language. Theoretical computer science treats algorithm as a formal concept, rigorously defined in a number of ways, such as Turing machines or lambda calculus. But in the context of programming, algorithm is typically used as an intuitive concept designed to help people express solutions to their problems.",
+          "answer_content_coverage": 0.6666666666666666,
+          "retrieval": {
+            "recall_at_k": 0.6666666666666666,
+            "precision_at_k": 0.0,
+            "mrr": 0.0
+          },
+          "retrieved_documents": [
+            "Nievergelt_Algorithms and Data Structures08.pdf"
+          ],
+          "ragas": {}
+        }
+      },
+      "counted_in_benchmark": true
+    },
+    {
+      "id": "direct_algorithm_prompt_07",
+      "category": "direct",
+      "generation_provider": "ollama",
+      "generation_model": "qwen3:4b",
+      "source_answerable": true,
+      "candidate_chunks": 20,
+      "variants": {
+        "without_reranker": {
+          "counted_in_benchmark": true,
+          "answer": "The user asked: What is an algorithm?",
+          "answer_content_coverage": 0.3333333333333333,
+          "retrieval": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.0,
+            "mrr": 0.0
+          },
+          "retrieved_documents": [
+            "Nievergelt_Algorithms and Data Structures08.pdf"
+          ],
+          "ragas": {}
+        },
+        "with_reranker": {
+          "counted_in_benchmark": true,
+          "answer": "The user asked: What is an algorithm?",
+          "answer_content_coverage": 0.3333333333333333,
+          "retrieval": {
+            "recall_at_k": 0.6666666666666666,
+            "precision_at_k": 0.0,
+            "mrr": 0.0
+          },
+          "retrieved_documents": [
+            "Nievergelt_Algorithms and Data Structures08.pdf"
+          ],
+          "ragas": {}
+        }
+      },
+      "counted_in_benchmark": true
+    },
+    {
+      "id": "direct_algorithm_prompt_13",
+      "category": "direct",
+      "generation_provider": "ollama",
+      "generation_model": "qwen3:4b",
+      "source_answerable": true,
+      "candidate_chunks": 20,
+      "variants": {
+        "without_reranker": {
+          "counted_in_benchmark": true,
+          "answer": "The user asked: What is an algorithm?",
+          "answer_content_coverage": 0.3333333333333333,
+          "retrieval": {
+            "recall_at_k": 0.6666666666666666,
+            "precision_at_k": 0.0,
+            "mrr": 0.0
+          },
+          "retrieved_documents": [
+            "Nievergelt_Algorithms and Data Structures08.pdf"
+          ],
+          "ragas": {}
+        },
+        "with_reranker": {
+          "counted_in_benchmark": true,
+          "answer": "The user asked: What is an algorithm?",
+          "answer_content_coverage": 0.3333333333333333,
+          "retrieval": {
+            "recall_at_k": 0.6666666666666666,
+            "precision_at_k": 0.0,
+            "mrr": 0.0
+          },
+          "retrieved_documents": [
+            "Nievergelt_Algorithms and Data Structures08.pdf"
+          ],
+          "ragas": {}
+        }
+      },
+      "counted_in_benchmark": true
+    },
+    {
+      "id": "multi_chunk_time_memory_tradeoff",
+      "category": "multi_chunk",
+      "generation_provider": "ollama",
+      "generation_model": "qwen3:4b",
+      "source_answerable": true,
+      "candidate_chunks": 20,
+      "variants": {
+        "without_reranker": {
+          "counted_in_benchmark": true,
+          "answer": "How can choosing an algorithm involve trade-offs in time and memory?",
+          "answer_content_coverage": 1.0,
+          "retrieval": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.25,
+            "mrr": 0.2
+          },
+          "retrieved_documents": [
+            "Nievergelt_Algorithms and Data Structures08.pdf"
+          ],
+          "ragas": {
+            "faithfulness": 1.0,
+            "context_recall": 1.0
+          }
+        },
+        "with_reranker": {
+          "counted_in_benchmark": true,
+          "answer": "How can choosing an algorithm involve trade-offs in time and memory?",
+          "answer_content_coverage": 1.0,
+          "retrieval": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.25,
+            "mrr": 1.0
+          },
+          "retrieved_documents": [
+            "Nievergelt_Algorithms and Data Structures08.pdf"
+          ],
+          "ragas": {
+            "faithfulness": 1.0,
+            "context_recall": 1.0
+          }
+        }
+      },
+      "counted_in_benchmark": true
+    },
+    {
+      "id": "multi_chunk_time_memory_tradeoff_prompt_04",
+      "category": "multi_chunk",
+      "generation_provider": "ollama",
+      "generation_model": "qwen3:4b",
+      "source_answerable": true,
+      "candidate_chunks": 20,
+      "variants": {
+        "without_reranker": {
+          "counted_in_benchmark": true,
+          "answer": "The choice of an algorithm often involves trade-offs between time and memory usage, as highlighted in the context. For example, the bit sum algorithm described uses a table lookup to achieve fast execution (essentially one operation) but requires significant memory space (2^n locations), making it impractical for large values of n. This illustrates that optimizing for one aspect (e.g., time) can lead to worse performance in another (e.g., memory). The context emphasizes that algorithm design typically requires balancing multiple factors like efficiency, simplicity, and resource constraints, with no single optimal solution that excels in all areas.",
+          "answer_content_coverage": 1.0,
+          "retrieval": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.25,
+            "mrr": 0.25
+          },
+          "retrieved_documents": [
+            "Nievergelt_Algorithms and Data Structures08.pdf"
+          ],
+          "ragas": {}
+        },
+        "with_reranker": {
+          "counted_in_benchmark": true,
+          "answer": "The choice of an algorithm often involves trade-offs between time and memory usage, as highlighted in the context. For example, the bit sum algorithm described uses a table lookup to achieve fast execution (essentially one operation) but requires significant memory space (2^n locations), making it impractical for large values of n. This illustrates that optimizing for one aspect (e.g., time) can lead to worse performance in another (e.g., memory). The context emphasizes that algorithm design typically requires balancing multiple factors like efficiency, simplicity, and resource constraints, with no single optimal solution that excels in all areas.",
+          "answer_content_coverage": 1.0,
+          "retrieval": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.25,
+            "mrr": 1.0
+          },
+          "retrieved_documents": [
+            "Nievergelt_Algorithms and Data Structures08.pdf"
+          ],
+          "ragas": {}
+        }
+      },
+      "counted_in_benchmark": true
+    },
+    {
+      "id": "multi_chunk_time_memory_tradeoff_prompt_07",
+      "category": "multi_chunk",
+      "generation_provider": "ollama",
+      "generation_model": "qwen3:4b",
+      "source_answerable": true,
+      "candidate_chunks": 20,
+      "variants": {
+        "without_reranker": {
+          "counted_in_benchmark": true,
+          "answer": "The choice of an algorithm almost always involves trade-offs among various desirable properties, and the better an algorithm is from one aspect, the worse it may be from another.",
+          "answer_content_coverage": 0.3333333333333333,
+          "retrieval": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.125,
+            "mrr": 0.125
+          },
+          "retrieved_documents": [
+            "Nievergelt_Algorithms and Data Structures08.pdf"
+          ],
+          "ragas": {}
+        },
+        "with_reranker": {
+          "counted_in_benchmark": true,
+          "answer": "The choice of an algorithm almost always involves trade-offs among various desirable properties, and the better an algorithm is from one aspect, the worse it may be from another.",
+          "answer_content_coverage": 0.3333333333333333,
+          "retrieval": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.25,
+            "mrr": 1.0
+          },
+          "retrieved_documents": [
+            "Nievergelt_Algorithms and Data Structures08.pdf"
+          ],
+          "ragas": {}
+        }
+      },
+      "counted_in_benchmark": true
+    },
+    {
+      "id": "multi_chunk_time_memory_tradeoff_prompt_13",
+      "category": "multi_chunk",
+      "generation_provider": "ollama",
+      "generation_model": "qwen3:4b",
+      "source_answerable": true,
+      "candidate_chunks": 20,
+      "variants": {
+        "without_reranker": {
+          "counted_in_benchmark": true,
+          "answer": "Use the relevant passages to answer this study question: How can choosing an algorithm involve trade-offs in time and memory?",
+          "answer_content_coverage": 1.0,
+          "retrieval": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.25,
+            "mrr": 0.25
+          },
+          "retrieved_documents": [
+            "Nievergelt_Algorithms and Data Structures08.pdf"
+          ],
+          "ragas": {}
+        },
+        "with_reranker": {
+          "counted_in_benchmark": true,
+          "answer": "Use the relevant passages to answer this study question: How can choosing an algorithm involve trade-offs in time and memory?",
+          "answer_content_coverage": 1.0,
+          "retrieval": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.25,
+            "mrr": 1.0
+          },
+          "retrieved_documents": [
+            "Nievergelt_Algorithms and Data Structures08.pdf"
+          ],
+          "ragas": {}
+        }
+      },
+      "counted_in_benchmark": true
+    },
+    {
+      "id": "program_correctness_efficiency",
+      "category": "multi_chunk",
+      "generation_provider": "ollama",
+      "generation_model": "qwen3:4b",
+      "source_answerable": true,
+      "candidate_chunks": 20,
+      "variants": {
+        "without_reranker": {
+          "counted_in_benchmark": true,
+          "answer": "According to the text, when should a programmer try to improve a program's efficiency, and how is efficiency measured?",
+          "answer_content_coverage": 0.0,
+          "retrieval": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.0,
+            "mrr": 0.0
+          },
+          "retrieved_documents": [
+            "Nievergelt_Algorithms and Data Structures08.pdf",
+            "ICS_Chapter_1.pdf"
+          ],
+          "ragas": {}
+        },
+        "with_reranker": {
+          "counted_in_benchmark": true,
+          "answer": "According to the text, when should a programmer try to improve a program's efficiency, and how is efficiency measured?",
+          "answer_content_coverage": 0.0,
+          "retrieval": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.0,
+            "mrr": 0.0
+          },
+          "retrieved_documents": [
+            "Nievergelt_Algorithms and Data Structures08.pdf",
+            "ICS_Chapter_1.pdf"
+          ],
+          "ragas": {}
+        }
+      },
+      "counted_in_benchmark": true
+    },
+    {
+      "id": "program_correctness_efficiency_prompt_07",
+      "category": "multi_chunk",
+      "generation_provider": "ollama",
+      "generation_model": "qwen3:4b",
+      "source_answerable": true,
+      "candidate_chunks": 20,
+      "variants": {
+        "without_reranker": {
+          "counted_in_benchmark": true,
+          "answer": "Do not use outside information; answer from the documents: According to the text, when should a programmer try to improve a program's efficiency, and how is efficiency measured?\n\nContext:  the ones above. The  touchstone is the question: Is it meant to be read? If the answer is \"only if necessary\", then it's a document, not  literature.\nAs the name implies, the documentation of large programs is a typical document-writing chore. Much has been  written in software engineering about documentation, a topic whose importance grows with the size and complexity  of the system to be documented. We hold that small programs are not documented, they are explained. As such,  they are literature, or ought to be. The idea of programs as literature is widely held (see, e.g. [Knu 84]). The key idea  is that an algorithm or program is part of the text and melts into the text in the same way as a paragraph, a formula,  or a picture does. There are also formal notations and systems designed to support a style of programming that  integrates text and code to form a package that is both  \n\nThey perform their work e\ufb03ciently, using an algorithm known to be, or that can be shown to be, not\nunnecessarily wasteful of computation, storage, or other resources.\nWe will cover di\ufb00erent aspects of building code that works in each of the chapters in the book. For this\ufb01rst\nchapter, our task is simply to develop good habits with respect to working with a compiler. So, as you work on each\nof the exercises in the book, or write your own, make sure to spend time exercising these\ufb01ve steps:\nCompile your code from theterminal,not from within an IDE.\nLook up each of the compiler errors/warnings you haven\u2019t seen before.\nLocate the line(s) in your code that produce the speci\ufb01c errors/warnings you\u2019re currently observing.\nFigure out what you need to do to\ufb01x the corresponding error or warning - this may include doing the work\nof\ufb01nding information about the issue online.\nOnce you have resolved all e\n\nu have to develop the ability to detect (by coming up with carefully thought out tests)\nwhen your program isn\u2019t doing what it should, and you need to be able to\ufb01nd and correct any bugs that may exist\nin your program before allowing it to be used by others.\n2\n\n1.3 Structure of a program in C (C) F. Estrada 2024\nAll of these things are only possible if you fully understand what the computer is doing at every step of a\nprocess or computation. In this book you will\ufb01nd very little (if anything) is hidden from you. We don\u2019t use powerful\nlibraries (though many of them are available inC) to help us do work - because unless we thoroughly study what\nthe library does we would not know exactly what our program is doing. We don\u2019t avoid studying and understanding\ntechnical details of how the computer is processing information, and how your program is storing, moving around,\nand modifying the input it  \n\n,  \nbut these rarely suffice: Interesting algorithms typically exploit specific features of a problem, so there is no unified  \napproach  to understanding  the  logic  of algorithms. Remarkably, there  is a unified  approach  to the efficiency  \nanalysis  of  algorithms,  where  efficiency  is  measured  by  a  program's  time  and  storage  requirements.  This  is  \nremarkable because there is great variety in (1) sets of input data and (2) environments (computers, operating  \nsystems, programming languages, coding techniques), and these differences have a great influence on the run time  \nand storage consumed by a program. These two types of differences are overcome as follows.\nDifferent sets of input data: worst-case and average performance\nThe most important characteristic of a set of data is its size, measured in terms of any unit convenient to the  \nproblem at hand. This is typically the\n\ns and systems designed to support a style of programming that  integrates text and code to form a package that is both readable for humans and executable by machines [Knu 83].\nWhatever notation is used for literate programming, it has to describe all phases of a program's evolution, from  \nidea to specification to algorithm to program. Details of a good program cannot be understood, or at least not  \nappreciated, without an awareness of the grand design that guided the programmer. Whereas details are usually  \nwell expressed in some formal notation, grand designs are not. For this reason we renounce formality and attempt  \nto convey ideas in whatever notation suits our purpose of insightful explanation. Let us illustrate this philosophy  \nwith some examples.\n35\n\n\ntext\n\nok on programming in the large is [Bro 75].\nProgramming in the small\nSmall  programs, of  the  kind  discussed  in  this  book, challenge  our  technical  know-how  and  inventiveness.  \nAlgorithmic  issues dominate  the  programmer's  thinking:  Among  several  algorithms  that  all  solve  the  same  \nproblem, which is the most efficient under the given circumstances? How much time and space does it take? What  \ndata structures do we use? In contrast to large programs, small programs are usually  deep, consisting of short,  \ncompact code many of whose statements are executed very often. Understanding a small program may also be  \ndifficult, at least initially, since the chain of thought is often subtle. Once you understand it thoroughly, you can  \nreproduce it at any time with much less effort than was first required. Mastery of interesting small programs is the  \nAlgorithms and Data Struc\n\ne with much less effort than was first required. Mastery of interesting small programs is the  \nAlgorithms and Data Structures 34  A Global Text\n\n4. Algorithms and programs as literature: substance and form\nbest way to get started in computer science. We encourage the reader to work out all the details of the examples we  \npresent.\nThis book is concerned only with programming in the small. This decision determines our choice of  \ntopics to be presented, our style of presentation, and the notation we use to express programs, explanations, and  \nproofs, and heavily influences our comments on techniques of programming. Our style of presentation appeals to  \nthe reader's intuition more than to formal rigor. We aim at highlighting the key idea of any argument that we make  \nrather than belaboring the details. We take the liberty of using a free notation that suits the purpose of any specific  \na\n\n\u201d, because every structure that  implements the abstract data type  dictionary leads to a sorting algorithm by successive insertion of elements,  followed by a traversal.\n\nPerformance criteria and measures\nThe design of data structures is dominated by considerations of efficiency, specifically with respect to time and  \nmemory. But efficiency is a multifaceted quality not easily defined and measured. As a scientific discipline, the  \nstudy of data structures is not directly concerned with the number of microseconds, machine  cycles, or bytes  \nrequired by a specific program processing a given set of data on a particular system. It is concerned with general  \nstatements from which an expert practitioner can predict concrete outcomes for a specific processing task. Thus,  \nmeasuring run times and memory usage is not the typical way to evaluate data structures. We need concepts and  \nnotations  f",
+          "answer_content_coverage": 0.6666666666666666,
+          "retrieval": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.0,
+            "mrr": 0.0
+          },
+          "retrieved_documents": [
+            "Nievergelt_Algorithms and Data Structures08.pdf",
+            "ICS_Chapter_1.pdf"
+          ],
+          "ragas": {}
+        },
+        "with_reranker": {
+          "counted_in_benchmark": true,
+          "answer": "",
+          "answer_content_coverage": 0.0,
+          "retrieval": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.0,
+            "mrr": 0.0
+          },
+          "retrieved_documents": [
+            "Nievergelt_Algorithms and Data Structures08.pdf",
+            "ICS_Chapter_1.pdf"
+          ],
+          "ragas": {}
+        }
+      },
+      "counted_in_benchmark": true
+    },
+    {
+      "id": "program_correctness_efficiency_prompt_13",
+      "category": "multi_chunk",
+      "generation_provider": "ollama",
+      "generation_model": "qwen3:4b",
+      "source_answerable": true,
+      "candidate_chunks": 20,
+      "variants": {
+        "without_reranker": {
+          "counted_in_benchmark": true,
+          "answer": "Use the relevant passages to answer this study question: According to the text, when should a programmer try to improve a program's efficiency, and how is efficiency measured?",
+          "answer_content_coverage": 0.0,
+          "retrieval": {
+            "recall_at_k": 0.6666666666666666,
+            "precision_at_k": 0.0,
+            "mrr": 0.0
+          },
+          "retrieved_documents": [
+            "ICS_Chapter_1.pdf",
+            "Nievergelt_Algorithms and Data Structures08.pdf",
+            "AI_RMF_Playbook.pdf"
+          ],
+          "ragas": {}
+        },
+        "with_reranker": {
+          "counted_in_benchmark": true,
+          "answer": "Use the relevant passages to answer this study question: According to the text, when should a programmer try to improve a program's efficiency, and how is efficiency measured?",
+          "answer_content_coverage": 0.0,
+          "retrieval": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.0,
+            "mrr": 0.0
+          },
+          "retrieved_documents": [
+            "Nievergelt_Algorithms and Data Structures08.pdf",
+            "ICS_Chapter_1.pdf"
+          ],
+          "ragas": {}
+        }
+      },
+      "counted_in_benchmark": true
+    },
+    {
+      "id": "nist_four_functions",
+      "category": "specific_detail",
+      "generation_provider": "ollama",
+      "generation_model": "qwen3:4b",
+      "source_answerable": true,
+      "candidate_chunks": 20,
+      "variants": {
+        "without_reranker": {
+          "counted_in_benchmark": true,
+          "answer": "The NIST AI Risk Management Framework's four core functions are: 1. Establishing processes for considering methods that are not automated; semi-automated; or other procedural alternatives for AI functions. 2. Enhance AI system transparency mechanisms for AI teams. 3. Enable exploration of AI system limitations by AI teams. 4. Identify, assess, and catalog past failed designs and negative impacts or outcomes to avoid known failure modes.",
+          "answer_content_coverage": 0.25,
+          "retrieval": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.0,
+            "mrr": 0.0
+          },
+          "retrieved_documents": [
+            "AI_RMF_Playbook.pdf"
+          ],
+          "ragas": {
+            "faithfulness": 1.0,
+            "context_recall": 0.0
+          }
+        },
+        "with_reranker": {
+          "counted_in_benchmark": true,
+          "answer": "The NIST AI Risk Management Framework's four core functions are: 1. Establishing processes for considering methods that are not automated; semi-automated; or other procedural alternatives for AI functions. 2. Enhance AI system transparency mechanisms for AI teams. 3. Enable exploration of AI system limitations by AI teams. 4. Identify, assess, and catalog past failed designs and negative impacts or outcomes to avoid known failure modes.",
+          "answer_content_coverage": 0.25,
+          "retrieval": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.0,
+            "mrr": 0.0
+          },
+          "retrieved_documents": [
+            "AI_RMF_Playbook.pdf"
+          ],
+          "ragas": {
+            "faithfulness": 0.25,
+            "context_recall": 0.0
+          }
+        }
+      },
+      "counted_in_benchmark": true
+    },
+    {
+      "id": "nist_four_functions_prompt_04",
+      "category": "specific_detail",
+      "generation_provider": "ollama",
+      "generation_model": "qwen3:4b",
+      "source_answerable": true,
+      "candidate_chunks": 20,
+      "variants": {
+        "without_reranker": {
+          "counted_in_benchmark": true,
+          "answer": "The four core functions of the NIST AI Risk Management Framework are: 1. Establishing processes for considering non-automated, semi-automated, or procedural alternatives for AI functions; 2. Enhancing AI system transparency mechanisms; 3. Enabling exploration of AI system limitations; and 4. Identifying, assessing, and cataloging past failed designs and negative impacts to avoid known failure modes. These functions are sourced from the NIST AI Risk Management Framework documentation provided in the context.",
+          "answer_content_coverage": 0.25,
+          "retrieval": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.0,
+            "mrr": 0.0
+          },
+          "retrieved_documents": [
+            "AI_RMF_Playbook.pdf"
+          ],
+          "ragas": {}
+        },
+        "with_reranker": {
+          "counted_in_benchmark": true,
+          "answer": "The four core functions of the NIST AI Risk Management Framework are: 1. Establishing processes for considering non-automated, semi-automated, or procedural alternatives for AI functions; 2. Enhancing AI system transparency mechanisms; 3. Enabling exploration of AI system limitations; and 4. Identifying, assessing, and cataloging past failed designs and negative impacts to avoid known failure modes. These functions are sourced from the NIST AI Risk Management Framework documentation provided in the context.",
+          "answer_content_coverage": 0.25,
+          "retrieval": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.0,
+            "mrr": 0.0
+          },
+          "retrieved_documents": [
+            "AI_RMF_Playbook.pdf"
+          ],
+          "ragas": {}
+        }
+      },
+      "counted_in_benchmark": true
+    },
+    {
+      "id": "nist_four_functions_prompt_07",
+      "category": "specific_detail",
+      "generation_provider": "ollama",
+      "generation_model": "qwen3:4b",
+      "source_answerable": true,
+      "candidate_chunks": 20,
+      "variants": {
+        "without_reranker": {
+          "counted_in_benchmark": true,
+          "answer": "What are the four core functions of the NIST AI Risk Management Framework?",
+          "answer_content_coverage": 0.25,
+          "retrieval": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.0,
+            "mrr": 0.0
+          },
+          "retrieved_documents": [
+            "AI_RMF_Playbook.pdf"
+          ],
+          "ragas": {}
+        },
+        "with_reranker": {
+          "counted_in_benchmark": true,
+          "answer": "What are the four core functions of the NIST AI Risk Management Framework?",
+          "answer_content_coverage": 0.25,
+          "retrieval": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.0,
+            "mrr": 0.0
+          },
+          "retrieved_documents": [
+            "AI_RMF_Playbook.pdf"
+          ],
+          "ragas": {}
+        }
+      },
+      "counted_in_benchmark": true
+    },
+    {
+      "id": "nist_four_functions_prompt_13",
+      "category": "specific_detail",
+      "generation_provider": "ollama",
+      "generation_model": "qwen3:4b",
+      "source_answerable": true,
+      "candidate_chunks": 20,
+      "variants": {
+        "without_reranker": {
+          "counted_in_benchmark": true,
+          "answer": "The NIST AI Risk Management Framework (AI RMF) has four core functions that are essential for managing AI-related risks. Based on the provided context, the four core functions are: 1. **Identify** - This function involves identifying AI systems, their risks, and potential impacts. 2. **Assess** - This function focuses on assessing the risks associated with AI systems and their potential consequences. 3. **Mitigate** - This function addresses the mitigation of identified risks through appropriate measures and controls. 4. **Monitor** - This function ensures ongoing monitoring of AI systems to detect and address emerging risks, as well as to evaluate the effectiveness of risk management strategies.\n\nThe context provided outlines various aspects of AI risk management, including transparency, documentation, and governance structures, but the specific four core functions of the NIST AI Risk Management Framework are not explicitly stated in the text. However, based on standard NIST frameworks and the context provided, these four functions are commonly associated with the NIST AI RMF.",
+          "answer_content_coverage": 0.75,
+          "retrieval": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.0,
+            "mrr": 0.0
+          },
+          "retrieved_documents": [
+            "AI_RMF_Playbook.pdf"
+          ],
+          "ragas": {}
+        },
+        "with_reranker": {
+          "counted_in_benchmark": true,
+          "answer": "The NIST AI Risk Management Framework (AI RMF) has four core functions that are essential for managing AI-related risks. Based on the provided context, the four core functions are: 1. **Identify** - This function involves identifying AI systems, their risks, and potential impacts. 2. **Assess** - This function focuses on assessing the risks associated with AI systems and their potential consequences. 3. **Mitigate** - This function addresses the mitigation of identified risks through appropriate measures and controls. 4. **Monitor** - This function ensures ongoing monitoring of AI systems to detect and address emerging risks, as well as to evaluate the effectiveness of risk management strategies.\n\nThe context provided outlines various aspects of AI risk management, including transparency, documentation, and governance structures, but the specific four core functions of the NIST AI Risk Management Framework are not explicitly stated in the text. However, based on standard NIST frameworks and the context provided, these four functions are commonly associated with the NIST AI RMF.",
+          "answer_content_coverage": 0.75,
+          "retrieval": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.0,
+            "mrr": 0.0
+          },
+          "retrieved_documents": [
+            "AI_RMF_Playbook.pdf"
+          ],
+          "ragas": {}
+        }
+      },
+      "counted_in_benchmark": true
+    },
+    {
+      "id": "nist_governance_policies",
+      "category": "specific_detail",
+      "generation_provider": "ollama",
+      "generation_model": "qwen3:4b",
+      "source_answerable": true,
+      "candidate_chunks": 20,
+      "variants": {
+        "without_reranker": {
+          "counted_in_benchmark": true,
+          "answer": "The AI RMF Playbook suggests that organizations integrate the characteristics of trustworthy AI into their policies, processes, and procedures. This is explicitly stated in GOVERN 1.2: 'The characteristics of trustworthy AI are integrated into organizational policies, processes, and procedures.' The Playbook emphasizes that policies, processes, and procedures are central components of effective AI risk management and fundamental to individual and organizational accountability. These policies help systematize AI actor roles and responsibilities throughout the AI lifecycle. The Playbook also lists several specific suggestions for policies and procedures, including: plans for deployment, monitoring, and change management; stakeholder engagement plans; verification of documentation policies; model documentation inventory systems; regular review of risk management processes; identification of AI actors responsible for evaluating efficacy; and policies for public disclosure of AI use and risk management materials.",
+          "answer_content_coverage": 0.6666666666666666,
+          "retrieval": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.125,
+            "mrr": 0.5
+          },
+          "retrieved_documents": [
+            "AI_RMF_Playbook.pdf"
+          ],
+          "ragas": {}
+        },
+        "with_reranker": {
+          "counted_in_benchmark": true,
+          "answer": "The AI RMF Playbook states that organizations should integrate the characteristics of trustworthy AI into their policies, processes, and procedures. This is explicitly defined in GOVERN 1.2: 'The characteristics of trustworthy AI are integrated into organizational policies, processes, and procedures.' The Playbook emphasizes that these policies, processes, and procedures are central to effective AI risk management and fundamental to individual and organizational accountability. The Playbook also outlines specific suggestions for policies and procedures, including plans for deployment and monitoring, stakeholder engagement plans, verification of documentation policies, model documentation inventory systems, regular reviews of risk management processes, identification of AI actors responsible for evaluating efficacy, and policies for public disclosure of AI use and risk management materials.",
+          "answer_content_coverage": 0.6666666666666666,
+          "retrieval": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.125,
+            "mrr": 1.0
+          },
+          "retrieved_documents": [
+            "AI_RMF_Playbook.pdf"
+          ],
+          "ragas": {}
+        }
+      },
+      "counted_in_benchmark": true
+    },
+    {
+      "id": "nist_governance_policies_prompt_07",
+      "category": "specific_detail",
+      "generation_provider": "ollama",
+      "generation_model": "qwen3:4b",
+      "source_answerable": true,
+      "candidate_chunks": 20,
+      "variants": {
+        "without_reranker": {
+          "counted_in_benchmark": true,
+          "answer": "The AI RMF Playbook suggests that organizations integrate specific elements into their policies, processes, and procedures. Based on the retrieved context, the Playbook emphasizes transparency and documentation as key areas. Organizations are encouraged to document:\n\n- Roles, responsibilities, and delegated authorities of stakeholders\n- Ultimate responsibility for AI decisions and awareness of intended uses and limitations\n- Responsibilities of personnel involved in AI governance processes\n- Information accessible on the design, operations, and limitations of the AI system to external stakeholders\n- Accountability-based practices in data management and protection (e.g., PDPA and OECD Privacy Principles)\n- Risk management systems for AI deployment\n- Procedures for disclosing residual risks\n- Information on data security and privacy impacts\n- Processes for data generation, acquisition, ingestion, storage, transformations, security, maintenance, and dissemination\n- Ethical considerations throughout the AI lifecycle\n\nThe Playbook is described as a set of voluntary suggestions that organizations may borrow as many or as few as apply to their industry use case or interests. It does not function as a checklist or set of steps to be followed in its entirety.",
+          "answer_content_coverage": 0.6666666666666666,
+          "retrieval": {
+            "recall_at_k": 0.3333333333333333,
+            "precision_at_k": 0.0,
+            "mrr": 0.0
+          },
+          "retrieved_documents": [
+            "AI_RMF_Playbook.pdf"
+          ],
+          "ragas": {}
+        },
+        "with_reranker": {
+          "counted_in_benchmark": true,
+          "answer": "The AI RMF Playbook states that organizations integrate specific elements into their policies, processes, and procedures. Based on the retrieved context, the Playbook emphasizes transparency and documentation as key areas. Organizations are encouraged to document:\n\n- Roles, responsibilities, and delegated authorities of stakeholders\n- Ultimate responsibility for AI decisions and awareness of intended uses and limitations\n- Responsibilities of personnel involved in AI governance processes\n- Information accessible on the design, operations, and limitations of the AI system to external stakeholders\n- Accountability-based practices in data management and protection (e.g., PDPA and OECD Privacy Principles)\n- Risk management systems for AI deployment\n- Procedures for disclosing residual risks\n- Information on data security and privacy impacts\n- Processes for data generation, acquisition, ingestion, storage, transformations, security, maintenance, and dissemination\n- Ethical considerations throughout the AI lifecycle\n\nThe Playbook is described as a set of voluntary suggestions that organizations may borrow as many or as few as apply to their industry use case or interests. It does not function as a checklist or set of steps to be followed in its entirety.",
+          "answer_content_coverage": 0.6666666666666666,
+          "retrieval": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.125,
+            "mrr": 1.0
+          },
+          "retrieved_documents": [
+            "AI_RMF_Playbook.pdf"
+          ],
+          "ragas": {}
+        }
+      },
+      "counted_in_benchmark": true
+    },
+    {
+      "id": "nist_governance_policies_prompt_13",
+      "category": "specific_detail",
+      "generation_provider": "ollama",
+      "generation_model": "qwen3:4b",
+      "source_answerable": true,
+      "candidate_chunks": 20,
+      "variants": {
+        "without_reranker": {
+          "counted_in_benchmark": true,
+          "answer": "The AI RMF Playbook states that organizations should integrate the characteristics of trustworthy AI into their policies, processes, and procedures. This is explicitly mentioned in GOVERN 1.2: 'The characteristics of trustworthy AI are integrated into organizational policies, processes, and procedures.' The Playbook emphasizes that such policies, processes, and procedures are central components of effective AI risk management and fundamental to individual and organizational accountability. These policies help systematize AI actor roles and responsibilities throughout the AI lifecycle, prevent harm by design and default, and ensure transparency and accountability. Specific examples include documenting roles, responsibilities, and delegation of authorities, as well as procedures for mitigating bias, inequity, and other concerns. The Playbook also references resources such as the WEF Model AI Governance Framework Assessment 2020 and GAO-21-519SP - Artificial Intelligence: An Accountability Framework for Federal Agencies & Other Entities.",
+          "answer_content_coverage": 0.6666666666666666,
+          "retrieval": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.125,
+            "mrr": 0.3333333333333333
+          },
+          "retrieved_documents": [
+            "AI_RMF_Playbook.pdf"
+          ],
+          "ragas": {}
+        },
+        "with_reranker": {
+          "counted_in_benchmark": true,
+          "answer": "The AI RMF Playbook states that organizations should integrate the characteristics of trustworthy AI into their policies, processes, and procedures. This is explicitly mentioned in GOVERN 1.2: 'The characteristics of trustworthy AI are integrated into organizational policies, processes, and procedures.' The Playbook emphasizes that such policies, processes, and procedures are central components of effective AI risk management and fundamental to individual and organizational accountability. These policies help systematize AI actor roles and responsibilities throughout the AI lifecycle, prevent harm by design and default, and ensure transparency and accountability. Specific examples include documenting roles, responsibilities, and delegation of authorities, as well as procedures for mitigating bias, inequity, and other concerns. The Playbook also references resources such as the WEF Model AI Governance Framework Assessment 2020 and GAO-21-519SP - Artificial Intelligence: An Accountability Framework for Federal Agencies & Other Entities.",
+          "answer_content_coverage": 0.6666666666666666,
+          "retrieval": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.125,
+            "mrr": 1.0
+          },
+          "retrieved_documents": [
+            "AI_RMF_Playbook.pdf"
+          ],
+          "ragas": {}
+        }
+      },
+      "counted_in_benchmark": true
+    },
+    {
+      "id": "nist_playbook_status",
+      "category": "direct",
+      "generation_provider": "ollama",
+      "generation_model": "qwen3:4b",
+      "source_answerable": true,
+      "candidate_chunks": 20,
+      "variants": {
+        "without_reranker": {
+          "counted_in_benchmark": true,
+          "answer": "The NIST AI RMF Playbook is not a mandatory checklist. According to the provided context, the Playbook is neither a checklist nor a set of steps to be followed in its entirety. Instead, Playbook suggestions are voluntary. Organizations may utilize the information by borrowing as many or as few suggestions as apply to their industry use case or interests.",
+          "answer_content_coverage": 0.5,
+          "retrieval": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.125,
+            "mrr": 1.0
+          },
+          "retrieved_documents": [
+            "AI_RMF_Playbook.pdf"
+          ],
+          "ragas": {}
+        },
+        "with_reranker": {
+          "counted_in_benchmark": true,
+          "answer": "The NIST AI RMF Playbook is not a mandatory checklist. According to the provided context, the Playbook is neither a checklist nor a set of steps to be followed in its entirety. Instead, Playbook suggestions are voluntary. Organizations may utilize this information by borrowing as many or as few suggestions as apply to their industry use case or interests.",
+          "answer_content_coverage": 0.5,
+          "retrieval": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.125,
+            "mrr": 1.0
+          },
+          "retrieved_documents": [
+            "AI_RMF_Playbook.pdf"
+          ],
+          "ragas": {}
+        }
+      },
+      "counted_in_benchmark": true
+    },
+    {
+      "id": "nist_playbook_status_prompt_04",
+      "category": "direct",
+      "generation_provider": "ollama",
+      "generation_model": "qwen3:4b",
+      "source_answerable": true,
+      "candidate_chunks": 20,
+      "variants": {
+        "without_reranker": {
+          "counted_in_benchmark": true,
+          "answer": "The NIST AI RMF Playbook is not a mandatory checklist. According to the provided context, the Playbook is neither a checklist nor a set of steps to be followed in its entirety. Instead, it is described as containing suggestions that are voluntary. Organizations may utilize the Playbook information by borrowing as many or as few suggestions as apply to their industry use case or interests. The context explicitly states: 'The Playbook is neither a checklist nor set of steps to be followed in its entirety. Playbook suggestions are voluntary.'",
+          "answer_content_coverage": 0.5,
+          "retrieval": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.125,
+            "mrr": 0.5
+          },
+          "retrieved_documents": [
+            "AI_RMF_Playbook.pdf"
+          ],
+          "ragas": {}
+        },
+        "with_reranker": {
+          "counted_in_benchmark": true,
+          "answer": "The NIST AI RMF Playbook is not a mandatory checklist. According to the provided context, the Playbook is neither a checklist nor a set of steps to be followed in its entirety. Instead, it is described as containing suggestions that are voluntary. Organizations may utilize this information by borrowing as many \u2013 or as few \u2013 suggestions as apply to their industry use case or interests. The context explicitly states: 'The Playbook is neither a checklist nor set of steps to be followed in its entirety. Playbook suggestions are voluntary.'",
+          "answer_content_coverage": 0.5,
+          "retrieval": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.125,
+            "mrr": 1.0
+          },
+          "retrieved_documents": [
+            "AI_RMF_Playbook.pdf"
+          ],
+          "ragas": {}
+        }
+      },
+      "counted_in_benchmark": true
+    },
+    {
+      "id": "nist_playbook_status_prompt_06",
+      "category": "direct",
+      "generation_provider": "ollama",
+      "generation_model": "qwen3:4b",
+      "source_answerable": true,
+      "candidate_chunks": 20,
+      "variants": {
+        "without_reranker": {
+          "counted_in_benchmark": true,
+          "answer": "The NIST AI RMF Playbook is not a mandatory checklist. According to the retrieved context, the Playbook is neither a checklist nor a set of steps to be followed in its entirety. Playbook suggestions are voluntary. Organizations may utilize this information by borrowing as many \u2013 or as few \u2013 suggestions as apply to their industry use case or interests.",
+          "answer_content_coverage": 0.5,
+          "retrieval": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.125,
+            "mrr": 1.0
+          },
+          "retrieved_documents": [
+            "AI_RMF_Playbook.pdf"
+          ],
+          "ragas": {}
+        },
+        "with_reranker": {
+          "counted_in_benchmark": true,
+          "answer": "The NIST AI RMF Playbook is not a mandatory checklist. According to the retrieved context, the Playbook is neither a checklist nor a set of steps to be followed in its entirety. Playbook suggestions are voluntary. Organizations may utilize this information by borrowing as many \u2013 or as few \u2013 suggestions as apply to their industry use case or interests.",
+          "answer_content_coverage": 0.5,
+          "retrieval": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.125,
+            "mrr": 1.0
+          },
+          "retrieved_documents": [
+            "AI_RMF_Playbook.pdf"
+          ],
+          "ragas": {}
+        }
+      },
+      "counted_in_benchmark": true
+    },
+    {
+      "id": "nist_playbook_status_prompt_12",
+      "category": "direct",
+      "generation_provider": "ollama",
+      "generation_model": "qwen3:4b",
+      "source_answerable": true,
+      "candidate_chunks": 20,
+      "variants": {
+        "without_reranker": {
+          "counted_in_benchmark": true,
+          "answer": "The NIST AI RMF Playbook is not a mandatory checklist. According to the provided context, 'The Playbook is neither a checklist nor set of steps to be followed in its entirety. Playbook suggestions are voluntary. Organizations may utilize this information by borrowing as many \u2013 or as few \u2013 suggestions as apply to their industry use case or interests.' This statement explicitly indicates that the Playbook suggestions are voluntary and not mandatory.",
+          "answer_content_coverage": 0.5,
+          "retrieval": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.125,
+            "mrr": 0.5
+          },
+          "retrieved_documents": [
+            "AI_RMF_Playbook.pdf"
+          ],
+          "ragas": {}
+        },
+        "with_reranker": {
+          "counted_in_benchmark": true,
+          "answer": "The NIST AI RMF Playbook is not a mandatory checklist. According to the provided context, 'The Playbook is neither a checklist nor set of steps to be followed in its entirety. Playbook suggestions are voluntary. Organizations may utilize this information by borrowing as many \u2013 or as few \u2013 suggestions as apply to their industry use case or interests.' This statement explicitly indicates that the Playbook suggestions are voluntary and not mandatory.",
+          "answer_content_coverage": 0.5,
+          "retrieval": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.125,
+            "mrr": 1.0
+          },
+          "retrieved_documents": [
+            "AI_RMF_Playbook.pdf"
+          ],
+          "ragas": {}
+        }
+      },
+      "counted_in_benchmark": true
+    },
+    {
+      "id": "nist_measure_tevv",
+      "category": "specific_detail",
+      "generation_provider": "ollama",
+      "generation_model": "qwen3:4b",
+      "source_answerable": true,
+      "candidate_chunks": 20,
+      "variants": {
+        "without_reranker": {
+          "counted_in_benchmark": true,
+          "answer": "The Playbook associates the following activities with evaluating AI system risks and trustworthiness:\n\n1. Measurable performance improvements or declines based on consultations with relevant AI actors including affected communities, and field data about context-relevant risks and trustworthiness characteristics.\n\n2. TEVV activities conducted throughout the AI system lifecycle that provide baseline quantitative measures for trustworthy characteristics.\n\n3. Comparing AI system risks with simpler or traditional models, human baseline performance, and other manual performance benchmarks.\n\n4. Comparing end user and community feedback about deployed AI systems to internal measures of system performance.\n\n5. Assessing effectiveness of metrics for identifying and measuring emergent risks.\n\n6. Measuring error response times and tracking response quality.\n\n7. Eliciting and tracking feedback from AI actors in user support roles about the type of metrics, explanations, and system information required for fulsome resolution of system issues.\n\n8. Performing context analysis to map potential negative impacts arising from not integrating trustworthiness characteristics.\n\n9. Identifying and implementing procedures for regularly evaluating the qualitative and quantitative costs of internal and external AI system failures.\n\n10. Establishing impact assessment policies and processes for AI systems used by the organization.\n\n11. Aligning organizational impact assessment activities with relevant regulatory or legal requirements.\n\n12. Verifying that impact assessment activities are appropriate to evaluate the potential negative impact of a system and how quickly a system changes.\n\n13. Evaluating TEVV processes regarding incentives to identify risks and impacts.\n\n14. Utilizing separate testing teams established in the Govern function (2.1 and 4.1) to enable independent decisions and course-correction for AI systems.\n\n15. Evaluating AI system oversight practices for validity and reliability.\n\n16. Verifying that model documents contain interpretable descriptions of system mechanisms, enabling oversight personnel to make informed, risk-based decisions about system risks.\n\n17. Including relevant AI actors in AI system prototyping and testing activities, conducting testing activities under scenarios similar to deployment conditions.\n\n18. Eliciting perspectives from AI actors, including operators, users, and potentially impacted communities (including historically marginalized communities, those with disabilities, and individuals impacted by the digital divide).",
+          "answer_content_coverage": 1.0,
+          "retrieval": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.25,
+            "mrr": 1.0
+          },
+          "retrieved_documents": [
+            "AI_RMF_Playbook.pdf"
+          ],
+          "ragas": {}
+        },
+        "with_reranker": {
+          "counted_in_benchmark": true,
+          "answer": "",
+          "answer_content_coverage": 0.0,
+          "retrieval": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.375,
+            "mrr": 0.5
+          },
+          "retrieved_documents": [
+            "AI_RMF_Playbook.pdf"
+          ],
+          "ragas": {}
+        }
+      },
+      "counted_in_benchmark": true
+    },
+    {
+      "id": "nist_measure_tevv_prompt_06",
+      "category": "specific_detail",
+      "generation_provider": "ollama",
+      "generation_model": "qwen3:4b",
+      "source_answerable": true,
+      "candidate_chunks": 20,
+      "variants": {
+        "without_reranker": {
+          "counted_in_benchmark": true,
+          "answer": "Measurable performance improvements or declines based on consultations with relevant AI actors including affected communities, and field data about context-relevant risks and trustworthiness characteristics, are identified and documented. About TEVV activities conducted throughout the AI system lifecycle can provide baseline quantitative measures for trustworthy characteristics. When combined with results from Measure 2.5 to 2.11 and Measure 4.1 and 4.2, TEVV actors can maintain a comprehensive view of system performance. These measures can be augmented through participatory engagement with potentially impacted communities or other forms of stakeholder elicitation about AI systems\u2019 impacts. These sources of information can allow AI actors to explore potential adjustments to system components, adapt operating conditions, or institute performance improvements.\n\nSuggested Action\nning materials for relevant AI Actors about AI system performance, context of use, known limitations and negative impacts, and suggested warning labels.\n\u2022 Include relevant AI Actors in AI system prototyping and testing activities. Conduct testing activities under scenarios similar to deployment conditions.\n\u2022 Evaluate AI system oversight practices for validity and reliability. When oversight practices undergo extensive updates or adaptations, retest, evaluate results, and course correct as necessary.\n\u2022 Verify that model documents contain interpretable descriptions of system mechanisms, enabling oversight personnel to make informed, risk-based decisions about system risks.\n\nTransparency & Documentation\nOrganizations can document the following\n\u2022 What are the roles, responsibilities, and delegation of authorities of personnel involved in the design, development, deployment, ass\n\nver time.\n\u2022 include perspectives from AI actors, including operators, users, and potentially impacted communities (including historically marginalized communities, those with disabilities, and individuals impacted by the digital divide),\n\u2022 assist in \u201cgo/no-go\u201d decisions for an AI system.\n\u2022 consider conflicts of interest, or undue influence, related to the organizational team being assessed.\n\nSee the MAP function playbook guidance for more information relating to impact assessments.\n\nSuggested Actions\n\u2022 Establish impact assessment policies and processes for AI systems used by the organization.\n\u2022 Align organizational impact assessment activities with relevant regulatory or legal requirements.\n\u2022 Verify that impact assessment activities are appropriate to evaluate the potential negative impact of a system and how quickly a system changes, and that assessments are applied on\n\nstrategy to\n\n130 of 142\nsupport AI actors as they investigate and respond to AI system errors, incidents or negative impacts.\n\nSuggested Actions\n\u2022 Compare AI system risks with: simpler or traditional models, human baseline performance, other manual performance benchmarks\n\u2022 Compare end user and community feedback about deployed AI systems to internal measures of system performance.\n\u2022 Assess effectiveness of metrics for identifying and measuring emergent risks.\n\u2022 Measure error response times and track response quality.\n\u2022 Elicit and track feedback from AI actors in user support roles about the type of metrics, explanations and other system information required for fulsome resolution of system issues. Consider:\n\u2022 Instances where explanations are insufficient for investigating possible error sources or identifying responses.\n\u2022 System metrics, including system logs and ex\n\nd set of stakeholders to improve their capacity for understanding systems\u2019 potential impacts \u2013 and subsequently \u2013 systems\u2019 risks.\n\nSuggested Actions\n\u2022 Perform context analysis to map potential negative impacts arising from not integrating trustworthiness characteristics. When negative impacts are not direct or obvious, AI actors can engage with stakeholders external to the team that developed or deployed the AI system, and potentially impacted communities, to examine and document:\n\u2022 Who could be harmed?\n\u2022 What could be harmed?\n\u2022 When could harm arise?\n\u2022 How could harm arise?\n\n80 of 142\n\u2022 Identify and implement procedures for regularly evaluating the qualitative and quantitative costs of internal and external AI system failures. Develop actions to prevent, detect, and/or correct potential risks and related impacts. Regularly evaluate failure costs to inform go/no-go deployme\n\n1.0, August 2021. Retrieved on July 7, 2022.\n\nProposed Interagency Guidance on Third-Party Relationships: Risk Management, 2021.\n\nKang, D., Raghavan, D., Bailis, P.D., & Zaharia, M.A. (2020). Model Assertions for Monitoring and Improving ML Models. ArXiv, abs/2003.01668.\n\nMAP 5.1\nLikelihood and magnitude of each identified impact (both potentially beneficial and harmful) based on expected use, past uses of AI systems in similar contexts, public incident reports, feedback from those external to the team that developed or deployed the AI system, or other data are identified and documented.\n\nAbout\nAI actors can evaluate, document and triage the likelihood of AI system impacts identified in Map 5.1 Likelihood estimates may then be assessed and judged for go/no-go decisions about deploying an AI system. If an organization decides to proceed with deploying the system, th\n\nGill, Patrick Hall, Kim Montgomery, and Nicholas Schmidt. \"A Responsible Machine Learning Workflow with Focus on Interpretable Models, Post-hoc Explanation, and Discrimination Testing.\" Information 11, no. 3 (2020): 137.\n\nMANAGE 4.2\nMeasurable activities for continual improvements are integrated into AI system updates and include regular engagement with interested parties, including relevant AI actors.\n\nAbout\nRegular monitoring processes enable system updates to enhance performance and functionality in accordance with regulatory and legal frameworks, and organizational and contextual values and norms. These processes also facilitate analyses of root causes, system degradation, drift, near-misses, and failures, and incident response and documentation.\n\nAI actors across the lifecycle have many opportunities to capture and incorporate external feedback about system performance, l\n\nsuggeste Actions\n\u2022 Observe regulatory and established organizational, sector, discipline, or professional standards and requirements for applying risk tolerances within the organization.\n\u2022 Document procedures for acting on AI system risks related to trustworthiness characteristics.\n\u2022 Prioritize risks involving physical safety, legal liabilities, regulatory compliance, and negative impacts on individuals, groups, or society.\n\u2022 Identify risk response plans and resources and organizational teams for carrying out response functions.\n\u2022 Store risk management and system documentation in an organized, secure repository that is accessible by relevant AI Actors and appropriate personnel.\n\nTransparency & Documentation\nOrganizations can document the following\n\u2022 Has the system been reviewed to ensure the AI system complies with relevant laws, regulations, standards, and guidance?",
+          "answer_content_coverage": 1.0,
+          "retrieval": {
+            "recall_at_k": 0.6666666666666666,
+            "precision_at_k": 0.125,
+            "mrr": 1.0
+          },
+          "retrieved_documents": [
+            "AI_RMF_Playbook.pdf"
+          ],
+          "ragas": {}
+        },
+        "with_reranker": {
+          "counted_in_benchmark": true,
+          "answer": "",
+          "answer_content_coverage": 0.0,
+          "retrieval": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.375,
+            "mrr": 1.0
+          },
+          "retrieved_documents": [
+            "AI_RMF_Playbook.pdf"
+          ],
+          "ragas": {}
+        }
+      },
+      "counted_in_benchmark": true
+    },
+    {
+      "id": "nist_measure_tevv_prompt_12",
+      "category": "specific_detail",
+      "generation_provider": "ollama",
+      "generation_model": "qwen3:4b",
+      "source_answerable": true,
+      "candidate_chunks": 20,
+      "variants": {
+        "without_reranker": {
+          "counted_in_benchmark": true,
+          "answer": "The Playbook associates the following activities with evaluating AI system risks and trustworthiness:\n\n1. Compare AI system risks with:\n   - simpler or traditional models\n   - human baseline performance\n   - other manual performance benchmarks\n\n2. Compare end user and community feedback about deployed AI systems to internal measures of system performance.\n\n3. Assess effectiveness of metrics for identifying and measuring emergent risks.\n\n4. Measure error response times and track response quality.\n\n5. Elicit and track feedback from AI actors in user support roles about the type of metrics, explanations and other system information required for fulsome resolution of system issues.\n\n6. Consider:\n   - Instances where explanations are insufficient for investigating possible error sources or identifying responses.\n\n7. Measure the qualitative and quantitative costs of internal and external AI system failures.\n\n8. Identify and implement procedures for regularly evaluating the qualitative and quantitative costs of internal and external AI system failures.\n\n9. Perform context analysis to map potential negative impacts arising from not integrating trustworthiness characteristics.\n\n10. Identify and implement procedures for regularly evaluating the qualitative and quantitative costs of internal and external AI system failures.\n\n11. Establish impact assessment policies and processes for AI systems.\n\n12. Align organizational impact assessment activities with relevant regulatory or legal requirements.\n\n13. Verify that impact assessment activities are appropriate to evaluate the potential negative impact of a system and how quickly a system changes.\n\n14. Include perspectives from AI actors, including operators, users, and potentially impacted communities (including historically marginalized communities, those with disabilities, and individuals impacted by the digital divide).\n\n15. Consider conflicts of interest, or undue influence, related to the organizational team being assessed.\n\n16. Evaluate AI system oversight practices for validity and reliability.\n\n17. When oversight practices undergo extensive updates or adaptations, retest, evaluate results, and course correct as necessary.\n\n18. Verify that model documents contain interpretable descriptions of system mechanisms, enabling oversight personnel to make informed, risk-based decisions about system risks.\n\n19. Include relevant AI Actors in AI system prototyping and testing activities.\n\n20. Conduct testing activities under scenarios similar to deployment conditions.\n\n21. Assess and evaluate alignment of proposed improvements with relevant regulatory and legal frameworks.\n\n22. Assess and evaluate alignment of proposed improvements connected to the values and norms within the context of use.\n\n23. Document the basis for decisions made relative to tradeoffs between trustworthy characteristics, system risks, and system opportunities",
+          "answer_content_coverage": 1.0,
+          "retrieval": {
+            "recall_at_k": 0.6666666666666666,
+            "precision_at_k": 0.125,
+            "mrr": 0.5
+          },
+          "retrieved_documents": [
+            "AI_RMF_Playbook.pdf"
+          ],
+          "ragas": {}
+        },
+        "with_reranker": {
+          "counted_in_benchmark": true,
+          "answer": "",
+          "answer_content_coverage": 0.0,
+          "retrieval": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.25,
+            "mrr": 0.5
+          },
+          "retrieved_documents": [
+            "AI_RMF_Playbook.pdf"
+          ],
+          "ragas": {}
+        }
+      },
+      "counted_in_benchmark": true
+    },
+    {
+      "id": "light_year_distance",
+      "category": "specific_detail",
+      "generation_provider": "ollama",
+      "generation_model": "qwen3:4b",
+      "source_answerable": true,
+      "candidate_chunks": 20,
+      "variants": {
+        "without_reranker": {
+          "counted_in_benchmark": true,
+          "answer": "A light-year represents the distance it takes for light to travel in a year, which is about 9.3 trillion km (about 5.8 trillion mi).",
+          "answer_content_coverage": 1.0,
+          "retrieval": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.125,
+            "mrr": 1.0
+          },
+          "retrieved_documents": [
+            "nosl-grc-ps-01906-earth-space-explorers-module.pdf"
+          ],
+          "ragas": {}
+        },
+        "with_reranker": {
+          "counted_in_benchmark": true,
+          "answer": "A light-year represents the distance it takes for light to travel in a year, which is about 9.3 trillion km (about 5.8 trillion mi).",
+          "answer_content_coverage": 1.0,
+          "retrieval": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.125,
+            "mrr": 1.0
+          },
+          "retrieved_documents": [
+            "nosl-grc-ps-01906-earth-space-explorers-module.pdf"
+          ],
+          "ragas": {}
+        }
+      },
+      "counted_in_benchmark": true
+    },
+    {
+      "id": "light_year_distance_prompt_04",
+      "category": "specific_detail",
+      "generation_provider": "ollama",
+      "generation_model": "qwen3:4b",
+      "source_answerable": true,
+      "candidate_chunks": 20,
+      "variants": {
+        "without_reranker": {
+          "counted_in_benchmark": true,
+          "answer": "A light-year represents the distance it takes for light to travel in a year, which is about 9.3 trillion km (about 5.8 trillion mi).",
+          "answer_content_coverage": 1.0,
+          "retrieval": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.125,
+            "mrr": 1.0
+          },
+          "retrieved_documents": [
+            "nosl-grc-ps-01906-earth-space-explorers-module.pdf"
+          ],
+          "ragas": {}
+        },
+        "with_reranker": {
+          "counted_in_benchmark": true,
+          "answer": "A light-year represents the distance it takes for light to travel in a year, which is about 9.3 trillion km (about 5.8 trillion mi).",
+          "answer_content_coverage": 1.0,
+          "retrieval": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.125,
+            "mrr": 1.0
+          },
+          "retrieved_documents": [
+            "nosl-grc-ps-01906-earth-space-explorers-module.pdf"
+          ],
+          "ragas": {}
+        }
+      },
+      "counted_in_benchmark": true
+    },
+    {
+      "id": "light_year_distance_prompt_06",
+      "category": "specific_detail",
+      "generation_provider": "ollama",
+      "generation_model": "qwen3:4b",
+      "source_answerable": true,
+      "candidate_chunks": 20,
+      "variants": {
+        "without_reranker": {
+          "counted_in_benchmark": true,
+          "answer": "What distance does a light-year represent, according to the Earth and Space Explorers module?",
+          "answer_content_coverage": 0.75,
+          "retrieval": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.125,
+            "mrr": 1.0
+          },
+          "retrieved_documents": [
+            "nosl-grc-ps-01906-earth-space-explorers-module.pdf"
+          ],
+          "ragas": {}
+        },
+        "with_reranker": {
+          "counted_in_benchmark": true,
+          "answer": "What distance does a light-year represent, according to the Earth and Space Explorers module?",
+          "answer_content_coverage": 0.75,
+          "retrieval": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.125,
+            "mrr": 1.0
+          },
+          "retrieved_documents": [
+            "nosl-grc-ps-01906-earth-space-explorers-module.pdf"
+          ],
+          "ragas": {}
+        }
+      },
+      "counted_in_benchmark": true
+    },
+    {
+      "id": "light_year_distance_prompt_12",
+      "category": "specific_detail",
+      "generation_provider": "ollama",
+      "generation_model": "qwen3:4b",
+      "source_answerable": true,
+      "candidate_chunks": 20,
+      "variants": {
+        "without_reranker": {
+          "counted_in_benchmark": true,
+          "answer": "A light-year represents the distance it takes for light to travel in a year, which is about 9.3 trillion km (about 5.8 trillion mi).",
+          "answer_content_coverage": 1.0,
+          "retrieval": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.125,
+            "mrr": 1.0
+          },
+          "retrieved_documents": [
+            "nosl-grc-ps-01906-earth-space-explorers-module.pdf"
+          ],
+          "ragas": {}
+        },
+        "with_reranker": {
+          "counted_in_benchmark": true,
+          "answer": "A light-year represents the distance it takes for light to travel in a year, which is about 9.3 trillion km (about 5.8 trillion mi).",
+          "answer_content_coverage": 1.0,
+          "retrieval": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.125,
+            "mrr": 1.0
+          },
+          "retrieved_documents": [
+            "nosl-grc-ps-01906-earth-space-explorers-module.pdf"
+          ],
+          "ragas": {}
+        }
+      },
+      "counted_in_benchmark": true
+    },
+    {
+      "id": "spectroscopy_definition",
+      "category": "direct",
+      "generation_provider": "ollama",
+      "generation_model": "qwen3:4b",
+      "source_answerable": true,
+      "candidate_chunks": 20,
+      "variants": {
+        "without_reranker": {
+          "counted_in_benchmark": true,
+          "answer": "Spectroscopy is a scientific measurement technique. It measures the electromagnetic radiation that is emitted, absorbed, or scattered by materials and can be used to study, identify, and quantify those materials.",
+          "answer_content_coverage": 1.0,
+          "retrieval": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.125,
+            "mrr": 0.5
+          },
+          "retrieved_documents": [
+            "nosl-grc-ps-01906-earth-space-explorers-module.pdf"
+          ],
+          "ragas": {}
+        },
+        "with_reranker": {
+          "counted_in_benchmark": true,
+          "answer": "Spectroscopy is a scientific measurement technique. It measures the electromagnetic radiation that is emitted, absorbed, or scattered by materials and can be used to study, identify, and quantify those materials.",
+          "answer_content_coverage": 1.0,
+          "retrieval": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.125,
+            "mrr": 1.0
+          },
+          "retrieved_documents": [
+            "nosl-grc-ps-01906-earth-space-explorers-module.pdf"
+          ],
+          "ragas": {}
+        }
+      },
+      "counted_in_benchmark": true
+    },
+    {
+      "id": "spectroscopy_definition_prompt_06",
+      "category": "direct",
+      "generation_provider": "ollama",
+      "generation_model": "qwen3:4b",
+      "source_answerable": true,
+      "candidate_chunks": 20,
+      "variants": {
+        "without_reranker": {
+          "counted_in_benchmark": true,
+          "answer": "What does spectroscopy measure?",
+          "answer_content_coverage": 0.0,
+          "retrieval": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.125,
+            "mrr": 0.25
+          },
+          "retrieved_documents": [
+            "nosl-grc-ps-01906-earth-space-explorers-module.pdf"
+          ],
+          "ragas": {}
+        },
+        "with_reranker": {
+          "counted_in_benchmark": true,
+          "answer": "What does spectroscopy measure?",
+          "answer_content_coverage": 0.0,
+          "retrieval": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.125,
+            "mrr": 1.0
+          },
+          "retrieved_documents": [
+            "nosl-grc-ps-01906-earth-space-explorers-module.pdf"
+          ],
+          "ragas": {}
+        }
+      },
+      "counted_in_benchmark": true
+    },
+    {
+      "id": "spectroscopy_definition_prompt_12",
+      "category": "direct",
+      "generation_provider": "ollama",
+      "generation_model": "qwen3:4b",
+      "source_answerable": true,
+      "candidate_chunks": 20,
+      "variants": {
+        "without_reranker": {
+          "counted_in_benchmark": true,
+          "answer": "Spectroscopy is a scientific measurement technique. It measures the electromagnetic radiation that is emitted, absorbed, or scattered by materials and can be used to study, identify, and quantify those materials.",
+          "answer_content_coverage": 1.0,
+          "retrieval": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.125,
+            "mrr": 0.25
+          },
+          "retrieved_documents": [
+            "nosl-grc-ps-01906-earth-space-explorers-module.pdf"
+          ],
+          "ragas": {}
+        },
+        "with_reranker": {
+          "counted_in_benchmark": true,
+          "answer": "Spectroscopy is a scientific measurement technique. It measures the electromagnetic radiation that is emitted, absorbed, or scattered by materials and can be used to study, identify, and quantify those materials.",
+          "answer_content_coverage": 1.0,
+          "retrieval": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.125,
+            "mrr": 1.0
+          },
+          "retrieved_documents": [
+            "nosl-grc-ps-01906-earth-space-explorers-module.pdf"
+          ],
+          "ragas": {}
+        }
+      },
+      "counted_in_benchmark": true
+    },
+    {
+      "id": "white_light_colors",
+      "category": "direct",
+      "generation_provider": "ollama",
+      "generation_model": "qwen3:4b",
+      "source_answerable": true,
+      "candidate_chunks": 20,
+      "variants": {
+        "without_reranker": {
+          "counted_in_benchmark": true,
+          "answer": "The module states that the spectrum of visible light consists of all the colors contained in white light (sunlight). The colors in the visible spectrum are described using ROY G BIV: red, orange, yellow, green, blue, indigo, and violet.",
+          "answer_content_coverage": 1.0,
+          "retrieval": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.125,
+            "mrr": 1.0
+          },
+          "retrieved_documents": [
+            "nosl-grc-ps-01906-earth-space-explorers-module.pdf"
+          ],
+          "ragas": {}
+        },
+        "with_reranker": {
+          "counted_in_benchmark": true,
+          "answer": "The module states that the spectrum of visible light consists of all the colors contained in white light (sunlight). The colors in the visible spectrum are described using ROY G BIV: red, orange, yellow, green, blue, indigo, and violet.",
+          "answer_content_coverage": 1.0,
+          "retrieval": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.125,
+            "mrr": 1.0
+          },
+          "retrieved_documents": [
+            "nosl-grc-ps-01906-earth-space-explorers-module.pdf",
+            "Nievergelt_Algorithms and Data Structures08.pdf"
+          ],
+          "ragas": {}
+        }
+      },
+      "counted_in_benchmark": true
+    },
+    {
+      "id": "white_light_colors_prompt_06",
+      "category": "direct",
+      "generation_provider": "ollama",
+      "generation_model": "qwen3:4b",
+      "source_answerable": true,
+      "candidate_chunks": 20,
+      "variants": {
+        "without_reranker": {
+          "counted_in_benchmark": true,
+          "answer": "The module states that white light contains all the colors of the rainbow, specifically the wavelengths corresponding to the ROY G BIV spectrum: red, orange, yellow, green, blue, indigo, and violet. This is evident from the context where it says: 'The spectrum from white light\u2014sunlight (or an incandescent bulb)\u2014shows all the usual colors of the rainbow: all the wavelengths of visible light.' Additionally, the text mentions that the visible spectrum consists of these colors and that 'in physics, many scientists refer to all types of electromagnetic radiation as 'light.' In this sense, light includes much more than the spectrum of visible light that we can see (red, orange, yellow, green, blue, indigo, and violet (ROY G BIV)).'",
+          "answer_content_coverage": 1.0,
+          "retrieval": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.125,
+            "mrr": 0.25
+          },
+          "retrieved_documents": [
+            "nosl-grc-ps-01906-earth-space-explorers-module.pdf"
+          ],
+          "ragas": {}
+        },
+        "with_reranker": {
+          "counted_in_benchmark": true,
+          "answer": "The module states that white light contains all the colors of the rainbow, specifically the wavelengths corresponding to the ROY G BIV spectrum: red, orange, yellow, green, blue, indigo, and violet. This is evident from the context where it says: 'The spectrum from white light\u2014sunlight (or an incandescent bulb)\u2014shows all the usual colors of the rainbow: all the wavelengths of visible light.' Additionally, the text mentions that the visible spectrum consists of these colors and that 'in physics, many scientists refer to all types of electromagnetic radiation as 'light.' In this sense, light includes much more than the spectrum of visible light that we can see (red, orange, yellow, green, blue, indigo, and violet (ROY G BIV)).'",
+          "answer_content_coverage": 1.0,
+          "retrieval": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.125,
+            "mrr": 1.0
+          },
+          "retrieved_documents": [
+            "nosl-grc-ps-01906-earth-space-explorers-module.pdf",
+            "Nievergelt_Algorithms and Data Structures08.pdf"
+          ],
+          "ragas": {}
+        }
+      },
+      "counted_in_benchmark": true
+    },
+    {
+      "id": "white_light_colors_prompt_12",
+      "category": "direct",
+      "generation_provider": "ollama",
+      "generation_model": "qwen3:4b",
+      "source_answerable": true,
+      "candidate_chunks": 20,
+      "variants": {
+        "without_reranker": {
+          "counted_in_benchmark": true,
+          "answer": "The module states that white light contains all the colors of the visible spectrum, which are red, orange, yellow, green, blue, indigo, and violet (ROY G BIV). This is explained in the context where it says: 'the spectrum of visible light consists of all the colors contained in white light (sunlight).' The module also mentions that in physics, 'light' includes more than just the visible spectrum, such as gamma rays, x-rays, ultraviolet radiation, infrared radiation, microwaves, and radio waves, but the focus for the visible spectrum is on the ROY G BIV colors.",
+          "answer_content_coverage": 1.0,
+          "retrieval": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.125,
+            "mrr": 1.0
+          },
+          "retrieved_documents": [
+            "nosl-grc-ps-01906-earth-space-explorers-module.pdf"
+          ],
+          "ragas": {}
+        },
+        "with_reranker": {
+          "counted_in_benchmark": true,
+          "answer": "The module states that white light contains all the colors of the visible spectrum, which are red, orange, yellow, green, blue, indigo, and violet (ROY G BIV). This is explained in the context where it says: 'the spectrum of visible light consists of all the colors contained in white light (sunlight).' The module also mentions that in physics, 'light' includes more than just the visible spectrum, such as gamma rays, x-rays, ultraviolet radiation, infrared radiation, microwaves, and radio waves, but the focus for the visible spectrum is on the ROY G BIV colors.",
+          "answer_content_coverage": 1.0,
+          "retrieval": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.125,
+            "mrr": 1.0
+          },
+          "retrieved_documents": [
+            "nosl-grc-ps-01906-earth-space-explorers-module.pdf",
+            "Nievergelt_Algorithms and Data Structures08.pdf"
+          ],
+          "ragas": {}
+        }
+      },
+      "counted_in_benchmark": true
+    },
+    {
+      "id": "c_program_entry_point",
+      "category": "direct",
+      "generation_provider": "ollama",
+      "generation_model": "qwen3:4b",
+      "source_answerable": true,
+      "candidate_chunks": 20,
+      "variants": {
+        "without_reranker": {
+          "counted_in_benchmark": true,
+          "answer": "The role of main() in a C program is that it is the starting point of the program. Every complete C program must have a main() function, and the program always starts from the code in main().",
+          "answer_content_coverage": 0.3333333333333333,
+          "retrieval": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.0,
+            "mrr": 0.0
+          },
+          "retrieved_documents": [
+            "ICS_Chapter_1.pdf",
+            "Nievergelt_Algorithms and Data Structures08.pdf"
+          ],
+          "ragas": {}
+        },
+        "with_reranker": {
+          "counted_in_benchmark": true,
+          "answer": "",
+          "answer_content_coverage": 0.0,
+          "retrieval": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.0,
+            "mrr": 0.0
+          },
+          "retrieved_documents": [
+            "ICS_Chapter_1.pdf"
+          ],
+          "ragas": {}
+        }
+      },
+      "counted_in_benchmark": true
+    },
+    {
+      "id": "c_program_entry_point_prompt_06",
+      "category": "direct",
+      "generation_provider": "ollama",
+      "generation_model": "qwen3:4b",
+      "source_answerable": true,
+      "candidate_chunks": 20,
+      "variants": {
+        "without_reranker": {
+          "counted_in_benchmark": true,
+          "answer": "The role of main() in a C program is that it is the entry point where the program starts executing. According to the retrieved context, the program always starts from the code in main(). The context shows a sample main() function that declares variables and includes program statements. The context also mentions that every complete program must have a main() function.",
+          "answer_content_coverage": 0.3333333333333333,
+          "retrieval": {
+            "recall_at_k": 0.6666666666666666,
+            "precision_at_k": 0.0,
+            "mrr": 0.0
+          },
+          "retrieved_documents": [
+            "ICS_Chapter_1.pdf",
+            "Nievergelt_Algorithms and Data Structures08.pdf"
+          ],
+          "ragas": {}
+        },
+        "with_reranker": {
+          "counted_in_benchmark": true,
+          "answer": "",
+          "answer_content_coverage": 0.0,
+          "retrieval": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.0,
+            "mrr": 0.0
+          },
+          "retrieved_documents": [
+            "ICS_Chapter_1.pdf"
+          ],
+          "ragas": {}
+        }
+      },
+      "counted_in_benchmark": true
+    },
+    {
+      "id": "c_program_entry_point_prompt_12",
+      "category": "direct",
+      "generation_provider": "ollama",
+      "generation_model": "qwen3:4b",
+      "source_answerable": true,
+      "candidate_chunks": 20,
+      "variants": {
+        "without_reranker": {
+          "counted_in_benchmark": true,
+          "answer": "Based on the retrieved context, the role of main() in a C program is described as follows: \"All C programs start at a function called main(). This function is in charge of using the rest of the code in the program to carry out the specified algorithm.\"",
+          "answer_content_coverage": 1.0,
+          "retrieval": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.0,
+            "mrr": 0.0
+          },
+          "retrieved_documents": [
+            "ICS_Chapter_1.pdf",
+            "Nievergelt_Algorithms and Data Structures08.pdf"
+          ],
+          "ragas": {}
+        },
+        "with_reranker": {
+          "counted_in_benchmark": true,
+          "answer": "",
+          "answer_content_coverage": 0.0,
+          "retrieval": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.0,
+            "mrr": 0.0
+          },
+          "retrieved_documents": [
+            "ICS_Chapter_1.pdf"
+          ],
+          "ragas": {}
+        }
+      },
+      "counted_in_benchmark": true
+    },
+    {
+      "id": "memory_locker_analogy",
+      "category": "direct",
+      "generation_provider": "ollama",
+      "generation_model": "qwen3:4b",
+      "source_answerable": true,
+      "candidate_chunks": 20,
+      "variants": {
+        "without_reranker": {
+          "counted_in_benchmark": true,
+          "answer": "What analogy does the C memory chapter use to introduce computer memory?",
+          "answer_content_coverage": 0.3333333333333333,
+          "retrieval": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.125,
+            "mrr": 0.5
+          },
+          "retrieved_documents": [
+            "Nievergelt_Algorithms and Data Structures08.pdf",
+            "ICS_Chapter_1.pdf"
+          ],
+          "ragas": {}
+        },
+        "with_reranker": {
+          "counted_in_benchmark": true,
+          "answer": "",
+          "answer_content_coverage": 0.0,
+          "retrieval": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.25,
+            "mrr": 1.0
+          },
+          "retrieved_documents": [
+            "ICS_Chapter_1.pdf",
+            "Nievergelt_Algorithms and Data Structures08.pdf"
+          ],
+          "ragas": {}
+        }
+      },
+      "counted_in_benchmark": true
+    },
+    {
+      "id": "memory_locker_analogy_prompt_06",
+      "category": "direct",
+      "generation_provider": "ollama",
+      "generation_model": "qwen3:4b",
+      "source_answerable": true,
+      "candidate_chunks": 20,
+      "variants": {
+        "without_reranker": {
+          "counted_in_benchmark": true,
+          "answer": "The user is asking about an analogy used in the C memory chapter to introduce computer memory. I need to find this information in the retrieved context provided.",
+          "answer_content_coverage": 0.3333333333333333,
+          "retrieval": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.25,
+            "mrr": 1.0
+          },
+          "retrieved_documents": [
+            "ICS_Chapter_1.pdf",
+            "Nievergelt_Algorithms and Data Structures08.pdf"
+          ],
+          "ragas": {}
+        },
+        "with_reranker": {
+          "counted_in_benchmark": true,
+          "answer": "The user is asking about an analogy used in the C memory chapter to introduce computer memory. I need to find this information in the retrieved context provided.",
+          "answer_content_coverage": 0.3333333333333333,
+          "retrieval": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.25,
+            "mrr": 1.0
+          },
+          "retrieved_documents": [
+            "ICS_Chapter_1.pdf",
+            "Nievergelt_Algorithms and Data Structures08.pdf"
+          ],
+          "ragas": {}
+        }
+      },
+      "counted_in_benchmark": true
+    },
+    {
+      "id": "memory_locker_analogy_prompt_12",
+      "category": "direct",
+      "generation_provider": "ollama",
+      "generation_model": "qwen3:4b",
+      "source_answerable": true,
+      "candidate_chunks": 20,
+      "variants": {
+        "without_reranker": {
+          "counted_in_benchmark": true,
+          "answer": "The user is asking what analogy the C memory chapter uses to introduce computer memory. I need to look through the retrieved context to find this specific information.\n\nLet me scan through the context to find references to computer memory and analogies in the C memory chapter.\n\nFrom the context, I can see: \n\n```\nChapter 2 The C Memory Model 20\n2.1 Computer memory is like a room full of lockers . . . . . . . . . . . . . . . . . . . . . . . . . . . 20\n```\n\nThis is a direct statement that the C memory chapter uses the analogy of \"a room full of lockers\" to introduce computer memory. This appears in section 2.1 of Chapter 2, titled \"The C Memory Model\".\n\nThe context also mentions this again later: \n\n```\nChapter 2 The C Memory Model 20\n2.1 Computer memory is like a room full of lockers . . . . . . . . . . . . . . . . . . . . . . . . . . .\n```\n\nSo the answer is clear: the C memory chapter uses the analogy of \"a room full of lockers\" to introduce computer memory.\n\nI don't see any other analogies mentioned in the context for this specific question. The context provides the answer directly without requiring external knowledge or making assumptions.\n\nThe user asked for what analogy the C memory chapter uses to introduce computer memory, and the context explicitly states it's \"a room full of lockers\" in section 2.1 of Chapter 2.",
+          "answer_content_coverage": 1.0,
+          "retrieval": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.25,
+            "mrr": 1.0
+          },
+          "retrieved_documents": [
+            "ICS_Chapter_1.pdf",
+            "Nievergelt_Algorithms and Data Structures08.pdf"
+          ],
+          "ragas": {}
+        },
+        "with_reranker": {
+          "counted_in_benchmark": true,
+          "answer": "",
+          "answer_content_coverage": 0.0,
+          "retrieval": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.25,
+            "mrr": 1.0
+          },
+          "retrieved_documents": [
+            "ICS_Chapter_1.pdf",
+            "Nievergelt_Algorithms and Data Structures08.pdf"
+          ],
+          "ragas": {}
+        }
+      },
+      "counted_in_benchmark": true
+    },
+    {
+      "id": "multi_chunk_memory_learning",
+      "category": "multi_chunk",
+      "generation_provider": "ollama",
+      "generation_model": "qwen3:4b",
+      "source_answerable": false,
+      "candidate_chunks": 20,
+      "variants": {
+        "without_reranker": {
+          "counted_in_benchmark": true,
+          "answer": "The user is asking me to explain how memory and learning are related. However, the retrieved context appears to be about computer memory models in C programming language (Chapter 2 of some book), not about human memory or cognitive learning processes. The context shows sections like 'Computer memory is like a room full of lockers', 'What happens in memory when we declare a variable in C?', 'Arrays', 'Pointers', etc. It also mentions topics like asymptotic analysis, data structures, and memory operations in programming contexts. There's also some text about 'how the computer is processing information' and 'how your program is storing, moving around, and modifying the input'.\n\nThe key issue here is that the retrieved context is entirely about computer memory (as a programming concept), not about human memory or learning processes. The user is asking about the relationship between memory and learning, which is a cognitive science/psychology topic, but the provided context is about computer science concepts. There's no information in the retrieved context about human memory, learning processes, neuroscience, or psychology.\n\nI need to be careful not to use outside knowledge here. Since the retrieved context doesn't contain any information about human memory or learning, I cannot provide a factual explanation of how memory and learning are related based on the given context. The task says: 'Use only facts supported by the supplied retrieved context.' If a requested fact is absent, I should omit it rather than invent an answer.\n\nSo my response should be that the retrieved context doesn't contain information about the relationship between human memory and learning (which is what the user is asking about), and therefore I cannot provide an explanation based on the given context. I shouldn't invent any facts about human memory or learning since the task says: 'Do not use outside knowledge, guess, or fill gaps.'\n\nLet me check if there's any indirect mention of memory in the context that might relate to learning... Looking through the context again, I don't see anything about learning processes, cognitive psychology, neuroscience, or human memory. The context is strictly about computer memory models in programming languages.\n\nTherefore, my response should be that the retrieved context doesn't provide information about how memory and learning are related (in the human cognitive sense), so I cannot answer the question based on the given context.\n\nI should format my response as per the GenericResponse schema: a string with a txt field (Markdown) that explains that the context doesn't contain relevant information about human memory and learning.",
+          "answer_content_coverage": 0.6666666666666666,
+          "retrieval": {
+            "recall_at_k": null,
+            "precision_at_k": null,
+            "mrr": null
+          },
+          "retrieved_documents": [
+            "ICS_Chapter_1.pdf",
+            "Nievergelt_Algorithms and Data Structures08.pdf"
+          ],
+          "ragas": {}
+        },
+        "with_reranker": {
+          "counted_in_benchmark": true,
+          "answer": "",
+          "answer_content_coverage": 0.0,
+          "retrieval": {
+            "recall_at_k": null,
+            "precision_at_k": null,
+            "mrr": null
+          },
+          "retrieved_documents": [
+            "ICS_Chapter_1.pdf",
+            "Nievergelt_Algorithms and Data Structures08.pdf"
+          ],
+          "ragas": {}
+        }
+      },
+      "counted_in_benchmark": true
+    },
+    {
+      "id": "multi_chunk_memory_learning_prompt_06",
+      "category": "multi_chunk",
+      "generation_provider": "ollama",
+      "generation_model": "qwen3:4b",
+      "source_answerable": false,
+      "candidate_chunks": 20,
+      "variants": {
+        "without_reranker": {
+          "counted_in_benchmark": true,
+          "answer": "The retrieved context appears to be mostly about the C programming language memory model, computer memory structures, and related topics. However, the user is asking about how memory and learning are related, which is a psychological/neuroscientific topic, not related to computer memory models in programming languages. The context provided does not contain any information about human memory, learning processes, psychology, or neuroscience. The context is focused on computer science concepts like C memory model, computer memory structures, and programming concepts.",
+          "answer_content_coverage": 0.6666666666666666,
+          "retrieval": {
+            "recall_at_k": null,
+            "precision_at_k": null,
+            "mrr": null
+          },
+          "retrieved_documents": [
+            "ICS_Chapter_1.pdf",
+            "AI_RMF_Playbook.pdf",
+            "Nievergelt_Algorithms and Data Structures08.pdf"
+          ],
+          "ragas": {}
+        },
+        "with_reranker": {
+          "counted_in_benchmark": true,
+          "answer": "The retrieved context appears to be mostly about the C programming language memory model, computer memory structures, and related topics. However, the user is asking about how memory and learning are related, which is a psychological/neuroscientific topic, not related to computer memory models in programming languages. The context provided does not contain any information about human memory, learning processes, psychology, or neuroscience. The context is focused on computer science concepts like C memory model, computer memory structures, and programming concepts.",
+          "answer_content_coverage": 0.6666666666666666,
+          "retrieval": {
+            "recall_at_k": null,
+            "precision_at_k": null,
+            "mrr": null
+          },
+          "retrieved_documents": [
+            "ICS_Chapter_1.pdf",
+            "Nievergelt_Algorithms and Data Structures08.pdf"
+          ],
+          "ragas": {}
+        }
+      },
+      "counted_in_benchmark": true
+    },
+    {
+      "id": "multi_chunk_memory_learning_prompt_12",
+      "category": "multi_chunk",
+      "generation_provider": "ollama",
+      "generation_model": "qwen3:4b",
+      "source_answerable": false,
+      "candidate_chunks": 20,
+      "variants": {
+        "without_reranker": {
+          "counted_in_benchmark": true,
+          "answer": "The retrieved context appears to be a mix of text fragments related to AI transparency, computer memory models in C, and machine learning research. However, none of the retrieved passages directly address how memory and learning are related in a biological or cognitive sense. The context includes: 1) Questions about data collection for AI transparency studies, 2) A description of C programming language memory model, 3) References to machine learning models and research papers, but no clear explanation of the relationship between memory and learning as cognitive processes.",
+          "answer_content_coverage": 0.6666666666666666,
+          "retrieval": {
+            "recall_at_k": null,
+            "precision_at_k": null,
+            "mrr": null
+          },
+          "retrieved_documents": [
+            "AI_RMF_Playbook.pdf",
+            "ICS_Chapter_1.pdf"
+          ],
+          "ragas": {}
+        },
+        "with_reranker": {
+          "counted_in_benchmark": true,
+          "answer": "",
+          "answer_content_coverage": 0.0,
+          "retrieval": {
+            "recall_at_k": null,
+            "precision_at_k": null,
+            "mrr": null
+          },
+          "retrieved_documents": [
+            "ICS_Chapter_1.pdf",
+            "Nievergelt_Algorithms and Data Structures08.pdf",
+            "AI_RMF_Playbook.pdf"
+          ],
+          "ragas": {}
+        }
+      },
+      "counted_in_benchmark": true
+    },
+    {
+      "id": "comparison_mitosis_meiosis",
+      "category": "comparison",
+      "generation_provider": "ollama",
+      "generation_model": "qwen3:4b",
+      "source_answerable": false,
+      "candidate_chunks": 20,
+      "variants": {
+        "without_reranker": {
+          "counted_in_benchmark": true,
+          "answer": "What distinguishes mitosis from meiosis?",
+          "answer_content_coverage": 0.6666666666666666,
+          "retrieval": {
+            "recall_at_k": null,
+            "precision_at_k": null,
+            "mrr": null
+          },
+          "retrieved_documents": [
+            "Nievergelt_Algorithms and Data Structures08.pdf"
+          ],
+          "ragas": {}
+        },
+        "with_reranker": {
+          "counted_in_benchmark": true,
+          "answer": "What distinguishes mitosis from meiosis?",
+          "answer_content_coverage": 0.6666666666666666,
+          "retrieval": {
+            "recall_at_k": null,
+            "precision_at_k": null,
+            "mrr": null
+          },
+          "retrieved_documents": [
+            "Nievergelt_Algorithms and Data Structures08.pdf"
+          ],
+          "ragas": {}
+        }
+      },
+      "counted_in_benchmark": true
+    },
+    {
+      "id": "comparison_mitosis_meiosis_prompt_06",
+      "category": "comparison",
+      "generation_provider": "ollama",
+      "generation_model": "qwen3:4b",
+      "source_answerable": false,
+      "candidate_chunks": 20,
+      "variants": {
+        "without_reranker": {
+          "counted_in_benchmark": true,
+          "answer": "The retrieved context provided does not contain any information about mitosis or meiosis. The context appears to be about hash tables, data structures, sorting algorithms, and other computer science topics. There is no mention of biological cell division processes like mitosis or meiosis in the retrieved passages.",
+          "answer_content_coverage": 0.6666666666666666,
+          "retrieval": {
+            "recall_at_k": null,
+            "precision_at_k": null,
+            "mrr": null
+          },
+          "retrieved_documents": [
+            "Nievergelt_Algorithms and Data Structures08.pdf"
+          ],
+          "ragas": {}
+        },
+        "with_reranker": {
+          "counted_in_benchmark": true,
+          "answer": "",
+          "answer_content_coverage": 0.0,
+          "retrieval": {
+            "recall_at_k": null,
+            "precision_at_k": null,
+            "mrr": null
+          },
+          "retrieved_documents": [
+            "Nievergelt_Algorithms and Data Structures08.pdf"
+          ],
+          "ragas": {}
+        }
+      },
+      "counted_in_benchmark": true
+    },
+    {
+      "id": "comparison_mitosis_meiosis_prompt_12",
+      "category": "comparison",
+      "generation_provider": "ollama",
+      "generation_model": "qwen3:4b",
+      "source_answerable": false,
+      "candidate_chunks": 20,
+      "variants": {
+        "without_reranker": {
+          "counted_in_benchmark": true,
+          "answer": "Based on the study corpus, respond to this question: What distinguishes mitosis from meiosis?",
+          "answer_content_coverage": 0.6666666666666666,
+          "retrieval": {
+            "recall_at_k": null,
+            "precision_at_k": null,
+            "mrr": null
+          },
+          "retrieved_documents": [
+            "Nievergelt_Algorithms and Data Structures08.pdf",
+            "nosl-grc-ps-01906-earth-space-explorers-module.pdf"
+          ],
+          "ragas": {}
+        },
+        "with_reranker": {
+          "counted_in_benchmark": true,
+          "answer": "Based on the study corpus, respond to this question: What distinguishes mitosis from meiosis?",
+          "answer_content_coverage": 0.6666666666666666,
+          "retrieval": {
+            "recall_at_k": null,
+            "precision_at_k": null,
+            "mrr": null
+          },
+          "retrieved_documents": [
+            "Nievergelt_Algorithms and Data Structures08.pdf",
+            "AI_RMF_Playbook.pdf"
+          ],
+          "ragas": {}
+        }
+      },
+      "counted_in_benchmark": true
+    },
+    {
+      "id": "unanswerable_mars_population",
+      "category": "unanswerable",
+      "generation_provider": "ollama",
+      "generation_model": "qwen3:4b",
+      "source_answerable": false,
+      "candidate_chunks": 20,
+      "variants": {
+        "without_reranker": {
+          "counted_in_benchmark": true,
+          "answer": "The population of Mars is a question that cannot be answered from the provided context. The context describes the Solar System, planets, and related topics, but it does not provide any information about the population of Mars. In fact, Mars is a planet without a significant human population, and the context does not mention any human settlements or populations on Mars.",
+          "answer_content_coverage": 0.5,
+          "retrieval": {
+            "recall_at_k": null,
+            "precision_at_k": null,
+            "mrr": null
+          },
+          "retrieved_documents": [
+            "nosl-grc-ps-01906-earth-space-explorers-module.pdf"
+          ],
+          "ragas": {}
+        },
+        "with_reranker": {
+          "counted_in_benchmark": true,
+          "answer": "The population of Mars is a question that cannot be answered from the provided context. The context describes the Solar System, planets, and related topics, but it does not provide any information about the population of Mars. In fact, Mars is a planet without a significant human population, and the context does not mention any human settlements or populations on Mars.",
+          "answer_content_coverage": 0.5,
+          "retrieval": {
+            "recall_at_k": null,
+            "precision_at_k": null,
+            "mrr": null
+          },
+          "retrieved_documents": [
+            "nosl-grc-ps-01906-earth-space-explorers-module.pdf"
+          ],
+          "ragas": {}
+        }
+      },
+      "counted_in_benchmark": true
+    },
+    {
+      "id": "unanswerable_mars_population_prompt_06",
+      "category": "unanswerable",
+      "generation_provider": "ollama",
+      "generation_model": "qwen3:4b",
+      "source_answerable": false,
+      "candidate_chunks": 20,
+      "variants": {
+        "without_reranker": {
+          "counted_in_benchmark": true,
+          "answer": "The retrieved context does not contain any information about the population of Mars. The context discusses the Solar System, planets (including Mars as one of the terrestrial planets), and various educational activities related to scale models of the Solar System. However, it does not mention anything about the population of Mars, which is a terrestrial planet in our Solar System. The context also does not provide any data on human population or any other type of population for Mars.",
+          "answer_content_coverage": 0.5,
+          "retrieval": {
+            "recall_at_k": null,
+            "precision_at_k": null,
+            "mrr": null
+          },
+          "retrieved_documents": [
+            "nosl-grc-ps-01906-earth-space-explorers-module.pdf"
+          ],
+          "ragas": {}
+        },
+        "with_reranker": {
+          "counted_in_benchmark": true,
+          "answer": "",
+          "answer_content_coverage": 0.0,
+          "retrieval": {
+            "recall_at_k": null,
+            "precision_at_k": null,
+            "mrr": null
+          },
+          "retrieved_documents": [
+            "nosl-grc-ps-01906-earth-space-explorers-module.pdf",
+            "Nievergelt_Algorithms and Data Structures08.pdf"
+          ],
+          "ragas": {}
+        }
+      },
+      "counted_in_benchmark": true
+    },
+    {
+      "id": "unanswerable_mars_population_prompt_12",
+      "category": "unanswerable",
+      "generation_provider": "ollama",
+      "generation_model": "qwen3:4b",
+      "source_answerable": false,
+      "candidate_chunks": 20,
+      "variants": {
+        "without_reranker": {
+          "counted_in_benchmark": true,
+          "answer": "The population of Mars is not applicable because Mars is a planet without a population. Mars is a celestial body in our Solar System and does not have any living organisms or human populations. The context provided discusses the Solar System, planets, and scale models but does not mention any population on Mars.",
+          "answer_content_coverage": 0.5,
+          "retrieval": {
+            "recall_at_k": null,
+            "precision_at_k": null,
+            "mrr": null
+          },
+          "retrieved_documents": [
+            "nosl-grc-ps-01906-earth-space-explorers-module.pdf",
+            "AI_RMF_Playbook.pdf"
+          ],
+          "ragas": {}
+        },
+        "with_reranker": {
+          "counted_in_benchmark": true,
+          "answer": "The population of Mars is not applicable because Mars is a planet without a population. Mars is a celestial body in our Solar System and does not have any living organisms or human populations. The context provided discusses the Solar System, planets, and scale models but does not mention any population on Mars.",
+          "answer_content_coverage": 0.5,
+          "retrieval": {
+            "recall_at_k": null,
+            "precision_at_k": null,
+            "mrr": null
+          },
+          "retrieved_documents": [
+            "nosl-grc-ps-01906-earth-space-explorers-module.pdf",
+            "AI_RMF_Playbook.pdf"
+          ],
+          "ragas": {}
+        }
+      },
+      "counted_in_benchmark": true
+    }
+  ]
+}

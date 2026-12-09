@@ -93,12 +93,11 @@ class MultiStepPromptCorpusTests(unittest.TestCase):
                 with self.subTest(provider=provider, model=model, case=index + 1):
                     schema, rewritten = router.classify_and_rewrite_query(prompt)
                     self.assertIs(schema, MultiStepResponse)
-                    self.assertEqual(rewritten.schema_type, "MultiStepResponse")
-                    self.assertEqual(rewritten.rewritten_prompt, prompt)
+                    self.assertEqual(rewritten, prompt)
 
             self.assertEqual(structured_router.invoke.call_count, 300)
             router_messages = structured_router.invoke.call_args_list[0].args[0]
-            router_system_prompt = router_messages[0][1]
+            router_system_prompt = router_messages[0]["content"]
             self.assertIn("MultiStepResponse", router_system_prompt)
             self.assertIn("This rule takes priority", router_system_prompt)
 

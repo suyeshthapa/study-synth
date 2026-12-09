@@ -1,4 +1,4 @@
-import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { isValidElement, useEffect, useId, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
@@ -6,6 +6,7 @@ import remarkMath from "remark-math";
 import rehypeKatex from "rehype-katex";
 import api from "../api/apiClient";
 import { mergeModelCatalog } from "../api/modelCatalog";
+import MermaidDiagram from "../components/MermaidDiagram";
 
 const suggestions = [
   "Explain gradient descent with an intuitive example.",
@@ -25,9 +26,16 @@ const markdownComponents = {
   a: ({ children, href }) => <a href={href} target="_blank" rel="noreferrer" className="font-medium text-indigo-700 underline decoration-indigo-300 underline-offset-2">{children}</a>,
   hr: () => <hr className="my-4 border-slate-200" />,
   del: ({ children }) => <span className="inline-flex flex-wrap items-baseline gap-1 rounded bg-amber-50 px-1.5 py-0.5 text-amber-900"><span className="text-[10px] font-bold uppercase tracking-wide text-amber-700">Removed</span><span>{children}</span></span>,
-  pre: ({ children }) => <pre className="my-4 overflow-x-auto rounded-xl bg-slate-950 p-4 text-sm leading-6 text-slate-100">{children}</pre>,
+  pre: ({ children }) => {
+    const content = Array.isArray(children) ? children.find((child) => isValidElement(child)) : children;
+    if (isValidElement(content) && content.type === MermaidDiagram) return content;
+    return <pre className="my-4 overflow-x-auto rounded-xl bg-slate-950 p-4 text-sm leading-6 text-slate-100">{children}</pre>;
+  },
   code: ({ children, className }) => {
     const isBlock = /language-/.test(className ?? "");
+    if (/language-mermaid/i.test(className ?? "")) {
+      return <MermaidDiagram source={String(children).replace(/\n$/, "")} />;
+    }
     return (
       <code className={isBlock ? `${className} font-mono text-slate-100` : "rounded bg-slate-200/80 px-1.5 py-0.5 font-mono text-[0.9em] text-indigo-800"}>
         {children}
@@ -80,6 +88,10 @@ function RichContent({ blocks, fallback }) {
               <pre className="overflow-x-auto p-4 text-sm leading-6 text-slate-100"><code className="font-mono">{block.content}</code></pre>
             </div>
           );
+        }
+
+        if (block.block_type === "diagram") {
+          return <MermaidDiagram key={`diagram-${index}`} source={block.content} filename={`diagram-${index + 1}`} />;
         }
 
         return <MarkdownContent key={`text-${index}`}>{block.content}</MarkdownContent>;
@@ -379,6 +391,7 @@ export default function ChatPage() {
   const [pendingFiles, setPendingFiles] = useState([]);
   const [useDocuments, setUseDocuments] = useState(false);
   const [uploading, setUploading] = useState(false);
+  const [deletingDocumentId, setDeletingDocumentId] = useState(null);
   const fileInputRef = useRef(null);
   const [messages, setMessages] = useState([]);
   const [conversations, setConversations] = useState([]);
@@ -391,6 +404,7 @@ export default function ChatPage() {
   const [error, setError] = useState("");
   const transcriptRef = useRef(null);
   const inputRef = useRef(null);
+  const generationControllerRef = useRef(null);
 
   const availableProviders = useMemo(
     () => catalog.filter((item) => item.models?.length),
@@ -602,7 +616,24 @@ export default function ChatPage() {
     }
   };
 
-  const streamResponse = async (schemaType, fullResponse) => {
+  const handleDeleteDocument = async (documentId) => {
+    setDeletingDocumentId(documentId);
+    setError("");
+    try {
+      await api.delete(`/documents/${documentId}/`);
+      setDocuments((current) => {
+        const remaining = current.filter((document) => document.id !== documentId);
+        if (!remaining.length) setUseDocuments(false);
+        return remaining;
+      });
+    } catch (deleteError) {
+      setError(getErrorMessage(deleteError));
+    } finally {
+      setDeletingDocumentId(null);
+    }
+  };
+
+  const streamResponse = async (schemaType, fullResponse, signal) => {
     const msgId = `stream-${Date.now()}`;
     if (schemaType === "MultiStepResponse") {
       setMessages((current) => [...current, { id: msgId, role: "assistant", schemaType, response: fullResponse }]);
@@ -636,21 +667,25 @@ export default function ChatPage() {
       const text = fullResponse.txt;
       const step = Math.max(6, Math.ceil(text.length / 60));
       for (let i = step; i < text.length; i += step) {
+        if (signal?.aborted) return;
         updateMsg({ ...fullResponse, txt: text.slice(0, i), content_blocks: [] });
         await sleep(16);
       }
     } else if (schemaType === "GeneratedNotes" && Array.isArray(fullResponse?.sections)) {
       for (let i = 1; i <= fullResponse.sections.length; i += 1) {
+        if (signal?.aborted) return;
         updateMsg({ ...fullResponse, sections: fullResponse.sections.slice(0, i) });
         await sleep(140);
       }
     } else if (schemaType === "Assessment" && Array.isArray(fullResponse?.questions)) {
       for (let i = 1; i <= fullResponse.questions.length; i += 1) {
+        if (signal?.aborted) return;
         updateMsg({ ...fullResponse, questions: fullResponse.questions.slice(0, i) });
         await sleep(120);
       }
     } else if (schemaType === "FlashcardDeck" && Array.isArray(fullResponse?.cards)) {
       for (let i = 1; i <= fullResponse.cards.length; i += 1) {
+        if (signal?.aborted) return;
         updateMsg({ ...fullResponse, cards: fullResponse.cards.slice(0, i) });
         await sleep(100);
       }
@@ -669,6 +704,8 @@ export default function ChatPage() {
     setPrompt("");
     setBusy(true);
     setStatusText("Thinking through your request...");
+    const controller = new AbortController();
+    generationControllerRef.current = controller;
     const statusTimer = window.setTimeout(() => setStatusText("Generating your response..."), 1100);
 
     try {
@@ -681,7 +718,7 @@ export default function ChatPage() {
           use_documents: useDocuments,
           conversation_id: activeConversationId,
         },
-        { timeout: 120000 }
+        { timeout: 120000, signal: controller.signal }
       );
       const convId = response.data.conversation_id;
       if (convId && convId !== activeConversationId) {
@@ -689,16 +726,23 @@ export default function ChatPage() {
         const convRes = await api.get("/conversations/");
         setConversations(Array.isArray(convRes.data) ? convRes.data : convRes.data?.results ?? []);
       }
-      await streamResponse(response.data.schema_type, response.data.response);
+      await streamResponse(response.data.schema_type, response.data.response, controller.signal);
     } catch (requestError) {
-      setError(getErrorMessage(requestError));
+      if (controller.signal.aborted) {
+        setStatusText("Stopped.");
+      } else {
+        setError(getErrorMessage(requestError));
+      }
     } finally {
       window.clearTimeout(statusTimer);
       setBusy(false);
-      setStatusText("");
+      generationControllerRef.current = null;
+      window.setTimeout(() => setStatusText(""), controller.signal.aborted ? 900 : 0);
       inputRef.current?.focus();
     }
   };
+
+  const stopGeneration = () => generationControllerRef.current?.abort();
 
   return (
     <div className="flex h-screen flex-col overflow-hidden bg-[#f7f8fc] text-slate-900">
@@ -869,7 +913,7 @@ export default function ChatPage() {
                 onChange={handleFileUpload}
                 multiple
                 className="hidden"
-                accept=".pdf,.txt,.md,.docx"
+                accept=".pdf,.txt,.md,.docx,.png,.jpg,.jpeg,.webp,.tif,.tiff"
               />
               <button
                 type="button"
@@ -882,19 +926,25 @@ export default function ChatPage() {
             </div>
             <div className="flex items-center justify-between gap-3 sm:justify-end">
               <span className="text-xs text-slate-400">Enter to send. Shift + Enter for a new line.</span>
-              <button type="submit" disabled={busy || !prompt.trim() || !provider || !model || catalogLoading} className="rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-40">
-                {busy ? "Working..." : "Send"}
-              </button>
+              {busy ? (
+                <button type="button" onClick={stopGeneration} className="rounded-xl bg-rose-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-rose-700">Stop</button>
+              ) : (
+                <button type="submit" disabled={!prompt.trim() || !provider || !model || catalogLoading} className="rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-40">Send</button>
+              )}
             </div>
           </div>
           {(pendingFiles.length > 0 || documents.length > 0) && (
             <div className="mt-3 flex gap-2 overflow-x-auto border-t border-slate-100 pt-3" aria-label="Uploaded file previews">
-              {(pendingFiles.length ? pendingFiles : documents).map((file, index) => {
+              {[
+                ...pendingFiles.map((file, index) => ({ file, kind: "pending", key: `pending-${file.name}-${index}` })),
+                ...documents.map((file) => ({ file, kind: "saved", key: `saved-${file.id}` })),
+              ].map(({ file, kind, key }) => {
                 const name = file.name ?? file.original_name ?? file.filename ?? "Uploaded file";
                 return (
-                  <div key={`${name}-${index}`} className="flex w-44 shrink-0 items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 p-2">
+                  <div key={key} className="relative flex w-44 shrink-0 items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 p-2 pr-8">
                     <div aria-hidden="true" className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-indigo-100 text-[10px] font-bold uppercase text-indigo-700">{name.split(".").pop()?.slice(0, 5) || "FILE"}</div>
                     <span className="truncate text-xs text-slate-700" title={name}>{name}</span>
+                    <button type="button" onClick={() => kind === "pending" ? setPendingFiles((current) => current.filter((item) => item !== file)) : handleDeleteDocument(file.id)} disabled={uploading || deletingDocumentId !== null} aria-label={`Delete ${name}`} title="Delete file" className="absolute right-1 top-1 grid h-5 w-5 place-items-center rounded-full text-base leading-none text-slate-500 hover:bg-rose-100 hover:text-rose-700 disabled:opacity-50">×</button>
                   </div>
                 );
               })}

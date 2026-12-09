@@ -221,14 +221,12 @@ class SchemaGenerationView(APIView):
                     dir=documents_dir,
                     user_id=request.user.pk,
                     prompt=values["prompt"],
-                    schema_type=schema,
                 )
             else:
                 result = pipeline.generate_response_for_user(
                     prompt=values["prompt"],
                     model=model_instance,
                     user_id=request.user.pk,
-                    schema_type=schema,
                 )
         except Exception:
             logger.exception(

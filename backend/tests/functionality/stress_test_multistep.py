@@ -20,7 +20,7 @@ from typing import Any
 
 from dotenv import load_dotenv
 
-BACKEND_DIR = Path(__file__).resolve().parents[1]
+BACKEND_DIR = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(BACKEND_DIR))
 load_dotenv(BACKEND_DIR / "api_key.env")
 
@@ -28,7 +28,7 @@ from app.model.model import Model  # noqa: E402
 from app.model.schema_router import TaskRouter  # noqa: E402
 from app.schema import MultiStepResponse  # noqa: E402
 from decks.model_catalog import get_model_catalog  # noqa: E402
-from test_multistep_prompt_corpus import build_cases  # noqa: E402
+from tests.functionality.test_multistep_prompt_corpus import build_cases  # noqa: E402
 
 
 def resolve_model(provider: str, requested_model: str | None) -> str:
@@ -40,6 +40,7 @@ def resolve_model(provider: str, requested_model: str | None) -> str:
         "cohere": os.getenv("COHERE_MODEL", "command-a-plus-05-2026"),
         "mistral": os.getenv("MISTRAL_MODEL", "mistral-large-latest"),
         "openrouter": os.getenv("OPENROUTER_MODEL", ""),
+        "ollama": os.getenv("OLLAMA_MODEL", "qwen3:4b"),
     }
     return defaults[provider]
 
@@ -75,9 +76,9 @@ def run_case(
             model=model_name,
         ).classify_and_rewrite_query(prompt)
         row["routed_schema"] = selected_schema.__name__
-        row["rewritten_prompt"] = rewrite.rewritten_prompt
+        row["rewritten_prompt"] = getattr(rewrite, "rewritten_prompt", rewrite)
         row["routing_pass"] = selected_schema is MultiStepResponse
-        generation_prompt = rewrite.rewritten_prompt
+        generation_prompt = row["rewritten_prompt"]
     except Exception as exc:  # Keep going so one failure does not hide the rest.
         row["error"] = f"routing: {type(exc).__name__}: {exc}"
 
@@ -104,7 +105,7 @@ def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--provider",
-        choices=("google-groq", "google-genai", "cohere", "mistral", "openrouter"),
+        choices=("google-groq", "google-genai", "cohere", "mistral", "openrouter", "ollama"),
         default=os.getenv("SCHEMA_STRESS_PROVIDER", "google-groq"),
     )
     parser.add_argument("--model", help="Provider model name; defaults to the configured model.")

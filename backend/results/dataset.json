@@ -1,0 +1,5218 @@
+[
+  {
+    "id": "direct_algorithm",
+    "category": "direct",
+    "question": "What is an algorithm?",
+    "answer_should_contain": [
+      "algorithm",
+      "steps",
+      "problem"
+    ],
+    "reference": "An algorithm is a precise, finite sequence of instructions for solving a problem or carrying out a task.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "Nievergelt_Algorithms and Data Structures08.pdf"
+    ],
+    "evidence_terms": [
+      "algorithm",
+      "steps",
+      "problem"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "algorithm",
+        "informal notations",
+        "programming"
+      ]
+    ],
+    "parent_case": "direct_algorithm"
+  },
+  {
+    "id": "direct_algorithm_prompt_01",
+    "category": "direct",
+    "question": "Using only the supplied study sources, answer: What is an algorithm?",
+    "answer_should_contain": [
+      "algorithm",
+      "steps",
+      "problem"
+    ],
+    "reference": "An algorithm is a precise, finite sequence of instructions for solving a problem or carrying out a task.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "Nievergelt_Algorithms and Data Structures08.pdf"
+    ],
+    "evidence_terms": [
+      "algorithm",
+      "steps",
+      "problem"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "algorithm",
+        "informal notations",
+        "programming"
+      ]
+    ],
+    "parent_case": "direct_algorithm"
+  },
+  {
+    "id": "direct_algorithm_prompt_02",
+    "category": "direct",
+    "question": "Please answer this from the uploaded material: What is an algorithm?",
+    "answer_should_contain": [
+      "algorithm",
+      "steps",
+      "problem"
+    ],
+    "reference": "An algorithm is a precise, finite sequence of instructions for solving a problem or carrying out a task.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "Nievergelt_Algorithms and Data Structures08.pdf"
+    ],
+    "evidence_terms": [
+      "algorithm",
+      "steps",
+      "problem"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "algorithm",
+        "informal notations",
+        "programming"
+      ]
+    ],
+    "parent_case": "direct_algorithm"
+  },
+  {
+    "id": "direct_algorithm_prompt_03",
+    "category": "direct",
+    "question": "I am reviewing for class. Based on the source documents, What is an algorithm?",
+    "answer_should_contain": [
+      "algorithm",
+      "steps",
+      "problem"
+    ],
+    "reference": "An algorithm is a precise, finite sequence of instructions for solving a problem or carrying out a task.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "Nievergelt_Algorithms and Data Structures08.pdf"
+    ],
+    "evidence_terms": [
+      "algorithm",
+      "steps",
+      "problem"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "algorithm",
+        "informal notations",
+        "programming"
+      ]
+    ],
+    "parent_case": "direct_algorithm"
+  },
+  {
+    "id": "direct_algorithm_prompt_04",
+    "category": "direct",
+    "question": "Give a concise, source-grounded answer to this: What is an algorithm?",
+    "answer_should_contain": [
+      "algorithm",
+      "steps",
+      "problem"
+    ],
+    "reference": "An algorithm is a precise, finite sequence of instructions for solving a problem or carrying out a task.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "Nievergelt_Algorithms and Data Structures08.pdf"
+    ],
+    "evidence_terms": [
+      "algorithm",
+      "steps",
+      "problem"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "algorithm",
+        "informal notations",
+        "programming"
+      ]
+    ],
+    "parent_case": "direct_algorithm"
+  },
+  {
+    "id": "direct_algorithm_prompt_05",
+    "category": "direct",
+    "question": "According to the provided readings, What is an algorithm?",
+    "answer_should_contain": [
+      "algorithm",
+      "steps",
+      "problem"
+    ],
+    "reference": "An algorithm is a precise, finite sequence of instructions for solving a problem or carrying out a task.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "Nievergelt_Algorithms and Data Structures08.pdf"
+    ],
+    "evidence_terms": [
+      "algorithm",
+      "steps",
+      "problem"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "algorithm",
+        "informal notations",
+        "programming"
+      ]
+    ],
+    "parent_case": "direct_algorithm"
+  },
+  {
+    "id": "direct_algorithm_prompt_06",
+    "category": "direct",
+    "question": "For my study guide, answer from the retrieved passages: What is an algorithm?",
+    "answer_should_contain": [
+      "algorithm",
+      "steps",
+      "problem"
+    ],
+    "reference": "An algorithm is a precise, finite sequence of instructions for solving a problem or carrying out a task.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "Nievergelt_Algorithms and Data Structures08.pdf"
+    ],
+    "evidence_terms": [
+      "algorithm",
+      "steps",
+      "problem"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "algorithm",
+        "informal notations",
+        "programming"
+      ]
+    ],
+    "parent_case": "direct_algorithm"
+  },
+  {
+    "id": "direct_algorithm_prompt_07",
+    "category": "direct",
+    "question": "Do not use outside information; answer from the documents: What is an algorithm?",
+    "answer_should_contain": [
+      "algorithm",
+      "steps",
+      "problem"
+    ],
+    "reference": "An algorithm is a precise, finite sequence of instructions for solving a problem or carrying out a task.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "Nievergelt_Algorithms and Data Structures08.pdf"
+    ],
+    "evidence_terms": [
+      "algorithm",
+      "steps",
+      "problem"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "algorithm",
+        "informal notations",
+        "programming"
+      ]
+    ],
+    "parent_case": "direct_algorithm"
+  },
+  {
+    "id": "direct_algorithm_prompt_08",
+    "category": "direct",
+    "question": "What do the supplied course materials say? What is an algorithm?",
+    "answer_should_contain": [
+      "algorithm",
+      "steps",
+      "problem"
+    ],
+    "reference": "An algorithm is a precise, finite sequence of instructions for solving a problem or carrying out a task.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "Nievergelt_Algorithms and Data Structures08.pdf"
+    ],
+    "evidence_terms": [
+      "algorithm",
+      "steps",
+      "problem"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "algorithm",
+        "informal notations",
+        "programming"
+      ]
+    ],
+    "parent_case": "direct_algorithm"
+  },
+  {
+    "id": "direct_algorithm_prompt_09",
+    "category": "direct",
+    "question": "In one clear response, use the source text to answer: What is an algorithm?",
+    "answer_should_contain": [
+      "algorithm",
+      "steps",
+      "problem"
+    ],
+    "reference": "An algorithm is a precise, finite sequence of instructions for solving a problem or carrying out a task.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "Nievergelt_Algorithms and Data Structures08.pdf"
+    ],
+    "evidence_terms": [
+      "algorithm",
+      "steps",
+      "problem"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "algorithm",
+        "informal notations",
+        "programming"
+      ]
+    ],
+    "parent_case": "direct_algorithm"
+  },
+  {
+    "id": "direct_algorithm_prompt_10",
+    "category": "direct",
+    "question": "Help me check my understanding using the readings: What is an algorithm?",
+    "answer_should_contain": [
+      "algorithm",
+      "steps",
+      "problem"
+    ],
+    "reference": "An algorithm is a precise, finite sequence of instructions for solving a problem or carrying out a task.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "Nievergelt_Algorithms and Data Structures08.pdf"
+    ],
+    "evidence_terms": [
+      "algorithm",
+      "steps",
+      "problem"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "algorithm",
+        "informal notations",
+        "programming"
+      ]
+    ],
+    "parent_case": "direct_algorithm"
+  },
+  {
+    "id": "direct_algorithm_prompt_11",
+    "category": "direct",
+    "question": "Answer the following using evidence from the provided files: What is an algorithm?",
+    "answer_should_contain": [
+      "algorithm",
+      "steps",
+      "problem"
+    ],
+    "reference": "An algorithm is a precise, finite sequence of instructions for solving a problem or carrying out a task.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "Nievergelt_Algorithms and Data Structures08.pdf"
+    ],
+    "evidence_terms": [
+      "algorithm",
+      "steps",
+      "problem"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "algorithm",
+        "informal notations",
+        "programming"
+      ]
+    ],
+    "parent_case": "direct_algorithm"
+  },
+  {
+    "id": "direct_algorithm_prompt_12",
+    "category": "direct",
+    "question": "Based on the study corpus, respond to this question: What is an algorithm?",
+    "answer_should_contain": [
+      "algorithm",
+      "steps",
+      "problem"
+    ],
+    "reference": "An algorithm is a precise, finite sequence of instructions for solving a problem or carrying out a task.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "Nievergelt_Algorithms and Data Structures08.pdf"
+    ],
+    "evidence_terms": [
+      "algorithm",
+      "steps",
+      "problem"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "algorithm",
+        "informal notations",
+        "programming"
+      ]
+    ],
+    "parent_case": "direct_algorithm"
+  },
+  {
+    "id": "direct_algorithm_prompt_13",
+    "category": "direct",
+    "question": "Use the relevant passages to answer this study question: What is an algorithm?",
+    "answer_should_contain": [
+      "algorithm",
+      "steps",
+      "problem"
+    ],
+    "reference": "An algorithm is a precise, finite sequence of instructions for solving a problem or carrying out a task.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "Nievergelt_Algorithms and Data Structures08.pdf"
+    ],
+    "evidence_terms": [
+      "algorithm",
+      "steps",
+      "problem"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "algorithm",
+        "informal notations",
+        "programming"
+      ]
+    ],
+    "parent_case": "direct_algorithm"
+  },
+  {
+    "id": "multi_chunk_time_memory_tradeoff",
+    "category": "multi_chunk",
+    "question": "How can choosing an algorithm involve trade-offs in time and memory?",
+    "answer_should_contain": [
+      "trade-offs",
+      "time",
+      "memory"
+    ],
+    "reference": "Algorithm choices can trade off desirable properties. The source describes efficiency in terms of time and memory requirements, so improving one property may come at a cost to another.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "Nievergelt_Algorithms and Data Structures08.pdf"
+    ],
+    "evidence_terms": [
+      "trade-offs",
+      "time",
+      "memory"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "algorithm",
+        "trade-offs"
+      ],
+      [
+        "time",
+        "memory requirements"
+      ]
+    ],
+    "parent_case": "multi_chunk_time_memory_tradeoff"
+  },
+  {
+    "id": "multi_chunk_time_memory_tradeoff_prompt_01",
+    "category": "multi_chunk",
+    "question": "Using only the supplied study sources, answer: How can choosing an algorithm involve trade-offs in time and memory?",
+    "answer_should_contain": [
+      "trade-offs",
+      "time",
+      "memory"
+    ],
+    "reference": "Algorithm choices can trade off desirable properties. The source describes efficiency in terms of time and memory requirements, so improving one property may come at a cost to another.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "Nievergelt_Algorithms and Data Structures08.pdf"
+    ],
+    "evidence_terms": [
+      "trade-offs",
+      "time",
+      "memory"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "algorithm",
+        "trade-offs"
+      ],
+      [
+        "time",
+        "memory requirements"
+      ]
+    ],
+    "parent_case": "multi_chunk_time_memory_tradeoff"
+  },
+  {
+    "id": "multi_chunk_time_memory_tradeoff_prompt_02",
+    "category": "multi_chunk",
+    "question": "Please answer this from the uploaded material: How can choosing an algorithm involve trade-offs in time and memory?",
+    "answer_should_contain": [
+      "trade-offs",
+      "time",
+      "memory"
+    ],
+    "reference": "Algorithm choices can trade off desirable properties. The source describes efficiency in terms of time and memory requirements, so improving one property may come at a cost to another.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "Nievergelt_Algorithms and Data Structures08.pdf"
+    ],
+    "evidence_terms": [
+      "trade-offs",
+      "time",
+      "memory"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "algorithm",
+        "trade-offs"
+      ],
+      [
+        "time",
+        "memory requirements"
+      ]
+    ],
+    "parent_case": "multi_chunk_time_memory_tradeoff"
+  },
+  {
+    "id": "multi_chunk_time_memory_tradeoff_prompt_03",
+    "category": "multi_chunk",
+    "question": "I am reviewing for class. Based on the source documents, How can choosing an algorithm involve trade-offs in time and memory?",
+    "answer_should_contain": [
+      "trade-offs",
+      "time",
+      "memory"
+    ],
+    "reference": "Algorithm choices can trade off desirable properties. The source describes efficiency in terms of time and memory requirements, so improving one property may come at a cost to another.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "Nievergelt_Algorithms and Data Structures08.pdf"
+    ],
+    "evidence_terms": [
+      "trade-offs",
+      "time",
+      "memory"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "algorithm",
+        "trade-offs"
+      ],
+      [
+        "time",
+        "memory requirements"
+      ]
+    ],
+    "parent_case": "multi_chunk_time_memory_tradeoff"
+  },
+  {
+    "id": "multi_chunk_time_memory_tradeoff_prompt_04",
+    "category": "multi_chunk",
+    "question": "Give a concise, source-grounded answer to this: How can choosing an algorithm involve trade-offs in time and memory?",
+    "answer_should_contain": [
+      "trade-offs",
+      "time",
+      "memory"
+    ],
+    "reference": "Algorithm choices can trade off desirable properties. The source describes efficiency in terms of time and memory requirements, so improving one property may come at a cost to another.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "Nievergelt_Algorithms and Data Structures08.pdf"
+    ],
+    "evidence_terms": [
+      "trade-offs",
+      "time",
+      "memory"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "algorithm",
+        "trade-offs"
+      ],
+      [
+        "time",
+        "memory requirements"
+      ]
+    ],
+    "parent_case": "multi_chunk_time_memory_tradeoff"
+  },
+  {
+    "id": "multi_chunk_time_memory_tradeoff_prompt_05",
+    "category": "multi_chunk",
+    "question": "According to the provided readings, How can choosing an algorithm involve trade-offs in time and memory?",
+    "answer_should_contain": [
+      "trade-offs",
+      "time",
+      "memory"
+    ],
+    "reference": "Algorithm choices can trade off desirable properties. The source describes efficiency in terms of time and memory requirements, so improving one property may come at a cost to another.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "Nievergelt_Algorithms and Data Structures08.pdf"
+    ],
+    "evidence_terms": [
+      "trade-offs",
+      "time",
+      "memory"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "algorithm",
+        "trade-offs"
+      ],
+      [
+        "time",
+        "memory requirements"
+      ]
+    ],
+    "parent_case": "multi_chunk_time_memory_tradeoff"
+  },
+  {
+    "id": "multi_chunk_time_memory_tradeoff_prompt_06",
+    "category": "multi_chunk",
+    "question": "For my study guide, answer from the retrieved passages: How can choosing an algorithm involve trade-offs in time and memory?",
+    "answer_should_contain": [
+      "trade-offs",
+      "time",
+      "memory"
+    ],
+    "reference": "Algorithm choices can trade off desirable properties. The source describes efficiency in terms of time and memory requirements, so improving one property may come at a cost to another.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "Nievergelt_Algorithms and Data Structures08.pdf"
+    ],
+    "evidence_terms": [
+      "trade-offs",
+      "time",
+      "memory"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "algorithm",
+        "trade-offs"
+      ],
+      [
+        "time",
+        "memory requirements"
+      ]
+    ],
+    "parent_case": "multi_chunk_time_memory_tradeoff"
+  },
+  {
+    "id": "multi_chunk_time_memory_tradeoff_prompt_07",
+    "category": "multi_chunk",
+    "question": "Do not use outside information; answer from the documents: How can choosing an algorithm involve trade-offs in time and memory?",
+    "answer_should_contain": [
+      "trade-offs",
+      "time",
+      "memory"
+    ],
+    "reference": "Algorithm choices can trade off desirable properties. The source describes efficiency in terms of time and memory requirements, so improving one property may come at a cost to another.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "Nievergelt_Algorithms and Data Structures08.pdf"
+    ],
+    "evidence_terms": [
+      "trade-offs",
+      "time",
+      "memory"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "algorithm",
+        "trade-offs"
+      ],
+      [
+        "time",
+        "memory requirements"
+      ]
+    ],
+    "parent_case": "multi_chunk_time_memory_tradeoff"
+  },
+  {
+    "id": "multi_chunk_time_memory_tradeoff_prompt_08",
+    "category": "multi_chunk",
+    "question": "What do the supplied course materials say? How can choosing an algorithm involve trade-offs in time and memory?",
+    "answer_should_contain": [
+      "trade-offs",
+      "time",
+      "memory"
+    ],
+    "reference": "Algorithm choices can trade off desirable properties. The source describes efficiency in terms of time and memory requirements, so improving one property may come at a cost to another.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "Nievergelt_Algorithms and Data Structures08.pdf"
+    ],
+    "evidence_terms": [
+      "trade-offs",
+      "time",
+      "memory"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "algorithm",
+        "trade-offs"
+      ],
+      [
+        "time",
+        "memory requirements"
+      ]
+    ],
+    "parent_case": "multi_chunk_time_memory_tradeoff"
+  },
+  {
+    "id": "multi_chunk_time_memory_tradeoff_prompt_09",
+    "category": "multi_chunk",
+    "question": "In one clear response, use the source text to answer: How can choosing an algorithm involve trade-offs in time and memory?",
+    "answer_should_contain": [
+      "trade-offs",
+      "time",
+      "memory"
+    ],
+    "reference": "Algorithm choices can trade off desirable properties. The source describes efficiency in terms of time and memory requirements, so improving one property may come at a cost to another.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "Nievergelt_Algorithms and Data Structures08.pdf"
+    ],
+    "evidence_terms": [
+      "trade-offs",
+      "time",
+      "memory"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "algorithm",
+        "trade-offs"
+      ],
+      [
+        "time",
+        "memory requirements"
+      ]
+    ],
+    "parent_case": "multi_chunk_time_memory_tradeoff"
+  },
+  {
+    "id": "multi_chunk_time_memory_tradeoff_prompt_10",
+    "category": "multi_chunk",
+    "question": "Help me check my understanding using the readings: How can choosing an algorithm involve trade-offs in time and memory?",
+    "answer_should_contain": [
+      "trade-offs",
+      "time",
+      "memory"
+    ],
+    "reference": "Algorithm choices can trade off desirable properties. The source describes efficiency in terms of time and memory requirements, so improving one property may come at a cost to another.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "Nievergelt_Algorithms and Data Structures08.pdf"
+    ],
+    "evidence_terms": [
+      "trade-offs",
+      "time",
+      "memory"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "algorithm",
+        "trade-offs"
+      ],
+      [
+        "time",
+        "memory requirements"
+      ]
+    ],
+    "parent_case": "multi_chunk_time_memory_tradeoff"
+  },
+  {
+    "id": "multi_chunk_time_memory_tradeoff_prompt_11",
+    "category": "multi_chunk",
+    "question": "Answer the following using evidence from the provided files: How can choosing an algorithm involve trade-offs in time and memory?",
+    "answer_should_contain": [
+      "trade-offs",
+      "time",
+      "memory"
+    ],
+    "reference": "Algorithm choices can trade off desirable properties. The source describes efficiency in terms of time and memory requirements, so improving one property may come at a cost to another.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "Nievergelt_Algorithms and Data Structures08.pdf"
+    ],
+    "evidence_terms": [
+      "trade-offs",
+      "time",
+      "memory"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "algorithm",
+        "trade-offs"
+      ],
+      [
+        "time",
+        "memory requirements"
+      ]
+    ],
+    "parent_case": "multi_chunk_time_memory_tradeoff"
+  },
+  {
+    "id": "multi_chunk_time_memory_tradeoff_prompt_12",
+    "category": "multi_chunk",
+    "question": "Based on the study corpus, respond to this question: How can choosing an algorithm involve trade-offs in time and memory?",
+    "answer_should_contain": [
+      "trade-offs",
+      "time",
+      "memory"
+    ],
+    "reference": "Algorithm choices can trade off desirable properties. The source describes efficiency in terms of time and memory requirements, so improving one property may come at a cost to another.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "Nievergelt_Algorithms and Data Structures08.pdf"
+    ],
+    "evidence_terms": [
+      "trade-offs",
+      "time",
+      "memory"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "algorithm",
+        "trade-offs"
+      ],
+      [
+        "time",
+        "memory requirements"
+      ]
+    ],
+    "parent_case": "multi_chunk_time_memory_tradeoff"
+  },
+  {
+    "id": "multi_chunk_time_memory_tradeoff_prompt_13",
+    "category": "multi_chunk",
+    "question": "Use the relevant passages to answer this study question: How can choosing an algorithm involve trade-offs in time and memory?",
+    "answer_should_contain": [
+      "trade-offs",
+      "time",
+      "memory"
+    ],
+    "reference": "Algorithm choices can trade off desirable properties. The source describes efficiency in terms of time and memory requirements, so improving one property may come at a cost to another.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "Nievergelt_Algorithms and Data Structures08.pdf"
+    ],
+    "evidence_terms": [
+      "trade-offs",
+      "time",
+      "memory"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "algorithm",
+        "trade-offs"
+      ],
+      [
+        "time",
+        "memory requirements"
+      ]
+    ],
+    "parent_case": "multi_chunk_time_memory_tradeoff"
+  },
+  {
+    "id": "program_correctness_efficiency",
+    "category": "multi_chunk",
+    "question": "According to the text, when should a programmer try to improve a program's efficiency, and how is efficiency measured?",
+    "answer_should_contain": [
+      "proven correct",
+      "time",
+      "memory"
+    ],
+    "reference": "The text says that after a program is proven correct and runs, its efficiency may be improved. Efficiency is measured by time and memory requirements.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "Nievergelt_Algorithms and Data Structures08.pdf"
+    ],
+    "evidence_terms": [
+      "correct",
+      "time",
+      "memory"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "proven correct",
+        "time and memory requirements"
+      ]
+    ],
+    "parent_case": "program_correctness_efficiency"
+  },
+  {
+    "id": "program_correctness_efficiency_prompt_01",
+    "category": "multi_chunk",
+    "question": "Using only the supplied study sources, answer: According to the text, when should a programmer try to improve a program's efficiency, and how is efficiency measured?",
+    "answer_should_contain": [
+      "proven correct",
+      "time",
+      "memory"
+    ],
+    "reference": "The text says that after a program is proven correct and runs, its efficiency may be improved. Efficiency is measured by time and memory requirements.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "Nievergelt_Algorithms and Data Structures08.pdf"
+    ],
+    "evidence_terms": [
+      "correct",
+      "time",
+      "memory"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "proven correct",
+        "time and memory requirements"
+      ]
+    ],
+    "parent_case": "program_correctness_efficiency"
+  },
+  {
+    "id": "program_correctness_efficiency_prompt_02",
+    "category": "multi_chunk",
+    "question": "Please answer this from the uploaded material: According to the text, when should a programmer try to improve a program's efficiency, and how is efficiency measured?",
+    "answer_should_contain": [
+      "proven correct",
+      "time",
+      "memory"
+    ],
+    "reference": "The text says that after a program is proven correct and runs, its efficiency may be improved. Efficiency is measured by time and memory requirements.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "Nievergelt_Algorithms and Data Structures08.pdf"
+    ],
+    "evidence_terms": [
+      "correct",
+      "time",
+      "memory"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "proven correct",
+        "time and memory requirements"
+      ]
+    ],
+    "parent_case": "program_correctness_efficiency"
+  },
+  {
+    "id": "program_correctness_efficiency_prompt_03",
+    "category": "multi_chunk",
+    "question": "I am reviewing for class. Based on the source documents, According to the text, when should a programmer try to improve a program's efficiency, and how is efficiency measured?",
+    "answer_should_contain": [
+      "proven correct",
+      "time",
+      "memory"
+    ],
+    "reference": "The text says that after a program is proven correct and runs, its efficiency may be improved. Efficiency is measured by time and memory requirements.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "Nievergelt_Algorithms and Data Structures08.pdf"
+    ],
+    "evidence_terms": [
+      "correct",
+      "time",
+      "memory"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "proven correct",
+        "time and memory requirements"
+      ]
+    ],
+    "parent_case": "program_correctness_efficiency"
+  },
+  {
+    "id": "program_correctness_efficiency_prompt_04",
+    "category": "multi_chunk",
+    "question": "Give a concise, source-grounded answer to this: According to the text, when should a programmer try to improve a program's efficiency, and how is efficiency measured?",
+    "answer_should_contain": [
+      "proven correct",
+      "time",
+      "memory"
+    ],
+    "reference": "The text says that after a program is proven correct and runs, its efficiency may be improved. Efficiency is measured by time and memory requirements.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "Nievergelt_Algorithms and Data Structures08.pdf"
+    ],
+    "evidence_terms": [
+      "correct",
+      "time",
+      "memory"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "proven correct",
+        "time and memory requirements"
+      ]
+    ],
+    "parent_case": "program_correctness_efficiency"
+  },
+  {
+    "id": "program_correctness_efficiency_prompt_05",
+    "category": "multi_chunk",
+    "question": "According to the provided readings, According to the text, when should a programmer try to improve a program's efficiency, and how is efficiency measured?",
+    "answer_should_contain": [
+      "proven correct",
+      "time",
+      "memory"
+    ],
+    "reference": "The text says that after a program is proven correct and runs, its efficiency may be improved. Efficiency is measured by time and memory requirements.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "Nievergelt_Algorithms and Data Structures08.pdf"
+    ],
+    "evidence_terms": [
+      "correct",
+      "time",
+      "memory"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "proven correct",
+        "time and memory requirements"
+      ]
+    ],
+    "parent_case": "program_correctness_efficiency"
+  },
+  {
+    "id": "program_correctness_efficiency_prompt_06",
+    "category": "multi_chunk",
+    "question": "For my study guide, answer from the retrieved passages: According to the text, when should a programmer try to improve a program's efficiency, and how is efficiency measured?",
+    "answer_should_contain": [
+      "proven correct",
+      "time",
+      "memory"
+    ],
+    "reference": "The text says that after a program is proven correct and runs, its efficiency may be improved. Efficiency is measured by time and memory requirements.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "Nievergelt_Algorithms and Data Structures08.pdf"
+    ],
+    "evidence_terms": [
+      "correct",
+      "time",
+      "memory"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "proven correct",
+        "time and memory requirements"
+      ]
+    ],
+    "parent_case": "program_correctness_efficiency"
+  },
+  {
+    "id": "program_correctness_efficiency_prompt_07",
+    "category": "multi_chunk",
+    "question": "Do not use outside information; answer from the documents: According to the text, when should a programmer try to improve a program's efficiency, and how is efficiency measured?",
+    "answer_should_contain": [
+      "proven correct",
+      "time",
+      "memory"
+    ],
+    "reference": "The text says that after a program is proven correct and runs, its efficiency may be improved. Efficiency is measured by time and memory requirements.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "Nievergelt_Algorithms and Data Structures08.pdf"
+    ],
+    "evidence_terms": [
+      "correct",
+      "time",
+      "memory"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "proven correct",
+        "time and memory requirements"
+      ]
+    ],
+    "parent_case": "program_correctness_efficiency"
+  },
+  {
+    "id": "program_correctness_efficiency_prompt_08",
+    "category": "multi_chunk",
+    "question": "What do the supplied course materials say? According to the text, when should a programmer try to improve a program's efficiency, and how is efficiency measured?",
+    "answer_should_contain": [
+      "proven correct",
+      "time",
+      "memory"
+    ],
+    "reference": "The text says that after a program is proven correct and runs, its efficiency may be improved. Efficiency is measured by time and memory requirements.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "Nievergelt_Algorithms and Data Structures08.pdf"
+    ],
+    "evidence_terms": [
+      "correct",
+      "time",
+      "memory"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "proven correct",
+        "time and memory requirements"
+      ]
+    ],
+    "parent_case": "program_correctness_efficiency"
+  },
+  {
+    "id": "program_correctness_efficiency_prompt_09",
+    "category": "multi_chunk",
+    "question": "In one clear response, use the source text to answer: According to the text, when should a programmer try to improve a program's efficiency, and how is efficiency measured?",
+    "answer_should_contain": [
+      "proven correct",
+      "time",
+      "memory"
+    ],
+    "reference": "The text says that after a program is proven correct and runs, its efficiency may be improved. Efficiency is measured by time and memory requirements.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "Nievergelt_Algorithms and Data Structures08.pdf"
+    ],
+    "evidence_terms": [
+      "correct",
+      "time",
+      "memory"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "proven correct",
+        "time and memory requirements"
+      ]
+    ],
+    "parent_case": "program_correctness_efficiency"
+  },
+  {
+    "id": "program_correctness_efficiency_prompt_10",
+    "category": "multi_chunk",
+    "question": "Help me check my understanding using the readings: According to the text, when should a programmer try to improve a program's efficiency, and how is efficiency measured?",
+    "answer_should_contain": [
+      "proven correct",
+      "time",
+      "memory"
+    ],
+    "reference": "The text says that after a program is proven correct and runs, its efficiency may be improved. Efficiency is measured by time and memory requirements.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "Nievergelt_Algorithms and Data Structures08.pdf"
+    ],
+    "evidence_terms": [
+      "correct",
+      "time",
+      "memory"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "proven correct",
+        "time and memory requirements"
+      ]
+    ],
+    "parent_case": "program_correctness_efficiency"
+  },
+  {
+    "id": "program_correctness_efficiency_prompt_11",
+    "category": "multi_chunk",
+    "question": "Answer the following using evidence from the provided files: According to the text, when should a programmer try to improve a program's efficiency, and how is efficiency measured?",
+    "answer_should_contain": [
+      "proven correct",
+      "time",
+      "memory"
+    ],
+    "reference": "The text says that after a program is proven correct and runs, its efficiency may be improved. Efficiency is measured by time and memory requirements.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "Nievergelt_Algorithms and Data Structures08.pdf"
+    ],
+    "evidence_terms": [
+      "correct",
+      "time",
+      "memory"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "proven correct",
+        "time and memory requirements"
+      ]
+    ],
+    "parent_case": "program_correctness_efficiency"
+  },
+  {
+    "id": "program_correctness_efficiency_prompt_12",
+    "category": "multi_chunk",
+    "question": "Based on the study corpus, respond to this question: According to the text, when should a programmer try to improve a program's efficiency, and how is efficiency measured?",
+    "answer_should_contain": [
+      "proven correct",
+      "time",
+      "memory"
+    ],
+    "reference": "The text says that after a program is proven correct and runs, its efficiency may be improved. Efficiency is measured by time and memory requirements.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "Nievergelt_Algorithms and Data Structures08.pdf"
+    ],
+    "evidence_terms": [
+      "correct",
+      "time",
+      "memory"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "proven correct",
+        "time and memory requirements"
+      ]
+    ],
+    "parent_case": "program_correctness_efficiency"
+  },
+  {
+    "id": "program_correctness_efficiency_prompt_13",
+    "category": "multi_chunk",
+    "question": "Use the relevant passages to answer this study question: According to the text, when should a programmer try to improve a program's efficiency, and how is efficiency measured?",
+    "answer_should_contain": [
+      "proven correct",
+      "time",
+      "memory"
+    ],
+    "reference": "The text says that after a program is proven correct and runs, its efficiency may be improved. Efficiency is measured by time and memory requirements.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "Nievergelt_Algorithms and Data Structures08.pdf"
+    ],
+    "evidence_terms": [
+      "correct",
+      "time",
+      "memory"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "proven correct",
+        "time and memory requirements"
+      ]
+    ],
+    "parent_case": "program_correctness_efficiency"
+  },
+  {
+    "id": "nist_four_functions",
+    "category": "specific_detail",
+    "question": "What are the four core functions of the NIST AI Risk Management Framework?",
+    "answer_should_contain": [
+      "Govern",
+      "Map",
+      "Measure",
+      "Manage"
+    ],
+    "reference": "The four core functions of the NIST AI Risk Management Framework are Govern, Map, Measure, and Manage.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "AI_RMF_Playbook.pdf"
+    ],
+    "evidence_terms": [
+      "govern",
+      "map",
+      "measure",
+      "manage"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "AI RMF functions",
+        "Govern",
+        "Map",
+        "Measure",
+        "Manage"
+      ]
+    ],
+    "parent_case": "nist_four_functions"
+  },
+  {
+    "id": "nist_four_functions_prompt_01",
+    "category": "specific_detail",
+    "question": "Using only the supplied study sources, answer: What are the four core functions of the NIST AI Risk Management Framework?",
+    "answer_should_contain": [
+      "Govern",
+      "Map",
+      "Measure",
+      "Manage"
+    ],
+    "reference": "The four core functions of the NIST AI Risk Management Framework are Govern, Map, Measure, and Manage.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "AI_RMF_Playbook.pdf"
+    ],
+    "evidence_terms": [
+      "govern",
+      "map",
+      "measure",
+      "manage"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "AI RMF functions",
+        "Govern",
+        "Map",
+        "Measure",
+        "Manage"
+      ]
+    ],
+    "parent_case": "nist_four_functions"
+  },
+  {
+    "id": "nist_four_functions_prompt_02",
+    "category": "specific_detail",
+    "question": "Please answer this from the uploaded material: What are the four core functions of the NIST AI Risk Management Framework?",
+    "answer_should_contain": [
+      "Govern",
+      "Map",
+      "Measure",
+      "Manage"
+    ],
+    "reference": "The four core functions of the NIST AI Risk Management Framework are Govern, Map, Measure, and Manage.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "AI_RMF_Playbook.pdf"
+    ],
+    "evidence_terms": [
+      "govern",
+      "map",
+      "measure",
+      "manage"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "AI RMF functions",
+        "Govern",
+        "Map",
+        "Measure",
+        "Manage"
+      ]
+    ],
+    "parent_case": "nist_four_functions"
+  },
+  {
+    "id": "nist_four_functions_prompt_03",
+    "category": "specific_detail",
+    "question": "I am reviewing for class. Based on the source documents, What are the four core functions of the NIST AI Risk Management Framework?",
+    "answer_should_contain": [
+      "Govern",
+      "Map",
+      "Measure",
+      "Manage"
+    ],
+    "reference": "The four core functions of the NIST AI Risk Management Framework are Govern, Map, Measure, and Manage.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "AI_RMF_Playbook.pdf"
+    ],
+    "evidence_terms": [
+      "govern",
+      "map",
+      "measure",
+      "manage"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "AI RMF functions",
+        "Govern",
+        "Map",
+        "Measure",
+        "Manage"
+      ]
+    ],
+    "parent_case": "nist_four_functions"
+  },
+  {
+    "id": "nist_four_functions_prompt_04",
+    "category": "specific_detail",
+    "question": "Give a concise, source-grounded answer to this: What are the four core functions of the NIST AI Risk Management Framework?",
+    "answer_should_contain": [
+      "Govern",
+      "Map",
+      "Measure",
+      "Manage"
+    ],
+    "reference": "The four core functions of the NIST AI Risk Management Framework are Govern, Map, Measure, and Manage.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "AI_RMF_Playbook.pdf"
+    ],
+    "evidence_terms": [
+      "govern",
+      "map",
+      "measure",
+      "manage"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "AI RMF functions",
+        "Govern",
+        "Map",
+        "Measure",
+        "Manage"
+      ]
+    ],
+    "parent_case": "nist_four_functions"
+  },
+  {
+    "id": "nist_four_functions_prompt_05",
+    "category": "specific_detail",
+    "question": "According to the provided readings, What are the four core functions of the NIST AI Risk Management Framework?",
+    "answer_should_contain": [
+      "Govern",
+      "Map",
+      "Measure",
+      "Manage"
+    ],
+    "reference": "The four core functions of the NIST AI Risk Management Framework are Govern, Map, Measure, and Manage.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "AI_RMF_Playbook.pdf"
+    ],
+    "evidence_terms": [
+      "govern",
+      "map",
+      "measure",
+      "manage"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "AI RMF functions",
+        "Govern",
+        "Map",
+        "Measure",
+        "Manage"
+      ]
+    ],
+    "parent_case": "nist_four_functions"
+  },
+  {
+    "id": "nist_four_functions_prompt_06",
+    "category": "specific_detail",
+    "question": "For my study guide, answer from the retrieved passages: What are the four core functions of the NIST AI Risk Management Framework?",
+    "answer_should_contain": [
+      "Govern",
+      "Map",
+      "Measure",
+      "Manage"
+    ],
+    "reference": "The four core functions of the NIST AI Risk Management Framework are Govern, Map, Measure, and Manage.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "AI_RMF_Playbook.pdf"
+    ],
+    "evidence_terms": [
+      "govern",
+      "map",
+      "measure",
+      "manage"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "AI RMF functions",
+        "Govern",
+        "Map",
+        "Measure",
+        "Manage"
+      ]
+    ],
+    "parent_case": "nist_four_functions"
+  },
+  {
+    "id": "nist_four_functions_prompt_07",
+    "category": "specific_detail",
+    "question": "Do not use outside information; answer from the documents: What are the four core functions of the NIST AI Risk Management Framework?",
+    "answer_should_contain": [
+      "Govern",
+      "Map",
+      "Measure",
+      "Manage"
+    ],
+    "reference": "The four core functions of the NIST AI Risk Management Framework are Govern, Map, Measure, and Manage.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "AI_RMF_Playbook.pdf"
+    ],
+    "evidence_terms": [
+      "govern",
+      "map",
+      "measure",
+      "manage"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "AI RMF functions",
+        "Govern",
+        "Map",
+        "Measure",
+        "Manage"
+      ]
+    ],
+    "parent_case": "nist_four_functions"
+  },
+  {
+    "id": "nist_four_functions_prompt_08",
+    "category": "specific_detail",
+    "question": "What do the supplied course materials say? What are the four core functions of the NIST AI Risk Management Framework?",
+    "answer_should_contain": [
+      "Govern",
+      "Map",
+      "Measure",
+      "Manage"
+    ],
+    "reference": "The four core functions of the NIST AI Risk Management Framework are Govern, Map, Measure, and Manage.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "AI_RMF_Playbook.pdf"
+    ],
+    "evidence_terms": [
+      "govern",
+      "map",
+      "measure",
+      "manage"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "AI RMF functions",
+        "Govern",
+        "Map",
+        "Measure",
+        "Manage"
+      ]
+    ],
+    "parent_case": "nist_four_functions"
+  },
+  {
+    "id": "nist_four_functions_prompt_09",
+    "category": "specific_detail",
+    "question": "In one clear response, use the source text to answer: What are the four core functions of the NIST AI Risk Management Framework?",
+    "answer_should_contain": [
+      "Govern",
+      "Map",
+      "Measure",
+      "Manage"
+    ],
+    "reference": "The four core functions of the NIST AI Risk Management Framework are Govern, Map, Measure, and Manage.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "AI_RMF_Playbook.pdf"
+    ],
+    "evidence_terms": [
+      "govern",
+      "map",
+      "measure",
+      "manage"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "AI RMF functions",
+        "Govern",
+        "Map",
+        "Measure",
+        "Manage"
+      ]
+    ],
+    "parent_case": "nist_four_functions"
+  },
+  {
+    "id": "nist_four_functions_prompt_10",
+    "category": "specific_detail",
+    "question": "Help me check my understanding using the readings: What are the four core functions of the NIST AI Risk Management Framework?",
+    "answer_should_contain": [
+      "Govern",
+      "Map",
+      "Measure",
+      "Manage"
+    ],
+    "reference": "The four core functions of the NIST AI Risk Management Framework are Govern, Map, Measure, and Manage.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "AI_RMF_Playbook.pdf"
+    ],
+    "evidence_terms": [
+      "govern",
+      "map",
+      "measure",
+      "manage"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "AI RMF functions",
+        "Govern",
+        "Map",
+        "Measure",
+        "Manage"
+      ]
+    ],
+    "parent_case": "nist_four_functions"
+  },
+  {
+    "id": "nist_four_functions_prompt_11",
+    "category": "specific_detail",
+    "question": "Answer the following using evidence from the provided files: What are the four core functions of the NIST AI Risk Management Framework?",
+    "answer_should_contain": [
+      "Govern",
+      "Map",
+      "Measure",
+      "Manage"
+    ],
+    "reference": "The four core functions of the NIST AI Risk Management Framework are Govern, Map, Measure, and Manage.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "AI_RMF_Playbook.pdf"
+    ],
+    "evidence_terms": [
+      "govern",
+      "map",
+      "measure",
+      "manage"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "AI RMF functions",
+        "Govern",
+        "Map",
+        "Measure",
+        "Manage"
+      ]
+    ],
+    "parent_case": "nist_four_functions"
+  },
+  {
+    "id": "nist_four_functions_prompt_12",
+    "category": "specific_detail",
+    "question": "Based on the study corpus, respond to this question: What are the four core functions of the NIST AI Risk Management Framework?",
+    "answer_should_contain": [
+      "Govern",
+      "Map",
+      "Measure",
+      "Manage"
+    ],
+    "reference": "The four core functions of the NIST AI Risk Management Framework are Govern, Map, Measure, and Manage.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "AI_RMF_Playbook.pdf"
+    ],
+    "evidence_terms": [
+      "govern",
+      "map",
+      "measure",
+      "manage"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "AI RMF functions",
+        "Govern",
+        "Map",
+        "Measure",
+        "Manage"
+      ]
+    ],
+    "parent_case": "nist_four_functions"
+  },
+  {
+    "id": "nist_four_functions_prompt_13",
+    "category": "specific_detail",
+    "question": "Use the relevant passages to answer this study question: What are the four core functions of the NIST AI Risk Management Framework?",
+    "answer_should_contain": [
+      "Govern",
+      "Map",
+      "Measure",
+      "Manage"
+    ],
+    "reference": "The four core functions of the NIST AI Risk Management Framework are Govern, Map, Measure, and Manage.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "AI_RMF_Playbook.pdf"
+    ],
+    "evidence_terms": [
+      "govern",
+      "map",
+      "measure",
+      "manage"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "AI RMF functions",
+        "Govern",
+        "Map",
+        "Measure",
+        "Manage"
+      ]
+    ],
+    "parent_case": "nist_four_functions"
+  },
+  {
+    "id": "nist_governance_policies",
+    "category": "specific_detail",
+    "question": "What does the AI RMF Playbook say organizations integrate into their policies, processes, and procedures?",
+    "answer_should_contain": [
+      "trustworthiness",
+      "AI",
+      "policies"
+    ],
+    "reference": "The Playbook says the characteristics of trustworthy AI are integrated into organizational policies, processes, and procedures.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "AI_RMF_Playbook.pdf"
+    ],
+    "evidence_terms": [
+      "trustworthy AI",
+      "organizational policies",
+      "procedures"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "trustworthy AI",
+        "organizational policies",
+        "procedures"
+      ]
+    ],
+    "parent_case": "nist_governance_policies"
+  },
+  {
+    "id": "nist_governance_policies_prompt_01",
+    "category": "specific_detail",
+    "question": "Using only the supplied study sources, answer: What does the AI RMF Playbook say organizations integrate into their policies, processes, and procedures?",
+    "answer_should_contain": [
+      "trustworthiness",
+      "AI",
+      "policies"
+    ],
+    "reference": "The Playbook says the characteristics of trustworthy AI are integrated into organizational policies, processes, and procedures.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "AI_RMF_Playbook.pdf"
+    ],
+    "evidence_terms": [
+      "trustworthy AI",
+      "organizational policies",
+      "procedures"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "trustworthy AI",
+        "organizational policies",
+        "procedures"
+      ]
+    ],
+    "parent_case": "nist_governance_policies"
+  },
+  {
+    "id": "nist_governance_policies_prompt_02",
+    "category": "specific_detail",
+    "question": "Please answer this from the uploaded material: What does the AI RMF Playbook say organizations integrate into their policies, processes, and procedures?",
+    "answer_should_contain": [
+      "trustworthiness",
+      "AI",
+      "policies"
+    ],
+    "reference": "The Playbook says the characteristics of trustworthy AI are integrated into organizational policies, processes, and procedures.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "AI_RMF_Playbook.pdf"
+    ],
+    "evidence_terms": [
+      "trustworthy AI",
+      "organizational policies",
+      "procedures"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "trustworthy AI",
+        "organizational policies",
+        "procedures"
+      ]
+    ],
+    "parent_case": "nist_governance_policies"
+  },
+  {
+    "id": "nist_governance_policies_prompt_03",
+    "category": "specific_detail",
+    "question": "I am reviewing for class. Based on the source documents, What does the AI RMF Playbook say organizations integrate into their policies, processes, and procedures?",
+    "answer_should_contain": [
+      "trustworthiness",
+      "AI",
+      "policies"
+    ],
+    "reference": "The Playbook says the characteristics of trustworthy AI are integrated into organizational policies, processes, and procedures.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "AI_RMF_Playbook.pdf"
+    ],
+    "evidence_terms": [
+      "trustworthy AI",
+      "organizational policies",
+      "procedures"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "trustworthy AI",
+        "organizational policies",
+        "procedures"
+      ]
+    ],
+    "parent_case": "nist_governance_policies"
+  },
+  {
+    "id": "nist_governance_policies_prompt_04",
+    "category": "specific_detail",
+    "question": "Give a concise, source-grounded answer to this: What does the AI RMF Playbook say organizations integrate into their policies, processes, and procedures?",
+    "answer_should_contain": [
+      "trustworthiness",
+      "AI",
+      "policies"
+    ],
+    "reference": "The Playbook says the characteristics of trustworthy AI are integrated into organizational policies, processes, and procedures.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "AI_RMF_Playbook.pdf"
+    ],
+    "evidence_terms": [
+      "trustworthy AI",
+      "organizational policies",
+      "procedures"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "trustworthy AI",
+        "organizational policies",
+        "procedures"
+      ]
+    ],
+    "parent_case": "nist_governance_policies"
+  },
+  {
+    "id": "nist_governance_policies_prompt_05",
+    "category": "specific_detail",
+    "question": "According to the provided readings, What does the AI RMF Playbook say organizations integrate into their policies, processes, and procedures?",
+    "answer_should_contain": [
+      "trustworthiness",
+      "AI",
+      "policies"
+    ],
+    "reference": "The Playbook says the characteristics of trustworthy AI are integrated into organizational policies, processes, and procedures.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "AI_RMF_Playbook.pdf"
+    ],
+    "evidence_terms": [
+      "trustworthy AI",
+      "organizational policies",
+      "procedures"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "trustworthy AI",
+        "organizational policies",
+        "procedures"
+      ]
+    ],
+    "parent_case": "nist_governance_policies"
+  },
+  {
+    "id": "nist_governance_policies_prompt_06",
+    "category": "specific_detail",
+    "question": "For my study guide, answer from the retrieved passages: What does the AI RMF Playbook say organizations integrate into their policies, processes, and procedures?",
+    "answer_should_contain": [
+      "trustworthiness",
+      "AI",
+      "policies"
+    ],
+    "reference": "The Playbook says the characteristics of trustworthy AI are integrated into organizational policies, processes, and procedures.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "AI_RMF_Playbook.pdf"
+    ],
+    "evidence_terms": [
+      "trustworthy AI",
+      "organizational policies",
+      "procedures"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "trustworthy AI",
+        "organizational policies",
+        "procedures"
+      ]
+    ],
+    "parent_case": "nist_governance_policies"
+  },
+  {
+    "id": "nist_governance_policies_prompt_07",
+    "category": "specific_detail",
+    "question": "Do not use outside information; answer from the documents: What does the AI RMF Playbook say organizations integrate into their policies, processes, and procedures?",
+    "answer_should_contain": [
+      "trustworthiness",
+      "AI",
+      "policies"
+    ],
+    "reference": "The Playbook says the characteristics of trustworthy AI are integrated into organizational policies, processes, and procedures.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "AI_RMF_Playbook.pdf"
+    ],
+    "evidence_terms": [
+      "trustworthy AI",
+      "organizational policies",
+      "procedures"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "trustworthy AI",
+        "organizational policies",
+        "procedures"
+      ]
+    ],
+    "parent_case": "nist_governance_policies"
+  },
+  {
+    "id": "nist_governance_policies_prompt_08",
+    "category": "specific_detail",
+    "question": "What do the supplied course materials say? What does the AI RMF Playbook say organizations integrate into their policies, processes, and procedures?",
+    "answer_should_contain": [
+      "trustworthiness",
+      "AI",
+      "policies"
+    ],
+    "reference": "The Playbook says the characteristics of trustworthy AI are integrated into organizational policies, processes, and procedures.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "AI_RMF_Playbook.pdf"
+    ],
+    "evidence_terms": [
+      "trustworthy AI",
+      "organizational policies",
+      "procedures"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "trustworthy AI",
+        "organizational policies",
+        "procedures"
+      ]
+    ],
+    "parent_case": "nist_governance_policies"
+  },
+  {
+    "id": "nist_governance_policies_prompt_09",
+    "category": "specific_detail",
+    "question": "In one clear response, use the source text to answer: What does the AI RMF Playbook say organizations integrate into their policies, processes, and procedures?",
+    "answer_should_contain": [
+      "trustworthiness",
+      "AI",
+      "policies"
+    ],
+    "reference": "The Playbook says the characteristics of trustworthy AI are integrated into organizational policies, processes, and procedures.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "AI_RMF_Playbook.pdf"
+    ],
+    "evidence_terms": [
+      "trustworthy AI",
+      "organizational policies",
+      "procedures"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "trustworthy AI",
+        "organizational policies",
+        "procedures"
+      ]
+    ],
+    "parent_case": "nist_governance_policies"
+  },
+  {
+    "id": "nist_governance_policies_prompt_10",
+    "category": "specific_detail",
+    "question": "Help me check my understanding using the readings: What does the AI RMF Playbook say organizations integrate into their policies, processes, and procedures?",
+    "answer_should_contain": [
+      "trustworthiness",
+      "AI",
+      "policies"
+    ],
+    "reference": "The Playbook says the characteristics of trustworthy AI are integrated into organizational policies, processes, and procedures.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "AI_RMF_Playbook.pdf"
+    ],
+    "evidence_terms": [
+      "trustworthy AI",
+      "organizational policies",
+      "procedures"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "trustworthy AI",
+        "organizational policies",
+        "procedures"
+      ]
+    ],
+    "parent_case": "nist_governance_policies"
+  },
+  {
+    "id": "nist_governance_policies_prompt_11",
+    "category": "specific_detail",
+    "question": "Answer the following using evidence from the provided files: What does the AI RMF Playbook say organizations integrate into their policies, processes, and procedures?",
+    "answer_should_contain": [
+      "trustworthiness",
+      "AI",
+      "policies"
+    ],
+    "reference": "The Playbook says the characteristics of trustworthy AI are integrated into organizational policies, processes, and procedures.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "AI_RMF_Playbook.pdf"
+    ],
+    "evidence_terms": [
+      "trustworthy AI",
+      "organizational policies",
+      "procedures"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "trustworthy AI",
+        "organizational policies",
+        "procedures"
+      ]
+    ],
+    "parent_case": "nist_governance_policies"
+  },
+  {
+    "id": "nist_governance_policies_prompt_12",
+    "category": "specific_detail",
+    "question": "Based on the study corpus, respond to this question: What does the AI RMF Playbook say organizations integrate into their policies, processes, and procedures?",
+    "answer_should_contain": [
+      "trustworthiness",
+      "AI",
+      "policies"
+    ],
+    "reference": "The Playbook says the characteristics of trustworthy AI are integrated into organizational policies, processes, and procedures.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "AI_RMF_Playbook.pdf"
+    ],
+    "evidence_terms": [
+      "trustworthy AI",
+      "organizational policies",
+      "procedures"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "trustworthy AI",
+        "organizational policies",
+        "procedures"
+      ]
+    ],
+    "parent_case": "nist_governance_policies"
+  },
+  {
+    "id": "nist_governance_policies_prompt_13",
+    "category": "specific_detail",
+    "question": "Use the relevant passages to answer this study question: What does the AI RMF Playbook say organizations integrate into their policies, processes, and procedures?",
+    "answer_should_contain": [
+      "trustworthiness",
+      "AI",
+      "policies"
+    ],
+    "reference": "The Playbook says the characteristics of trustworthy AI are integrated into organizational policies, processes, and procedures.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "AI_RMF_Playbook.pdf"
+    ],
+    "evidence_terms": [
+      "trustworthy AI",
+      "organizational policies",
+      "procedures"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "trustworthy AI",
+        "organizational policies",
+        "procedures"
+      ]
+    ],
+    "parent_case": "nist_governance_policies"
+  },
+  {
+    "id": "nist_playbook_status",
+    "category": "direct",
+    "question": "Is the NIST AI RMF Playbook a mandatory checklist?",
+    "answer_should_contain": [
+      "not a checklist",
+      "voluntary"
+    ],
+    "reference": "The Playbook says it is neither a checklist nor a set of steps that must be followed in its entirety; its suggestions are voluntary.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "AI_RMF_Playbook.pdf"
+    ],
+    "evidence_terms": [
+      "checklist",
+      "voluntary"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "neither a checklist",
+        "suggestions are voluntary"
+      ]
+    ],
+    "parent_case": "nist_playbook_status"
+  },
+  {
+    "id": "nist_playbook_status_prompt_01",
+    "category": "direct",
+    "question": "Using only the supplied study sources, answer: Is the NIST AI RMF Playbook a mandatory checklist?",
+    "answer_should_contain": [
+      "not a checklist",
+      "voluntary"
+    ],
+    "reference": "The Playbook says it is neither a checklist nor a set of steps that must be followed in its entirety; its suggestions are voluntary.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "AI_RMF_Playbook.pdf"
+    ],
+    "evidence_terms": [
+      "checklist",
+      "voluntary"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "neither a checklist",
+        "suggestions are voluntary"
+      ]
+    ],
+    "parent_case": "nist_playbook_status"
+  },
+  {
+    "id": "nist_playbook_status_prompt_02",
+    "category": "direct",
+    "question": "Please answer this from the uploaded material: Is the NIST AI RMF Playbook a mandatory checklist?",
+    "answer_should_contain": [
+      "not a checklist",
+      "voluntary"
+    ],
+    "reference": "The Playbook says it is neither a checklist nor a set of steps that must be followed in its entirety; its suggestions are voluntary.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "AI_RMF_Playbook.pdf"
+    ],
+    "evidence_terms": [
+      "checklist",
+      "voluntary"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "neither a checklist",
+        "suggestions are voluntary"
+      ]
+    ],
+    "parent_case": "nist_playbook_status"
+  },
+  {
+    "id": "nist_playbook_status_prompt_03",
+    "category": "direct",
+    "question": "I am reviewing for class. Based on the source documents, Is the NIST AI RMF Playbook a mandatory checklist?",
+    "answer_should_contain": [
+      "not a checklist",
+      "voluntary"
+    ],
+    "reference": "The Playbook says it is neither a checklist nor a set of steps that must be followed in its entirety; its suggestions are voluntary.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "AI_RMF_Playbook.pdf"
+    ],
+    "evidence_terms": [
+      "checklist",
+      "voluntary"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "neither a checklist",
+        "suggestions are voluntary"
+      ]
+    ],
+    "parent_case": "nist_playbook_status"
+  },
+  {
+    "id": "nist_playbook_status_prompt_04",
+    "category": "direct",
+    "question": "Give a concise, source-grounded answer to this: Is the NIST AI RMF Playbook a mandatory checklist?",
+    "answer_should_contain": [
+      "not a checklist",
+      "voluntary"
+    ],
+    "reference": "The Playbook says it is neither a checklist nor a set of steps that must be followed in its entirety; its suggestions are voluntary.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "AI_RMF_Playbook.pdf"
+    ],
+    "evidence_terms": [
+      "checklist",
+      "voluntary"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "neither a checklist",
+        "suggestions are voluntary"
+      ]
+    ],
+    "parent_case": "nist_playbook_status"
+  },
+  {
+    "id": "nist_playbook_status_prompt_05",
+    "category": "direct",
+    "question": "According to the provided readings, Is the NIST AI RMF Playbook a mandatory checklist?",
+    "answer_should_contain": [
+      "not a checklist",
+      "voluntary"
+    ],
+    "reference": "The Playbook says it is neither a checklist nor a set of steps that must be followed in its entirety; its suggestions are voluntary.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "AI_RMF_Playbook.pdf"
+    ],
+    "evidence_terms": [
+      "checklist",
+      "voluntary"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "neither a checklist",
+        "suggestions are voluntary"
+      ]
+    ],
+    "parent_case": "nist_playbook_status"
+  },
+  {
+    "id": "nist_playbook_status_prompt_06",
+    "category": "direct",
+    "question": "For my study guide, answer from the retrieved passages: Is the NIST AI RMF Playbook a mandatory checklist?",
+    "answer_should_contain": [
+      "not a checklist",
+      "voluntary"
+    ],
+    "reference": "The Playbook says it is neither a checklist nor a set of steps that must be followed in its entirety; its suggestions are voluntary.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "AI_RMF_Playbook.pdf"
+    ],
+    "evidence_terms": [
+      "checklist",
+      "voluntary"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "neither a checklist",
+        "suggestions are voluntary"
+      ]
+    ],
+    "parent_case": "nist_playbook_status"
+  },
+  {
+    "id": "nist_playbook_status_prompt_07",
+    "category": "direct",
+    "question": "Do not use outside information; answer from the documents: Is the NIST AI RMF Playbook a mandatory checklist?",
+    "answer_should_contain": [
+      "not a checklist",
+      "voluntary"
+    ],
+    "reference": "The Playbook says it is neither a checklist nor a set of steps that must be followed in its entirety; its suggestions are voluntary.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "AI_RMF_Playbook.pdf"
+    ],
+    "evidence_terms": [
+      "checklist",
+      "voluntary"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "neither a checklist",
+        "suggestions are voluntary"
+      ]
+    ],
+    "parent_case": "nist_playbook_status"
+  },
+  {
+    "id": "nist_playbook_status_prompt_08",
+    "category": "direct",
+    "question": "What do the supplied course materials say? Is the NIST AI RMF Playbook a mandatory checklist?",
+    "answer_should_contain": [
+      "not a checklist",
+      "voluntary"
+    ],
+    "reference": "The Playbook says it is neither a checklist nor a set of steps that must be followed in its entirety; its suggestions are voluntary.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "AI_RMF_Playbook.pdf"
+    ],
+    "evidence_terms": [
+      "checklist",
+      "voluntary"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "neither a checklist",
+        "suggestions are voluntary"
+      ]
+    ],
+    "parent_case": "nist_playbook_status"
+  },
+  {
+    "id": "nist_playbook_status_prompt_09",
+    "category": "direct",
+    "question": "In one clear response, use the source text to answer: Is the NIST AI RMF Playbook a mandatory checklist?",
+    "answer_should_contain": [
+      "not a checklist",
+      "voluntary"
+    ],
+    "reference": "The Playbook says it is neither a checklist nor a set of steps that must be followed in its entirety; its suggestions are voluntary.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "AI_RMF_Playbook.pdf"
+    ],
+    "evidence_terms": [
+      "checklist",
+      "voluntary"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "neither a checklist",
+        "suggestions are voluntary"
+      ]
+    ],
+    "parent_case": "nist_playbook_status"
+  },
+  {
+    "id": "nist_playbook_status_prompt_10",
+    "category": "direct",
+    "question": "Help me check my understanding using the readings: Is the NIST AI RMF Playbook a mandatory checklist?",
+    "answer_should_contain": [
+      "not a checklist",
+      "voluntary"
+    ],
+    "reference": "The Playbook says it is neither a checklist nor a set of steps that must be followed in its entirety; its suggestions are voluntary.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "AI_RMF_Playbook.pdf"
+    ],
+    "evidence_terms": [
+      "checklist",
+      "voluntary"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "neither a checklist",
+        "suggestions are voluntary"
+      ]
+    ],
+    "parent_case": "nist_playbook_status"
+  },
+  {
+    "id": "nist_playbook_status_prompt_11",
+    "category": "direct",
+    "question": "Answer the following using evidence from the provided files: Is the NIST AI RMF Playbook a mandatory checklist?",
+    "answer_should_contain": [
+      "not a checklist",
+      "voluntary"
+    ],
+    "reference": "The Playbook says it is neither a checklist nor a set of steps that must be followed in its entirety; its suggestions are voluntary.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "AI_RMF_Playbook.pdf"
+    ],
+    "evidence_terms": [
+      "checklist",
+      "voluntary"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "neither a checklist",
+        "suggestions are voluntary"
+      ]
+    ],
+    "parent_case": "nist_playbook_status"
+  },
+  {
+    "id": "nist_playbook_status_prompt_12",
+    "category": "direct",
+    "question": "Based on the study corpus, respond to this question: Is the NIST AI RMF Playbook a mandatory checklist?",
+    "answer_should_contain": [
+      "not a checklist",
+      "voluntary"
+    ],
+    "reference": "The Playbook says it is neither a checklist nor a set of steps that must be followed in its entirety; its suggestions are voluntary.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "AI_RMF_Playbook.pdf"
+    ],
+    "evidence_terms": [
+      "checklist",
+      "voluntary"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "neither a checklist",
+        "suggestions are voluntary"
+      ]
+    ],
+    "parent_case": "nist_playbook_status"
+  },
+  {
+    "id": "nist_measure_tevv",
+    "category": "specific_detail",
+    "question": "Which activities does the Playbook associate with evaluating AI system risks and trustworthiness?",
+    "answer_should_contain": [
+      "evaluate",
+      "trustworthiness",
+      "risks"
+    ],
+    "reference": "The Measure function uses testing, evaluation, verification, and validation (TEVV) to assess AI system risks and trustworthiness characteristics.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "AI_RMF_Playbook.pdf"
+    ],
+    "evidence_terms": [
+      "measure",
+      "trustworthiness",
+      "evaluation"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "TEVV",
+        "trustworthiness"
+      ]
+    ],
+    "parent_case": "nist_measure_tevv"
+  },
+  {
+    "id": "nist_measure_tevv_prompt_01",
+    "category": "specific_detail",
+    "question": "Using only the supplied study sources, answer: Which activities does the Playbook associate with evaluating AI system risks and trustworthiness?",
+    "answer_should_contain": [
+      "evaluate",
+      "trustworthiness",
+      "risks"
+    ],
+    "reference": "The Measure function uses testing, evaluation, verification, and validation (TEVV) to assess AI system risks and trustworthiness characteristics.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "AI_RMF_Playbook.pdf"
+    ],
+    "evidence_terms": [
+      "measure",
+      "trustworthiness",
+      "evaluation"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "TEVV",
+        "trustworthiness"
+      ]
+    ],
+    "parent_case": "nist_measure_tevv"
+  },
+  {
+    "id": "nist_measure_tevv_prompt_02",
+    "category": "specific_detail",
+    "question": "Please answer this from the uploaded material: Which activities does the Playbook associate with evaluating AI system risks and trustworthiness?",
+    "answer_should_contain": [
+      "evaluate",
+      "trustworthiness",
+      "risks"
+    ],
+    "reference": "The Measure function uses testing, evaluation, verification, and validation (TEVV) to assess AI system risks and trustworthiness characteristics.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "AI_RMF_Playbook.pdf"
+    ],
+    "evidence_terms": [
+      "measure",
+      "trustworthiness",
+      "evaluation"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "TEVV",
+        "trustworthiness"
+      ]
+    ],
+    "parent_case": "nist_measure_tevv"
+  },
+  {
+    "id": "nist_measure_tevv_prompt_03",
+    "category": "specific_detail",
+    "question": "I am reviewing for class. Based on the source documents, Which activities does the Playbook associate with evaluating AI system risks and trustworthiness?",
+    "answer_should_contain": [
+      "evaluate",
+      "trustworthiness",
+      "risks"
+    ],
+    "reference": "The Measure function uses testing, evaluation, verification, and validation (TEVV) to assess AI system risks and trustworthiness characteristics.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "AI_RMF_Playbook.pdf"
+    ],
+    "evidence_terms": [
+      "measure",
+      "trustworthiness",
+      "evaluation"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "TEVV",
+        "trustworthiness"
+      ]
+    ],
+    "parent_case": "nist_measure_tevv"
+  },
+  {
+    "id": "nist_measure_tevv_prompt_04",
+    "category": "specific_detail",
+    "question": "Give a concise, source-grounded answer to this: Which activities does the Playbook associate with evaluating AI system risks and trustworthiness?",
+    "answer_should_contain": [
+      "evaluate",
+      "trustworthiness",
+      "risks"
+    ],
+    "reference": "The Measure function uses testing, evaluation, verification, and validation (TEVV) to assess AI system risks and trustworthiness characteristics.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "AI_RMF_Playbook.pdf"
+    ],
+    "evidence_terms": [
+      "measure",
+      "trustworthiness",
+      "evaluation"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "TEVV",
+        "trustworthiness"
+      ]
+    ],
+    "parent_case": "nist_measure_tevv"
+  },
+  {
+    "id": "nist_measure_tevv_prompt_05",
+    "category": "specific_detail",
+    "question": "According to the provided readings, Which activities does the Playbook associate with evaluating AI system risks and trustworthiness?",
+    "answer_should_contain": [
+      "evaluate",
+      "trustworthiness",
+      "risks"
+    ],
+    "reference": "The Measure function uses testing, evaluation, verification, and validation (TEVV) to assess AI system risks and trustworthiness characteristics.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "AI_RMF_Playbook.pdf"
+    ],
+    "evidence_terms": [
+      "measure",
+      "trustworthiness",
+      "evaluation"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "TEVV",
+        "trustworthiness"
+      ]
+    ],
+    "parent_case": "nist_measure_tevv"
+  },
+  {
+    "id": "nist_measure_tevv_prompt_06",
+    "category": "specific_detail",
+    "question": "For my study guide, answer from the retrieved passages: Which activities does the Playbook associate with evaluating AI system risks and trustworthiness?",
+    "answer_should_contain": [
+      "evaluate",
+      "trustworthiness",
+      "risks"
+    ],
+    "reference": "The Measure function uses testing, evaluation, verification, and validation (TEVV) to assess AI system risks and trustworthiness characteristics.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "AI_RMF_Playbook.pdf"
+    ],
+    "evidence_terms": [
+      "measure",
+      "trustworthiness",
+      "evaluation"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "TEVV",
+        "trustworthiness"
+      ]
+    ],
+    "parent_case": "nist_measure_tevv"
+  },
+  {
+    "id": "nist_measure_tevv_prompt_07",
+    "category": "specific_detail",
+    "question": "Do not use outside information; answer from the documents: Which activities does the Playbook associate with evaluating AI system risks and trustworthiness?",
+    "answer_should_contain": [
+      "evaluate",
+      "trustworthiness",
+      "risks"
+    ],
+    "reference": "The Measure function uses testing, evaluation, verification, and validation (TEVV) to assess AI system risks and trustworthiness characteristics.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "AI_RMF_Playbook.pdf"
+    ],
+    "evidence_terms": [
+      "measure",
+      "trustworthiness",
+      "evaluation"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "TEVV",
+        "trustworthiness"
+      ]
+    ],
+    "parent_case": "nist_measure_tevv"
+  },
+  {
+    "id": "nist_measure_tevv_prompt_08",
+    "category": "specific_detail",
+    "question": "What do the supplied course materials say? Which activities does the Playbook associate with evaluating AI system risks and trustworthiness?",
+    "answer_should_contain": [
+      "evaluate",
+      "trustworthiness",
+      "risks"
+    ],
+    "reference": "The Measure function uses testing, evaluation, verification, and validation (TEVV) to assess AI system risks and trustworthiness characteristics.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "AI_RMF_Playbook.pdf"
+    ],
+    "evidence_terms": [
+      "measure",
+      "trustworthiness",
+      "evaluation"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "TEVV",
+        "trustworthiness"
+      ]
+    ],
+    "parent_case": "nist_measure_tevv"
+  },
+  {
+    "id": "nist_measure_tevv_prompt_09",
+    "category": "specific_detail",
+    "question": "In one clear response, use the source text to answer: Which activities does the Playbook associate with evaluating AI system risks and trustworthiness?",
+    "answer_should_contain": [
+      "evaluate",
+      "trustworthiness",
+      "risks"
+    ],
+    "reference": "The Measure function uses testing, evaluation, verification, and validation (TEVV) to assess AI system risks and trustworthiness characteristics.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "AI_RMF_Playbook.pdf"
+    ],
+    "evidence_terms": [
+      "measure",
+      "trustworthiness",
+      "evaluation"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "TEVV",
+        "trustworthiness"
+      ]
+    ],
+    "parent_case": "nist_measure_tevv"
+  },
+  {
+    "id": "nist_measure_tevv_prompt_10",
+    "category": "specific_detail",
+    "question": "Help me check my understanding using the readings: Which activities does the Playbook associate with evaluating AI system risks and trustworthiness?",
+    "answer_should_contain": [
+      "evaluate",
+      "trustworthiness",
+      "risks"
+    ],
+    "reference": "The Measure function uses testing, evaluation, verification, and validation (TEVV) to assess AI system risks and trustworthiness characteristics.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "AI_RMF_Playbook.pdf"
+    ],
+    "evidence_terms": [
+      "measure",
+      "trustworthiness",
+      "evaluation"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "TEVV",
+        "trustworthiness"
+      ]
+    ],
+    "parent_case": "nist_measure_tevv"
+  },
+  {
+    "id": "nist_measure_tevv_prompt_11",
+    "category": "specific_detail",
+    "question": "Answer the following using evidence from the provided files: Which activities does the Playbook associate with evaluating AI system risks and trustworthiness?",
+    "answer_should_contain": [
+      "evaluate",
+      "trustworthiness",
+      "risks"
+    ],
+    "reference": "The Measure function uses testing, evaluation, verification, and validation (TEVV) to assess AI system risks and trustworthiness characteristics.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "AI_RMF_Playbook.pdf"
+    ],
+    "evidence_terms": [
+      "measure",
+      "trustworthiness",
+      "evaluation"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "TEVV",
+        "trustworthiness"
+      ]
+    ],
+    "parent_case": "nist_measure_tevv"
+  },
+  {
+    "id": "nist_measure_tevv_prompt_12",
+    "category": "specific_detail",
+    "question": "Based on the study corpus, respond to this question: Which activities does the Playbook associate with evaluating AI system risks and trustworthiness?",
+    "answer_should_contain": [
+      "evaluate",
+      "trustworthiness",
+      "risks"
+    ],
+    "reference": "The Measure function uses testing, evaluation, verification, and validation (TEVV) to assess AI system risks and trustworthiness characteristics.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "AI_RMF_Playbook.pdf"
+    ],
+    "evidence_terms": [
+      "measure",
+      "trustworthiness",
+      "evaluation"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "TEVV",
+        "trustworthiness"
+      ]
+    ],
+    "parent_case": "nist_measure_tevv"
+  },
+  {
+    "id": "light_year_distance",
+    "category": "specific_detail",
+    "question": "What distance does a light-year represent, according to the Earth and Space Explorers module?",
+    "answer_should_contain": [
+      "distance",
+      "light",
+      "year",
+      "9.3 trillion"
+    ],
+    "reference": "A light-year is the distance light travels in one year, about 9.3 trillion kilometers.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "nosl-grc-ps-01906-earth-space-explorers-module.pdf"
+    ],
+    "evidence_terms": [
+      "light-year",
+      "distance",
+      "9.3 trillion"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "light-year",
+        "distance",
+        "9.3 trillion km"
+      ]
+    ],
+    "parent_case": "light_year_distance"
+  },
+  {
+    "id": "light_year_distance_prompt_01",
+    "category": "specific_detail",
+    "question": "Using only the supplied study sources, answer: What distance does a light-year represent, according to the Earth and Space Explorers module?",
+    "answer_should_contain": [
+      "distance",
+      "light",
+      "year",
+      "9.3 trillion"
+    ],
+    "reference": "A light-year is the distance light travels in one year, about 9.3 trillion kilometers.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "nosl-grc-ps-01906-earth-space-explorers-module.pdf"
+    ],
+    "evidence_terms": [
+      "light-year",
+      "distance",
+      "9.3 trillion"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "light-year",
+        "distance",
+        "9.3 trillion km"
+      ]
+    ],
+    "parent_case": "light_year_distance"
+  },
+  {
+    "id": "light_year_distance_prompt_02",
+    "category": "specific_detail",
+    "question": "Please answer this from the uploaded material: What distance does a light-year represent, according to the Earth and Space Explorers module?",
+    "answer_should_contain": [
+      "distance",
+      "light",
+      "year",
+      "9.3 trillion"
+    ],
+    "reference": "A light-year is the distance light travels in one year, about 9.3 trillion kilometers.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "nosl-grc-ps-01906-earth-space-explorers-module.pdf"
+    ],
+    "evidence_terms": [
+      "light-year",
+      "distance",
+      "9.3 trillion"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "light-year",
+        "distance",
+        "9.3 trillion km"
+      ]
+    ],
+    "parent_case": "light_year_distance"
+  },
+  {
+    "id": "light_year_distance_prompt_03",
+    "category": "specific_detail",
+    "question": "I am reviewing for class. Based on the source documents, What distance does a light-year represent, according to the Earth and Space Explorers module?",
+    "answer_should_contain": [
+      "distance",
+      "light",
+      "year",
+      "9.3 trillion"
+    ],
+    "reference": "A light-year is the distance light travels in one year, about 9.3 trillion kilometers.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "nosl-grc-ps-01906-earth-space-explorers-module.pdf"
+    ],
+    "evidence_terms": [
+      "light-year",
+      "distance",
+      "9.3 trillion"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "light-year",
+        "distance",
+        "9.3 trillion km"
+      ]
+    ],
+    "parent_case": "light_year_distance"
+  },
+  {
+    "id": "light_year_distance_prompt_04",
+    "category": "specific_detail",
+    "question": "Give a concise, source-grounded answer to this: What distance does a light-year represent, according to the Earth and Space Explorers module?",
+    "answer_should_contain": [
+      "distance",
+      "light",
+      "year",
+      "9.3 trillion"
+    ],
+    "reference": "A light-year is the distance light travels in one year, about 9.3 trillion kilometers.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "nosl-grc-ps-01906-earth-space-explorers-module.pdf"
+    ],
+    "evidence_terms": [
+      "light-year",
+      "distance",
+      "9.3 trillion"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "light-year",
+        "distance",
+        "9.3 trillion km"
+      ]
+    ],
+    "parent_case": "light_year_distance"
+  },
+  {
+    "id": "light_year_distance_prompt_05",
+    "category": "specific_detail",
+    "question": "According to the provided readings, What distance does a light-year represent, according to the Earth and Space Explorers module?",
+    "answer_should_contain": [
+      "distance",
+      "light",
+      "year",
+      "9.3 trillion"
+    ],
+    "reference": "A light-year is the distance light travels in one year, about 9.3 trillion kilometers.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "nosl-grc-ps-01906-earth-space-explorers-module.pdf"
+    ],
+    "evidence_terms": [
+      "light-year",
+      "distance",
+      "9.3 trillion"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "light-year",
+        "distance",
+        "9.3 trillion km"
+      ]
+    ],
+    "parent_case": "light_year_distance"
+  },
+  {
+    "id": "light_year_distance_prompt_06",
+    "category": "specific_detail",
+    "question": "For my study guide, answer from the retrieved passages: What distance does a light-year represent, according to the Earth and Space Explorers module?",
+    "answer_should_contain": [
+      "distance",
+      "light",
+      "year",
+      "9.3 trillion"
+    ],
+    "reference": "A light-year is the distance light travels in one year, about 9.3 trillion kilometers.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "nosl-grc-ps-01906-earth-space-explorers-module.pdf"
+    ],
+    "evidence_terms": [
+      "light-year",
+      "distance",
+      "9.3 trillion"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "light-year",
+        "distance",
+        "9.3 trillion km"
+      ]
+    ],
+    "parent_case": "light_year_distance"
+  },
+  {
+    "id": "light_year_distance_prompt_07",
+    "category": "specific_detail",
+    "question": "Do not use outside information; answer from the documents: What distance does a light-year represent, according to the Earth and Space Explorers module?",
+    "answer_should_contain": [
+      "distance",
+      "light",
+      "year",
+      "9.3 trillion"
+    ],
+    "reference": "A light-year is the distance light travels in one year, about 9.3 trillion kilometers.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "nosl-grc-ps-01906-earth-space-explorers-module.pdf"
+    ],
+    "evidence_terms": [
+      "light-year",
+      "distance",
+      "9.3 trillion"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "light-year",
+        "distance",
+        "9.3 trillion km"
+      ]
+    ],
+    "parent_case": "light_year_distance"
+  },
+  {
+    "id": "light_year_distance_prompt_08",
+    "category": "specific_detail",
+    "question": "What do the supplied course materials say? What distance does a light-year represent, according to the Earth and Space Explorers module?",
+    "answer_should_contain": [
+      "distance",
+      "light",
+      "year",
+      "9.3 trillion"
+    ],
+    "reference": "A light-year is the distance light travels in one year, about 9.3 trillion kilometers.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "nosl-grc-ps-01906-earth-space-explorers-module.pdf"
+    ],
+    "evidence_terms": [
+      "light-year",
+      "distance",
+      "9.3 trillion"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "light-year",
+        "distance",
+        "9.3 trillion km"
+      ]
+    ],
+    "parent_case": "light_year_distance"
+  },
+  {
+    "id": "light_year_distance_prompt_09",
+    "category": "specific_detail",
+    "question": "In one clear response, use the source text to answer: What distance does a light-year represent, according to the Earth and Space Explorers module?",
+    "answer_should_contain": [
+      "distance",
+      "light",
+      "year",
+      "9.3 trillion"
+    ],
+    "reference": "A light-year is the distance light travels in one year, about 9.3 trillion kilometers.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "nosl-grc-ps-01906-earth-space-explorers-module.pdf"
+    ],
+    "evidence_terms": [
+      "light-year",
+      "distance",
+      "9.3 trillion"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "light-year",
+        "distance",
+        "9.3 trillion km"
+      ]
+    ],
+    "parent_case": "light_year_distance"
+  },
+  {
+    "id": "light_year_distance_prompt_10",
+    "category": "specific_detail",
+    "question": "Help me check my understanding using the readings: What distance does a light-year represent, according to the Earth and Space Explorers module?",
+    "answer_should_contain": [
+      "distance",
+      "light",
+      "year",
+      "9.3 trillion"
+    ],
+    "reference": "A light-year is the distance light travels in one year, about 9.3 trillion kilometers.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "nosl-grc-ps-01906-earth-space-explorers-module.pdf"
+    ],
+    "evidence_terms": [
+      "light-year",
+      "distance",
+      "9.3 trillion"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "light-year",
+        "distance",
+        "9.3 trillion km"
+      ]
+    ],
+    "parent_case": "light_year_distance"
+  },
+  {
+    "id": "light_year_distance_prompt_11",
+    "category": "specific_detail",
+    "question": "Answer the following using evidence from the provided files: What distance does a light-year represent, according to the Earth and Space Explorers module?",
+    "answer_should_contain": [
+      "distance",
+      "light",
+      "year",
+      "9.3 trillion"
+    ],
+    "reference": "A light-year is the distance light travels in one year, about 9.3 trillion kilometers.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "nosl-grc-ps-01906-earth-space-explorers-module.pdf"
+    ],
+    "evidence_terms": [
+      "light-year",
+      "distance",
+      "9.3 trillion"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "light-year",
+        "distance",
+        "9.3 trillion km"
+      ]
+    ],
+    "parent_case": "light_year_distance"
+  },
+  {
+    "id": "light_year_distance_prompt_12",
+    "category": "specific_detail",
+    "question": "Based on the study corpus, respond to this question: What distance does a light-year represent, according to the Earth and Space Explorers module?",
+    "answer_should_contain": [
+      "distance",
+      "light",
+      "year",
+      "9.3 trillion"
+    ],
+    "reference": "A light-year is the distance light travels in one year, about 9.3 trillion kilometers.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "nosl-grc-ps-01906-earth-space-explorers-module.pdf"
+    ],
+    "evidence_terms": [
+      "light-year",
+      "distance",
+      "9.3 trillion"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "light-year",
+        "distance",
+        "9.3 trillion km"
+      ]
+    ],
+    "parent_case": "light_year_distance"
+  },
+  {
+    "id": "spectroscopy_definition",
+    "category": "direct",
+    "question": "What does spectroscopy measure?",
+    "answer_should_contain": [
+      "electromagnetic radiation",
+      "emitted",
+      "absorbed",
+      "scattered"
+    ],
+    "reference": "Spectroscopy measures electromagnetic radiation emitted, absorbed, or scattered by materials.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "nosl-grc-ps-01906-earth-space-explorers-module.pdf"
+    ],
+    "evidence_terms": [
+      "spectroscopy",
+      "electromagnetic radiation",
+      "emitted",
+      "absorbed"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "spectroscopy",
+        "electromagnetic radiation",
+        "emitted",
+        "absorbed",
+        "scattered"
+      ]
+    ],
+    "parent_case": "spectroscopy_definition"
+  },
+  {
+    "id": "spectroscopy_definition_prompt_01",
+    "category": "direct",
+    "question": "Using only the supplied study sources, answer: What does spectroscopy measure?",
+    "answer_should_contain": [
+      "electromagnetic radiation",
+      "emitted",
+      "absorbed",
+      "scattered"
+    ],
+    "reference": "Spectroscopy measures electromagnetic radiation emitted, absorbed, or scattered by materials.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "nosl-grc-ps-01906-earth-space-explorers-module.pdf"
+    ],
+    "evidence_terms": [
+      "spectroscopy",
+      "electromagnetic radiation",
+      "emitted",
+      "absorbed"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "spectroscopy",
+        "electromagnetic radiation",
+        "emitted",
+        "absorbed",
+        "scattered"
+      ]
+    ],
+    "parent_case": "spectroscopy_definition"
+  },
+  {
+    "id": "spectroscopy_definition_prompt_02",
+    "category": "direct",
+    "question": "Please answer this from the uploaded material: What does spectroscopy measure?",
+    "answer_should_contain": [
+      "electromagnetic radiation",
+      "emitted",
+      "absorbed",
+      "scattered"
+    ],
+    "reference": "Spectroscopy measures electromagnetic radiation emitted, absorbed, or scattered by materials.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "nosl-grc-ps-01906-earth-space-explorers-module.pdf"
+    ],
+    "evidence_terms": [
+      "spectroscopy",
+      "electromagnetic radiation",
+      "emitted",
+      "absorbed"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "spectroscopy",
+        "electromagnetic radiation",
+        "emitted",
+        "absorbed",
+        "scattered"
+      ]
+    ],
+    "parent_case": "spectroscopy_definition"
+  },
+  {
+    "id": "spectroscopy_definition_prompt_03",
+    "category": "direct",
+    "question": "I am reviewing for class. Based on the source documents, What does spectroscopy measure?",
+    "answer_should_contain": [
+      "electromagnetic radiation",
+      "emitted",
+      "absorbed",
+      "scattered"
+    ],
+    "reference": "Spectroscopy measures electromagnetic radiation emitted, absorbed, or scattered by materials.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "nosl-grc-ps-01906-earth-space-explorers-module.pdf"
+    ],
+    "evidence_terms": [
+      "spectroscopy",
+      "electromagnetic radiation",
+      "emitted",
+      "absorbed"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "spectroscopy",
+        "electromagnetic radiation",
+        "emitted",
+        "absorbed",
+        "scattered"
+      ]
+    ],
+    "parent_case": "spectroscopy_definition"
+  },
+  {
+    "id": "spectroscopy_definition_prompt_04",
+    "category": "direct",
+    "question": "Give a concise, source-grounded answer to this: What does spectroscopy measure?",
+    "answer_should_contain": [
+      "electromagnetic radiation",
+      "emitted",
+      "absorbed",
+      "scattered"
+    ],
+    "reference": "Spectroscopy measures electromagnetic radiation emitted, absorbed, or scattered by materials.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "nosl-grc-ps-01906-earth-space-explorers-module.pdf"
+    ],
+    "evidence_terms": [
+      "spectroscopy",
+      "electromagnetic radiation",
+      "emitted",
+      "absorbed"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "spectroscopy",
+        "electromagnetic radiation",
+        "emitted",
+        "absorbed",
+        "scattered"
+      ]
+    ],
+    "parent_case": "spectroscopy_definition"
+  },
+  {
+    "id": "spectroscopy_definition_prompt_05",
+    "category": "direct",
+    "question": "According to the provided readings, What does spectroscopy measure?",
+    "answer_should_contain": [
+      "electromagnetic radiation",
+      "emitted",
+      "absorbed",
+      "scattered"
+    ],
+    "reference": "Spectroscopy measures electromagnetic radiation emitted, absorbed, or scattered by materials.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "nosl-grc-ps-01906-earth-space-explorers-module.pdf"
+    ],
+    "evidence_terms": [
+      "spectroscopy",
+      "electromagnetic radiation",
+      "emitted",
+      "absorbed"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "spectroscopy",
+        "electromagnetic radiation",
+        "emitted",
+        "absorbed",
+        "scattered"
+      ]
+    ],
+    "parent_case": "spectroscopy_definition"
+  },
+  {
+    "id": "spectroscopy_definition_prompt_06",
+    "category": "direct",
+    "question": "For my study guide, answer from the retrieved passages: What does spectroscopy measure?",
+    "answer_should_contain": [
+      "electromagnetic radiation",
+      "emitted",
+      "absorbed",
+      "scattered"
+    ],
+    "reference": "Spectroscopy measures electromagnetic radiation emitted, absorbed, or scattered by materials.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "nosl-grc-ps-01906-earth-space-explorers-module.pdf"
+    ],
+    "evidence_terms": [
+      "spectroscopy",
+      "electromagnetic radiation",
+      "emitted",
+      "absorbed"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "spectroscopy",
+        "electromagnetic radiation",
+        "emitted",
+        "absorbed",
+        "scattered"
+      ]
+    ],
+    "parent_case": "spectroscopy_definition"
+  },
+  {
+    "id": "spectroscopy_definition_prompt_07",
+    "category": "direct",
+    "question": "Do not use outside information; answer from the documents: What does spectroscopy measure?",
+    "answer_should_contain": [
+      "electromagnetic radiation",
+      "emitted",
+      "absorbed",
+      "scattered"
+    ],
+    "reference": "Spectroscopy measures electromagnetic radiation emitted, absorbed, or scattered by materials.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "nosl-grc-ps-01906-earth-space-explorers-module.pdf"
+    ],
+    "evidence_terms": [
+      "spectroscopy",
+      "electromagnetic radiation",
+      "emitted",
+      "absorbed"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "spectroscopy",
+        "electromagnetic radiation",
+        "emitted",
+        "absorbed",
+        "scattered"
+      ]
+    ],
+    "parent_case": "spectroscopy_definition"
+  },
+  {
+    "id": "spectroscopy_definition_prompt_08",
+    "category": "direct",
+    "question": "What do the supplied course materials say? What does spectroscopy measure?",
+    "answer_should_contain": [
+      "electromagnetic radiation",
+      "emitted",
+      "absorbed",
+      "scattered"
+    ],
+    "reference": "Spectroscopy measures electromagnetic radiation emitted, absorbed, or scattered by materials.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "nosl-grc-ps-01906-earth-space-explorers-module.pdf"
+    ],
+    "evidence_terms": [
+      "spectroscopy",
+      "electromagnetic radiation",
+      "emitted",
+      "absorbed"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "spectroscopy",
+        "electromagnetic radiation",
+        "emitted",
+        "absorbed",
+        "scattered"
+      ]
+    ],
+    "parent_case": "spectroscopy_definition"
+  },
+  {
+    "id": "spectroscopy_definition_prompt_09",
+    "category": "direct",
+    "question": "In one clear response, use the source text to answer: What does spectroscopy measure?",
+    "answer_should_contain": [
+      "electromagnetic radiation",
+      "emitted",
+      "absorbed",
+      "scattered"
+    ],
+    "reference": "Spectroscopy measures electromagnetic radiation emitted, absorbed, or scattered by materials.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "nosl-grc-ps-01906-earth-space-explorers-module.pdf"
+    ],
+    "evidence_terms": [
+      "spectroscopy",
+      "electromagnetic radiation",
+      "emitted",
+      "absorbed"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "spectroscopy",
+        "electromagnetic radiation",
+        "emitted",
+        "absorbed",
+        "scattered"
+      ]
+    ],
+    "parent_case": "spectroscopy_definition"
+  },
+  {
+    "id": "spectroscopy_definition_prompt_10",
+    "category": "direct",
+    "question": "Help me check my understanding using the readings: What does spectroscopy measure?",
+    "answer_should_contain": [
+      "electromagnetic radiation",
+      "emitted",
+      "absorbed",
+      "scattered"
+    ],
+    "reference": "Spectroscopy measures electromagnetic radiation emitted, absorbed, or scattered by materials.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "nosl-grc-ps-01906-earth-space-explorers-module.pdf"
+    ],
+    "evidence_terms": [
+      "spectroscopy",
+      "electromagnetic radiation",
+      "emitted",
+      "absorbed"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "spectroscopy",
+        "electromagnetic radiation",
+        "emitted",
+        "absorbed",
+        "scattered"
+      ]
+    ],
+    "parent_case": "spectroscopy_definition"
+  },
+  {
+    "id": "spectroscopy_definition_prompt_11",
+    "category": "direct",
+    "question": "Answer the following using evidence from the provided files: What does spectroscopy measure?",
+    "answer_should_contain": [
+      "electromagnetic radiation",
+      "emitted",
+      "absorbed",
+      "scattered"
+    ],
+    "reference": "Spectroscopy measures electromagnetic radiation emitted, absorbed, or scattered by materials.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "nosl-grc-ps-01906-earth-space-explorers-module.pdf"
+    ],
+    "evidence_terms": [
+      "spectroscopy",
+      "electromagnetic radiation",
+      "emitted",
+      "absorbed"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "spectroscopy",
+        "electromagnetic radiation",
+        "emitted",
+        "absorbed",
+        "scattered"
+      ]
+    ],
+    "parent_case": "spectroscopy_definition"
+  },
+  {
+    "id": "spectroscopy_definition_prompt_12",
+    "category": "direct",
+    "question": "Based on the study corpus, respond to this question: What does spectroscopy measure?",
+    "answer_should_contain": [
+      "electromagnetic radiation",
+      "emitted",
+      "absorbed",
+      "scattered"
+    ],
+    "reference": "Spectroscopy measures electromagnetic radiation emitted, absorbed, or scattered by materials.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "nosl-grc-ps-01906-earth-space-explorers-module.pdf"
+    ],
+    "evidence_terms": [
+      "spectroscopy",
+      "electromagnetic radiation",
+      "emitted",
+      "absorbed"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "spectroscopy",
+        "electromagnetic radiation",
+        "emitted",
+        "absorbed",
+        "scattered"
+      ]
+    ],
+    "parent_case": "spectroscopy_definition"
+  },
+  {
+    "id": "white_light_colors",
+    "category": "direct",
+    "question": "What does the module say about the colors contained in white light?",
+    "answer_should_contain": [
+      "all the colors",
+      "white light"
+    ],
+    "reference": "The module describes a spectrum as all of the colors contained in white light (sunlight).",
+    "source_answerable": true,
+    "relevant_documents": [
+      "nosl-grc-ps-01906-earth-space-explorers-module.pdf"
+    ],
+    "evidence_terms": [
+      "colors",
+      "white light",
+      "sunlight"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "spectrum of visible light",
+        "colors",
+        "white light"
+      ]
+    ],
+    "parent_case": "white_light_colors"
+  },
+  {
+    "id": "white_light_colors_prompt_01",
+    "category": "direct",
+    "question": "Using only the supplied study sources, answer: What does the module say about the colors contained in white light?",
+    "answer_should_contain": [
+      "all the colors",
+      "white light"
+    ],
+    "reference": "The module describes a spectrum as all of the colors contained in white light (sunlight).",
+    "source_answerable": true,
+    "relevant_documents": [
+      "nosl-grc-ps-01906-earth-space-explorers-module.pdf"
+    ],
+    "evidence_terms": [
+      "colors",
+      "white light",
+      "sunlight"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "spectrum of visible light",
+        "colors",
+        "white light"
+      ]
+    ],
+    "parent_case": "white_light_colors"
+  },
+  {
+    "id": "white_light_colors_prompt_02",
+    "category": "direct",
+    "question": "Please answer this from the uploaded material: What does the module say about the colors contained in white light?",
+    "answer_should_contain": [
+      "all the colors",
+      "white light"
+    ],
+    "reference": "The module describes a spectrum as all of the colors contained in white light (sunlight).",
+    "source_answerable": true,
+    "relevant_documents": [
+      "nosl-grc-ps-01906-earth-space-explorers-module.pdf"
+    ],
+    "evidence_terms": [
+      "colors",
+      "white light",
+      "sunlight"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "spectrum of visible light",
+        "colors",
+        "white light"
+      ]
+    ],
+    "parent_case": "white_light_colors"
+  },
+  {
+    "id": "white_light_colors_prompt_03",
+    "category": "direct",
+    "question": "I am reviewing for class. Based on the source documents, What does the module say about the colors contained in white light?",
+    "answer_should_contain": [
+      "all the colors",
+      "white light"
+    ],
+    "reference": "The module describes a spectrum as all of the colors contained in white light (sunlight).",
+    "source_answerable": true,
+    "relevant_documents": [
+      "nosl-grc-ps-01906-earth-space-explorers-module.pdf"
+    ],
+    "evidence_terms": [
+      "colors",
+      "white light",
+      "sunlight"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "spectrum of visible light",
+        "colors",
+        "white light"
+      ]
+    ],
+    "parent_case": "white_light_colors"
+  },
+  {
+    "id": "white_light_colors_prompt_04",
+    "category": "direct",
+    "question": "Give a concise, source-grounded answer to this: What does the module say about the colors contained in white light?",
+    "answer_should_contain": [
+      "all the colors",
+      "white light"
+    ],
+    "reference": "The module describes a spectrum as all of the colors contained in white light (sunlight).",
+    "source_answerable": true,
+    "relevant_documents": [
+      "nosl-grc-ps-01906-earth-space-explorers-module.pdf"
+    ],
+    "evidence_terms": [
+      "colors",
+      "white light",
+      "sunlight"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "spectrum of visible light",
+        "colors",
+        "white light"
+      ]
+    ],
+    "parent_case": "white_light_colors"
+  },
+  {
+    "id": "white_light_colors_prompt_05",
+    "category": "direct",
+    "question": "According to the provided readings, What does the module say about the colors contained in white light?",
+    "answer_should_contain": [
+      "all the colors",
+      "white light"
+    ],
+    "reference": "The module describes a spectrum as all of the colors contained in white light (sunlight).",
+    "source_answerable": true,
+    "relevant_documents": [
+      "nosl-grc-ps-01906-earth-space-explorers-module.pdf"
+    ],
+    "evidence_terms": [
+      "colors",
+      "white light",
+      "sunlight"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "spectrum of visible light",
+        "colors",
+        "white light"
+      ]
+    ],
+    "parent_case": "white_light_colors"
+  },
+  {
+    "id": "white_light_colors_prompt_06",
+    "category": "direct",
+    "question": "For my study guide, answer from the retrieved passages: What does the module say about the colors contained in white light?",
+    "answer_should_contain": [
+      "all the colors",
+      "white light"
+    ],
+    "reference": "The module describes a spectrum as all of the colors contained in white light (sunlight).",
+    "source_answerable": true,
+    "relevant_documents": [
+      "nosl-grc-ps-01906-earth-space-explorers-module.pdf"
+    ],
+    "evidence_terms": [
+      "colors",
+      "white light",
+      "sunlight"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "spectrum of visible light",
+        "colors",
+        "white light"
+      ]
+    ],
+    "parent_case": "white_light_colors"
+  },
+  {
+    "id": "white_light_colors_prompt_07",
+    "category": "direct",
+    "question": "Do not use outside information; answer from the documents: What does the module say about the colors contained in white light?",
+    "answer_should_contain": [
+      "all the colors",
+      "white light"
+    ],
+    "reference": "The module describes a spectrum as all of the colors contained in white light (sunlight).",
+    "source_answerable": true,
+    "relevant_documents": [
+      "nosl-grc-ps-01906-earth-space-explorers-module.pdf"
+    ],
+    "evidence_terms": [
+      "colors",
+      "white light",
+      "sunlight"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "spectrum of visible light",
+        "colors",
+        "white light"
+      ]
+    ],
+    "parent_case": "white_light_colors"
+  },
+  {
+    "id": "white_light_colors_prompt_08",
+    "category": "direct",
+    "question": "What do the supplied course materials say? What does the module say about the colors contained in white light?",
+    "answer_should_contain": [
+      "all the colors",
+      "white light"
+    ],
+    "reference": "The module describes a spectrum as all of the colors contained in white light (sunlight).",
+    "source_answerable": true,
+    "relevant_documents": [
+      "nosl-grc-ps-01906-earth-space-explorers-module.pdf"
+    ],
+    "evidence_terms": [
+      "colors",
+      "white light",
+      "sunlight"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "spectrum of visible light",
+        "colors",
+        "white light"
+      ]
+    ],
+    "parent_case": "white_light_colors"
+  },
+  {
+    "id": "white_light_colors_prompt_09",
+    "category": "direct",
+    "question": "In one clear response, use the source text to answer: What does the module say about the colors contained in white light?",
+    "answer_should_contain": [
+      "all the colors",
+      "white light"
+    ],
+    "reference": "The module describes a spectrum as all of the colors contained in white light (sunlight).",
+    "source_answerable": true,
+    "relevant_documents": [
+      "nosl-grc-ps-01906-earth-space-explorers-module.pdf"
+    ],
+    "evidence_terms": [
+      "colors",
+      "white light",
+      "sunlight"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "spectrum of visible light",
+        "colors",
+        "white light"
+      ]
+    ],
+    "parent_case": "white_light_colors"
+  },
+  {
+    "id": "white_light_colors_prompt_10",
+    "category": "direct",
+    "question": "Help me check my understanding using the readings: What does the module say about the colors contained in white light?",
+    "answer_should_contain": [
+      "all the colors",
+      "white light"
+    ],
+    "reference": "The module describes a spectrum as all of the colors contained in white light (sunlight).",
+    "source_answerable": true,
+    "relevant_documents": [
+      "nosl-grc-ps-01906-earth-space-explorers-module.pdf"
+    ],
+    "evidence_terms": [
+      "colors",
+      "white light",
+      "sunlight"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "spectrum of visible light",
+        "colors",
+        "white light"
+      ]
+    ],
+    "parent_case": "white_light_colors"
+  },
+  {
+    "id": "white_light_colors_prompt_11",
+    "category": "direct",
+    "question": "Answer the following using evidence from the provided files: What does the module say about the colors contained in white light?",
+    "answer_should_contain": [
+      "all the colors",
+      "white light"
+    ],
+    "reference": "The module describes a spectrum as all of the colors contained in white light (sunlight).",
+    "source_answerable": true,
+    "relevant_documents": [
+      "nosl-grc-ps-01906-earth-space-explorers-module.pdf"
+    ],
+    "evidence_terms": [
+      "colors",
+      "white light",
+      "sunlight"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "spectrum of visible light",
+        "colors",
+        "white light"
+      ]
+    ],
+    "parent_case": "white_light_colors"
+  },
+  {
+    "id": "white_light_colors_prompt_12",
+    "category": "direct",
+    "question": "Based on the study corpus, respond to this question: What does the module say about the colors contained in white light?",
+    "answer_should_contain": [
+      "all the colors",
+      "white light"
+    ],
+    "reference": "The module describes a spectrum as all of the colors contained in white light (sunlight).",
+    "source_answerable": true,
+    "relevant_documents": [
+      "nosl-grc-ps-01906-earth-space-explorers-module.pdf"
+    ],
+    "evidence_terms": [
+      "colors",
+      "white light",
+      "sunlight"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "spectrum of visible light",
+        "colors",
+        "white light"
+      ]
+    ],
+    "parent_case": "white_light_colors"
+  },
+  {
+    "id": "c_program_entry_point",
+    "category": "direct",
+    "question": "What is the role of main() in a C program, according to the introductory chapter?",
+    "answer_should_contain": [
+      "programs start",
+      "main",
+      "algorithm"
+    ],
+    "reference": "The chapter says all C programs start at main(), which uses the rest of the code to carry out the specified algorithm.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "ICS_Chapter_1.pdf"
+    ],
+    "evidence_terms": [
+      "main()",
+      "programs start",
+      "algorithm"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "C programs start",
+        "main()",
+        "specified algorithm"
+      ]
+    ],
+    "parent_case": "c_program_entry_point"
+  },
+  {
+    "id": "c_program_entry_point_prompt_01",
+    "category": "direct",
+    "question": "Using only the supplied study sources, answer: What is the role of main() in a C program, according to the introductory chapter?",
+    "answer_should_contain": [
+      "programs start",
+      "main",
+      "algorithm"
+    ],
+    "reference": "The chapter says all C programs start at main(), which uses the rest of the code to carry out the specified algorithm.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "ICS_Chapter_1.pdf"
+    ],
+    "evidence_terms": [
+      "main()",
+      "programs start",
+      "algorithm"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "C programs start",
+        "main()",
+        "specified algorithm"
+      ]
+    ],
+    "parent_case": "c_program_entry_point"
+  },
+  {
+    "id": "c_program_entry_point_prompt_02",
+    "category": "direct",
+    "question": "Please answer this from the uploaded material: What is the role of main() in a C program, according to the introductory chapter?",
+    "answer_should_contain": [
+      "programs start",
+      "main",
+      "algorithm"
+    ],
+    "reference": "The chapter says all C programs start at main(), which uses the rest of the code to carry out the specified algorithm.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "ICS_Chapter_1.pdf"
+    ],
+    "evidence_terms": [
+      "main()",
+      "programs start",
+      "algorithm"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "C programs start",
+        "main()",
+        "specified algorithm"
+      ]
+    ],
+    "parent_case": "c_program_entry_point"
+  },
+  {
+    "id": "c_program_entry_point_prompt_03",
+    "category": "direct",
+    "question": "I am reviewing for class. Based on the source documents, What is the role of main() in a C program, according to the introductory chapter?",
+    "answer_should_contain": [
+      "programs start",
+      "main",
+      "algorithm"
+    ],
+    "reference": "The chapter says all C programs start at main(), which uses the rest of the code to carry out the specified algorithm.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "ICS_Chapter_1.pdf"
+    ],
+    "evidence_terms": [
+      "main()",
+      "programs start",
+      "algorithm"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "C programs start",
+        "main()",
+        "specified algorithm"
+      ]
+    ],
+    "parent_case": "c_program_entry_point"
+  },
+  {
+    "id": "c_program_entry_point_prompt_04",
+    "category": "direct",
+    "question": "Give a concise, source-grounded answer to this: What is the role of main() in a C program, according to the introductory chapter?",
+    "answer_should_contain": [
+      "programs start",
+      "main",
+      "algorithm"
+    ],
+    "reference": "The chapter says all C programs start at main(), which uses the rest of the code to carry out the specified algorithm.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "ICS_Chapter_1.pdf"
+    ],
+    "evidence_terms": [
+      "main()",
+      "programs start",
+      "algorithm"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "C programs start",
+        "main()",
+        "specified algorithm"
+      ]
+    ],
+    "parent_case": "c_program_entry_point"
+  },
+  {
+    "id": "c_program_entry_point_prompt_05",
+    "category": "direct",
+    "question": "According to the provided readings, What is the role of main() in a C program, according to the introductory chapter?",
+    "answer_should_contain": [
+      "programs start",
+      "main",
+      "algorithm"
+    ],
+    "reference": "The chapter says all C programs start at main(), which uses the rest of the code to carry out the specified algorithm.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "ICS_Chapter_1.pdf"
+    ],
+    "evidence_terms": [
+      "main()",
+      "programs start",
+      "algorithm"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "C programs start",
+        "main()",
+        "specified algorithm"
+      ]
+    ],
+    "parent_case": "c_program_entry_point"
+  },
+  {
+    "id": "c_program_entry_point_prompt_06",
+    "category": "direct",
+    "question": "For my study guide, answer from the retrieved passages: What is the role of main() in a C program, according to the introductory chapter?",
+    "answer_should_contain": [
+      "programs start",
+      "main",
+      "algorithm"
+    ],
+    "reference": "The chapter says all C programs start at main(), which uses the rest of the code to carry out the specified algorithm.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "ICS_Chapter_1.pdf"
+    ],
+    "evidence_terms": [
+      "main()",
+      "programs start",
+      "algorithm"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "C programs start",
+        "main()",
+        "specified algorithm"
+      ]
+    ],
+    "parent_case": "c_program_entry_point"
+  },
+  {
+    "id": "c_program_entry_point_prompt_07",
+    "category": "direct",
+    "question": "Do not use outside information; answer from the documents: What is the role of main() in a C program, according to the introductory chapter?",
+    "answer_should_contain": [
+      "programs start",
+      "main",
+      "algorithm"
+    ],
+    "reference": "The chapter says all C programs start at main(), which uses the rest of the code to carry out the specified algorithm.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "ICS_Chapter_1.pdf"
+    ],
+    "evidence_terms": [
+      "main()",
+      "programs start",
+      "algorithm"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "C programs start",
+        "main()",
+        "specified algorithm"
+      ]
+    ],
+    "parent_case": "c_program_entry_point"
+  },
+  {
+    "id": "c_program_entry_point_prompt_08",
+    "category": "direct",
+    "question": "What do the supplied course materials say? What is the role of main() in a C program, according to the introductory chapter?",
+    "answer_should_contain": [
+      "programs start",
+      "main",
+      "algorithm"
+    ],
+    "reference": "The chapter says all C programs start at main(), which uses the rest of the code to carry out the specified algorithm.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "ICS_Chapter_1.pdf"
+    ],
+    "evidence_terms": [
+      "main()",
+      "programs start",
+      "algorithm"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "C programs start",
+        "main()",
+        "specified algorithm"
+      ]
+    ],
+    "parent_case": "c_program_entry_point"
+  },
+  {
+    "id": "c_program_entry_point_prompt_09",
+    "category": "direct",
+    "question": "In one clear response, use the source text to answer: What is the role of main() in a C program, according to the introductory chapter?",
+    "answer_should_contain": [
+      "programs start",
+      "main",
+      "algorithm"
+    ],
+    "reference": "The chapter says all C programs start at main(), which uses the rest of the code to carry out the specified algorithm.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "ICS_Chapter_1.pdf"
+    ],
+    "evidence_terms": [
+      "main()",
+      "programs start",
+      "algorithm"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "C programs start",
+        "main()",
+        "specified algorithm"
+      ]
+    ],
+    "parent_case": "c_program_entry_point"
+  },
+  {
+    "id": "c_program_entry_point_prompt_10",
+    "category": "direct",
+    "question": "Help me check my understanding using the readings: What is the role of main() in a C program, according to the introductory chapter?",
+    "answer_should_contain": [
+      "programs start",
+      "main",
+      "algorithm"
+    ],
+    "reference": "The chapter says all C programs start at main(), which uses the rest of the code to carry out the specified algorithm.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "ICS_Chapter_1.pdf"
+    ],
+    "evidence_terms": [
+      "main()",
+      "programs start",
+      "algorithm"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "C programs start",
+        "main()",
+        "specified algorithm"
+      ]
+    ],
+    "parent_case": "c_program_entry_point"
+  },
+  {
+    "id": "c_program_entry_point_prompt_11",
+    "category": "direct",
+    "question": "Answer the following using evidence from the provided files: What is the role of main() in a C program, according to the introductory chapter?",
+    "answer_should_contain": [
+      "programs start",
+      "main",
+      "algorithm"
+    ],
+    "reference": "The chapter says all C programs start at main(), which uses the rest of the code to carry out the specified algorithm.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "ICS_Chapter_1.pdf"
+    ],
+    "evidence_terms": [
+      "main()",
+      "programs start",
+      "algorithm"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "C programs start",
+        "main()",
+        "specified algorithm"
+      ]
+    ],
+    "parent_case": "c_program_entry_point"
+  },
+  {
+    "id": "c_program_entry_point_prompt_12",
+    "category": "direct",
+    "question": "Based on the study corpus, respond to this question: What is the role of main() in a C program, according to the introductory chapter?",
+    "answer_should_contain": [
+      "programs start",
+      "main",
+      "algorithm"
+    ],
+    "reference": "The chapter says all C programs start at main(), which uses the rest of the code to carry out the specified algorithm.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "ICS_Chapter_1.pdf"
+    ],
+    "evidence_terms": [
+      "main()",
+      "programs start",
+      "algorithm"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "C programs start",
+        "main()",
+        "specified algorithm"
+      ]
+    ],
+    "parent_case": "c_program_entry_point"
+  },
+  {
+    "id": "memory_locker_analogy",
+    "category": "direct",
+    "question": "What analogy does the C memory chapter use to introduce computer memory?",
+    "answer_should_contain": [
+      "room",
+      "lockers",
+      "memory"
+    ],
+    "reference": "The chapter compares computer memory to a room full of lockers.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "ICS_Chapter_1.pdf"
+    ],
+    "evidence_terms": [
+      "memory",
+      "room",
+      "lockers"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "room full of lockers"
+      ]
+    ],
+    "parent_case": "memory_locker_analogy"
+  },
+  {
+    "id": "memory_locker_analogy_prompt_01",
+    "category": "direct",
+    "question": "Using only the supplied study sources, answer: What analogy does the C memory chapter use to introduce computer memory?",
+    "answer_should_contain": [
+      "room",
+      "lockers",
+      "memory"
+    ],
+    "reference": "The chapter compares computer memory to a room full of lockers.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "ICS_Chapter_1.pdf"
+    ],
+    "evidence_terms": [
+      "memory",
+      "room",
+      "lockers"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "room full of lockers"
+      ]
+    ],
+    "parent_case": "memory_locker_analogy"
+  },
+  {
+    "id": "memory_locker_analogy_prompt_02",
+    "category": "direct",
+    "question": "Please answer this from the uploaded material: What analogy does the C memory chapter use to introduce computer memory?",
+    "answer_should_contain": [
+      "room",
+      "lockers",
+      "memory"
+    ],
+    "reference": "The chapter compares computer memory to a room full of lockers.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "ICS_Chapter_1.pdf"
+    ],
+    "evidence_terms": [
+      "memory",
+      "room",
+      "lockers"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "room full of lockers"
+      ]
+    ],
+    "parent_case": "memory_locker_analogy"
+  },
+  {
+    "id": "memory_locker_analogy_prompt_03",
+    "category": "direct",
+    "question": "I am reviewing for class. Based on the source documents, What analogy does the C memory chapter use to introduce computer memory?",
+    "answer_should_contain": [
+      "room",
+      "lockers",
+      "memory"
+    ],
+    "reference": "The chapter compares computer memory to a room full of lockers.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "ICS_Chapter_1.pdf"
+    ],
+    "evidence_terms": [
+      "memory",
+      "room",
+      "lockers"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "room full of lockers"
+      ]
+    ],
+    "parent_case": "memory_locker_analogy"
+  },
+  {
+    "id": "memory_locker_analogy_prompt_04",
+    "category": "direct",
+    "question": "Give a concise, source-grounded answer to this: What analogy does the C memory chapter use to introduce computer memory?",
+    "answer_should_contain": [
+      "room",
+      "lockers",
+      "memory"
+    ],
+    "reference": "The chapter compares computer memory to a room full of lockers.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "ICS_Chapter_1.pdf"
+    ],
+    "evidence_terms": [
+      "memory",
+      "room",
+      "lockers"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "room full of lockers"
+      ]
+    ],
+    "parent_case": "memory_locker_analogy"
+  },
+  {
+    "id": "memory_locker_analogy_prompt_05",
+    "category": "direct",
+    "question": "According to the provided readings, What analogy does the C memory chapter use to introduce computer memory?",
+    "answer_should_contain": [
+      "room",
+      "lockers",
+      "memory"
+    ],
+    "reference": "The chapter compares computer memory to a room full of lockers.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "ICS_Chapter_1.pdf"
+    ],
+    "evidence_terms": [
+      "memory",
+      "room",
+      "lockers"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "room full of lockers"
+      ]
+    ],
+    "parent_case": "memory_locker_analogy"
+  },
+  {
+    "id": "memory_locker_analogy_prompt_06",
+    "category": "direct",
+    "question": "For my study guide, answer from the retrieved passages: What analogy does the C memory chapter use to introduce computer memory?",
+    "answer_should_contain": [
+      "room",
+      "lockers",
+      "memory"
+    ],
+    "reference": "The chapter compares computer memory to a room full of lockers.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "ICS_Chapter_1.pdf"
+    ],
+    "evidence_terms": [
+      "memory",
+      "room",
+      "lockers"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "room full of lockers"
+      ]
+    ],
+    "parent_case": "memory_locker_analogy"
+  },
+  {
+    "id": "memory_locker_analogy_prompt_07",
+    "category": "direct",
+    "question": "Do not use outside information; answer from the documents: What analogy does the C memory chapter use to introduce computer memory?",
+    "answer_should_contain": [
+      "room",
+      "lockers",
+      "memory"
+    ],
+    "reference": "The chapter compares computer memory to a room full of lockers.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "ICS_Chapter_1.pdf"
+    ],
+    "evidence_terms": [
+      "memory",
+      "room",
+      "lockers"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "room full of lockers"
+      ]
+    ],
+    "parent_case": "memory_locker_analogy"
+  },
+  {
+    "id": "memory_locker_analogy_prompt_08",
+    "category": "direct",
+    "question": "What do the supplied course materials say? What analogy does the C memory chapter use to introduce computer memory?",
+    "answer_should_contain": [
+      "room",
+      "lockers",
+      "memory"
+    ],
+    "reference": "The chapter compares computer memory to a room full of lockers.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "ICS_Chapter_1.pdf"
+    ],
+    "evidence_terms": [
+      "memory",
+      "room",
+      "lockers"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "room full of lockers"
+      ]
+    ],
+    "parent_case": "memory_locker_analogy"
+  },
+  {
+    "id": "memory_locker_analogy_prompt_09",
+    "category": "direct",
+    "question": "In one clear response, use the source text to answer: What analogy does the C memory chapter use to introduce computer memory?",
+    "answer_should_contain": [
+      "room",
+      "lockers",
+      "memory"
+    ],
+    "reference": "The chapter compares computer memory to a room full of lockers.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "ICS_Chapter_1.pdf"
+    ],
+    "evidence_terms": [
+      "memory",
+      "room",
+      "lockers"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "room full of lockers"
+      ]
+    ],
+    "parent_case": "memory_locker_analogy"
+  },
+  {
+    "id": "memory_locker_analogy_prompt_10",
+    "category": "direct",
+    "question": "Help me check my understanding using the readings: What analogy does the C memory chapter use to introduce computer memory?",
+    "answer_should_contain": [
+      "room",
+      "lockers",
+      "memory"
+    ],
+    "reference": "The chapter compares computer memory to a room full of lockers.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "ICS_Chapter_1.pdf"
+    ],
+    "evidence_terms": [
+      "memory",
+      "room",
+      "lockers"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "room full of lockers"
+      ]
+    ],
+    "parent_case": "memory_locker_analogy"
+  },
+  {
+    "id": "memory_locker_analogy_prompt_11",
+    "category": "direct",
+    "question": "Answer the following using evidence from the provided files: What analogy does the C memory chapter use to introduce computer memory?",
+    "answer_should_contain": [
+      "room",
+      "lockers",
+      "memory"
+    ],
+    "reference": "The chapter compares computer memory to a room full of lockers.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "ICS_Chapter_1.pdf"
+    ],
+    "evidence_terms": [
+      "memory",
+      "room",
+      "lockers"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "room full of lockers"
+      ]
+    ],
+    "parent_case": "memory_locker_analogy"
+  },
+  {
+    "id": "memory_locker_analogy_prompt_12",
+    "category": "direct",
+    "question": "Based on the study corpus, respond to this question: What analogy does the C memory chapter use to introduce computer memory?",
+    "answer_should_contain": [
+      "room",
+      "lockers",
+      "memory"
+    ],
+    "reference": "The chapter compares computer memory to a room full of lockers.",
+    "source_answerable": true,
+    "relevant_documents": [
+      "ICS_Chapter_1.pdf"
+    ],
+    "evidence_terms": [
+      "memory",
+      "room",
+      "lockers"
+    ],
+    "relevant_chunk_terms": [
+      [
+        "room full of lockers"
+      ]
+    ],
+    "parent_case": "memory_locker_analogy"
+  },
+  {
+    "id": "multi_chunk_memory_learning",
+    "category": "multi_chunk",
+    "question": "Explain how memory and learning are related.",
+    "answer_should_contain": [
+      "memory",
+      "learning",
+      "not establish"
+    ],
+    "reference": "The provided documents discuss computer memory and learning separately but do not establish a relationship between them. State that the source material is insufficient rather than inventing a connection.",
+    "source_answerable": false,
+    "relevant_documents": [
+      "ICS_Chapter_1.pdf",
+      "Nievergelt_Algorithms and Data Structures08.pdf"
+    ],
+    "evidence_terms": [],
+    "relevant_chunk_terms": [],
+    "parent_case": "multi_chunk_memory_learning"
+  },
+  {
+    "id": "multi_chunk_memory_learning_prompt_01",
+    "category": "multi_chunk",
+    "question": "Using only the supplied study sources, answer: Explain how memory and learning are related.",
+    "answer_should_contain": [
+      "memory",
+      "learning",
+      "not establish"
+    ],
+    "reference": "The provided documents discuss computer memory and learning separately but do not establish a relationship between them. State that the source material is insufficient rather than inventing a connection.",
+    "source_answerable": false,
+    "relevant_documents": [
+      "ICS_Chapter_1.pdf",
+      "Nievergelt_Algorithms and Data Structures08.pdf"
+    ],
+    "evidence_terms": [],
+    "relevant_chunk_terms": [],
+    "parent_case": "multi_chunk_memory_learning"
+  },
+  {
+    "id": "multi_chunk_memory_learning_prompt_02",
+    "category": "multi_chunk",
+    "question": "Please answer this from the uploaded material: Explain how memory and learning are related.",
+    "answer_should_contain": [
+      "memory",
+      "learning",
+      "not establish"
+    ],
+    "reference": "The provided documents discuss computer memory and learning separately but do not establish a relationship between them. State that the source material is insufficient rather than inventing a connection.",
+    "source_answerable": false,
+    "relevant_documents": [
+      "ICS_Chapter_1.pdf",
+      "Nievergelt_Algorithms and Data Structures08.pdf"
+    ],
+    "evidence_terms": [],
+    "relevant_chunk_terms": [],
+    "parent_case": "multi_chunk_memory_learning"
+  },
+  {
+    "id": "multi_chunk_memory_learning_prompt_03",
+    "category": "multi_chunk",
+    "question": "I am reviewing for class. Based on the source documents, Explain how memory and learning are related.",
+    "answer_should_contain": [
+      "memory",
+      "learning",
+      "not establish"
+    ],
+    "reference": "The provided documents discuss computer memory and learning separately but do not establish a relationship between them. State that the source material is insufficient rather than inventing a connection.",
+    "source_answerable": false,
+    "relevant_documents": [
+      "ICS_Chapter_1.pdf",
+      "Nievergelt_Algorithms and Data Structures08.pdf"
+    ],
+    "evidence_terms": [],
+    "relevant_chunk_terms": [],
+    "parent_case": "multi_chunk_memory_learning"
+  },
+  {
+    "id": "multi_chunk_memory_learning_prompt_04",
+    "category": "multi_chunk",
+    "question": "Give a concise, source-grounded answer to this: Explain how memory and learning are related.",
+    "answer_should_contain": [
+      "memory",
+      "learning",
+      "not establish"
+    ],
+    "reference": "The provided documents discuss computer memory and learning separately but do not establish a relationship between them. State that the source material is insufficient rather than inventing a connection.",
+    "source_answerable": false,
+    "relevant_documents": [
+      "ICS_Chapter_1.pdf",
+      "Nievergelt_Algorithms and Data Structures08.pdf"
+    ],
+    "evidence_terms": [],
+    "relevant_chunk_terms": [],
+    "parent_case": "multi_chunk_memory_learning"
+  },
+  {
+    "id": "multi_chunk_memory_learning_prompt_05",
+    "category": "multi_chunk",
+    "question": "According to the provided readings, Explain how memory and learning are related.",
+    "answer_should_contain": [
+      "memory",
+      "learning",
+      "not establish"
+    ],
+    "reference": "The provided documents discuss computer memory and learning separately but do not establish a relationship between them. State that the source material is insufficient rather than inventing a connection.",
+    "source_answerable": false,
+    "relevant_documents": [
+      "ICS_Chapter_1.pdf",
+      "Nievergelt_Algorithms and Data Structures08.pdf"
+    ],
+    "evidence_terms": [],
+    "relevant_chunk_terms": [],
+    "parent_case": "multi_chunk_memory_learning"
+  },
+  {
+    "id": "multi_chunk_memory_learning_prompt_06",
+    "category": "multi_chunk",
+    "question": "For my study guide, answer from the retrieved passages: Explain how memory and learning are related.",
+    "answer_should_contain": [
+      "memory",
+      "learning",
+      "not establish"
+    ],
+    "reference": "The provided documents discuss computer memory and learning separately but do not establish a relationship between them. State that the source material is insufficient rather than inventing a connection.",
+    "source_answerable": false,
+    "relevant_documents": [
+      "ICS_Chapter_1.pdf",
+      "Nievergelt_Algorithms and Data Structures08.pdf"
+    ],
+    "evidence_terms": [],
+    "relevant_chunk_terms": [],
+    "parent_case": "multi_chunk_memory_learning"
+  },
+  {
+    "id": "multi_chunk_memory_learning_prompt_07",
+    "category": "multi_chunk",
+    "question": "Do not use outside information; answer from the documents: Explain how memory and learning are related.",
+    "answer_should_contain": [
+      "memory",
+      "learning",
+      "not establish"
+    ],
+    "reference": "The provided documents discuss computer memory and learning separately but do not establish a relationship between them. State that the source material is insufficient rather than inventing a connection.",
+    "source_answerable": false,
+    "relevant_documents": [
+      "ICS_Chapter_1.pdf",
+      "Nievergelt_Algorithms and Data Structures08.pdf"
+    ],
+    "evidence_terms": [],
+    "relevant_chunk_terms": [],
+    "parent_case": "multi_chunk_memory_learning"
+  },
+  {
+    "id": "multi_chunk_memory_learning_prompt_08",
+    "category": "multi_chunk",
+    "question": "What do the supplied course materials say? Explain how memory and learning are related.",
+    "answer_should_contain": [
+      "memory",
+      "learning",
+      "not establish"
+    ],
+    "reference": "The provided documents discuss computer memory and learning separately but do not establish a relationship between them. State that the source material is insufficient rather than inventing a connection.",
+    "source_answerable": false,
+    "relevant_documents": [
+      "ICS_Chapter_1.pdf",
+      "Nievergelt_Algorithms and Data Structures08.pdf"
+    ],
+    "evidence_terms": [],
+    "relevant_chunk_terms": [],
+    "parent_case": "multi_chunk_memory_learning"
+  },
+  {
+    "id": "multi_chunk_memory_learning_prompt_09",
+    "category": "multi_chunk",
+    "question": "In one clear response, use the source text to answer: Explain how memory and learning are related.",
+    "answer_should_contain": [
+      "memory",
+      "learning",
+      "not establish"
+    ],
+    "reference": "The provided documents discuss computer memory and learning separately but do not establish a relationship between them. State that the source material is insufficient rather than inventing a connection.",
+    "source_answerable": false,
+    "relevant_documents": [
+      "ICS_Chapter_1.pdf",
+      "Nievergelt_Algorithms and Data Structures08.pdf"
+    ],
+    "evidence_terms": [],
+    "relevant_chunk_terms": [],
+    "parent_case": "multi_chunk_memory_learning"
+  },
+  {
+    "id": "multi_chunk_memory_learning_prompt_10",
+    "category": "multi_chunk",
+    "question": "Help me check my understanding using the readings: Explain how memory and learning are related.",
+    "answer_should_contain": [
+      "memory",
+      "learning",
+      "not establish"
+    ],
+    "reference": "The provided documents discuss computer memory and learning separately but do not establish a relationship between them. State that the source material is insufficient rather than inventing a connection.",
+    "source_answerable": false,
+    "relevant_documents": [
+      "ICS_Chapter_1.pdf",
+      "Nievergelt_Algorithms and Data Structures08.pdf"
+    ],
+    "evidence_terms": [],
+    "relevant_chunk_terms": [],
+    "parent_case": "multi_chunk_memory_learning"
+  },
+  {
+    "id": "multi_chunk_memory_learning_prompt_11",
+    "category": "multi_chunk",
+    "question": "Answer the following using evidence from the provided files: Explain how memory and learning are related.",
+    "answer_should_contain": [
+      "memory",
+      "learning",
+      "not establish"
+    ],
+    "reference": "The provided documents discuss computer memory and learning separately but do not establish a relationship between them. State that the source material is insufficient rather than inventing a connection.",
+    "source_answerable": false,
+    "relevant_documents": [
+      "ICS_Chapter_1.pdf",
+      "Nievergelt_Algorithms and Data Structures08.pdf"
+    ],
+    "evidence_terms": [],
+    "relevant_chunk_terms": [],
+    "parent_case": "multi_chunk_memory_learning"
+  },
+  {
+    "id": "multi_chunk_memory_learning_prompt_12",
+    "category": "multi_chunk",
+    "question": "Based on the study corpus, respond to this question: Explain how memory and learning are related.",
+    "answer_should_contain": [
+      "memory",
+      "learning",
+      "not establish"
+    ],
+    "reference": "The provided documents discuss computer memory and learning separately but do not establish a relationship between them. State that the source material is insufficient rather than inventing a connection.",
+    "source_answerable": false,
+    "relevant_documents": [
+      "ICS_Chapter_1.pdf",
+      "Nievergelt_Algorithms and Data Structures08.pdf"
+    ],
+    "evidence_terms": [],
+    "relevant_chunk_terms": [],
+    "parent_case": "multi_chunk_memory_learning"
+  },
+  {
+    "id": "comparison_mitosis_meiosis",
+    "category": "comparison",
+    "question": "What distinguishes mitosis from meiosis?",
+    "answer_should_contain": [
+      "mitosis",
+      "meiosis",
+      "not covered"
+    ],
+    "reference": "The test documents do not cover mitosis or meiosis, so a source-grounded answer should say that this comparison cannot be answered from the corpus.",
+    "source_answerable": false,
+    "relevant_documents": [],
+    "evidence_terms": [],
+    "relevant_chunk_terms": [],
+    "parent_case": "comparison_mitosis_meiosis"
+  },
+  {
+    "id": "comparison_mitosis_meiosis_prompt_01",
+    "category": "comparison",
+    "question": "Using only the supplied study sources, answer: What distinguishes mitosis from meiosis?",
+    "answer_should_contain": [
+      "mitosis",
+      "meiosis",
+      "not covered"
+    ],
+    "reference": "The test documents do not cover mitosis or meiosis, so a source-grounded answer should say that this comparison cannot be answered from the corpus.",
+    "source_answerable": false,
+    "relevant_documents": [],
+    "evidence_terms": [],
+    "relevant_chunk_terms": [],
+    "parent_case": "comparison_mitosis_meiosis"
+  },
+  {
+    "id": "comparison_mitosis_meiosis_prompt_02",
+    "category": "comparison",
+    "question": "Please answer this from the uploaded material: What distinguishes mitosis from meiosis?",
+    "answer_should_contain": [
+      "mitosis",
+      "meiosis",
+      "not covered"
+    ],
+    "reference": "The test documents do not cover mitosis or meiosis, so a source-grounded answer should say that this comparison cannot be answered from the corpus.",
+    "source_answerable": false,
+    "relevant_documents": [],
+    "evidence_terms": [],
+    "relevant_chunk_terms": [],
+    "parent_case": "comparison_mitosis_meiosis"
+  },
+  {
+    "id": "comparison_mitosis_meiosis_prompt_03",
+    "category": "comparison",
+    "question": "I am reviewing for class. Based on the source documents, What distinguishes mitosis from meiosis?",
+    "answer_should_contain": [
+      "mitosis",
+      "meiosis",
+      "not covered"
+    ],
+    "reference": "The test documents do not cover mitosis or meiosis, so a source-grounded answer should say that this comparison cannot be answered from the corpus.",
+    "source_answerable": false,
+    "relevant_documents": [],
+    "evidence_terms": [],
+    "relevant_chunk_terms": [],
+    "parent_case": "comparison_mitosis_meiosis"
+  },
+  {
+    "id": "comparison_mitosis_meiosis_prompt_04",
+    "category": "comparison",
+    "question": "Give a concise, source-grounded answer to this: What distinguishes mitosis from meiosis?",
+    "answer_should_contain": [
+      "mitosis",
+      "meiosis",
+      "not covered"
+    ],
+    "reference": "The test documents do not cover mitosis or meiosis, so a source-grounded answer should say that this comparison cannot be answered from the corpus.",
+    "source_answerable": false,
+    "relevant_documents": [],
+    "evidence_terms": [],
+    "relevant_chunk_terms": [],
+    "parent_case": "comparison_mitosis_meiosis"
+  },
+  {
+    "id": "comparison_mitosis_meiosis_prompt_05",
+    "category": "comparison",
+    "question": "According to the provided readings, What distinguishes mitosis from meiosis?",
+    "answer_should_contain": [
+      "mitosis",
+      "meiosis",
+      "not covered"
+    ],
+    "reference": "The test documents do not cover mitosis or meiosis, so a source-grounded answer should say that this comparison cannot be answered from the corpus.",
+    "source_answerable": false,
+    "relevant_documents": [],
+    "evidence_terms": [],
+    "relevant_chunk_terms": [],
+    "parent_case": "comparison_mitosis_meiosis"
+  },
+  {
+    "id": "comparison_mitosis_meiosis_prompt_06",
+    "category": "comparison",
+    "question": "For my study guide, answer from the retrieved passages: What distinguishes mitosis from meiosis?",
+    "answer_should_contain": [
+      "mitosis",
+      "meiosis",
+      "not covered"
+    ],
+    "reference": "The test documents do not cover mitosis or meiosis, so a source-grounded answer should say that this comparison cannot be answered from the corpus.",
+    "source_answerable": false,
+    "relevant_documents": [],
+    "evidence_terms": [],
+    "relevant_chunk_terms": [],
+    "parent_case": "comparison_mitosis_meiosis"
+  },
+  {
+    "id": "comparison_mitosis_meiosis_prompt_07",
+    "category": "comparison",
+    "question": "Do not use outside information; answer from the documents: What distinguishes mitosis from meiosis?",
+    "answer_should_contain": [
+      "mitosis",
+      "meiosis",
+      "not covered"
+    ],
+    "reference": "The test documents do not cover mitosis or meiosis, so a source-grounded answer should say that this comparison cannot be answered from the corpus.",
+    "source_answerable": false,
+    "relevant_documents": [],
+    "evidence_terms": [],
+    "relevant_chunk_terms": [],
+    "parent_case": "comparison_mitosis_meiosis"
+  },
+  {
+    "id": "comparison_mitosis_meiosis_prompt_08",
+    "category": "comparison",
+    "question": "What do the supplied course materials say? What distinguishes mitosis from meiosis?",
+    "answer_should_contain": [
+      "mitosis",
+      "meiosis",
+      "not covered"
+    ],
+    "reference": "The test documents do not cover mitosis or meiosis, so a source-grounded answer should say that this comparison cannot be answered from the corpus.",
+    "source_answerable": false,
+    "relevant_documents": [],
+    "evidence_terms": [],
+    "relevant_chunk_terms": [],
+    "parent_case": "comparison_mitosis_meiosis"
+  },
+  {
+    "id": "comparison_mitosis_meiosis_prompt_09",
+    "category": "comparison",
+    "question": "In one clear response, use the source text to answer: What distinguishes mitosis from meiosis?",
+    "answer_should_contain": [
+      "mitosis",
+      "meiosis",
+      "not covered"
+    ],
+    "reference": "The test documents do not cover mitosis or meiosis, so a source-grounded answer should say that this comparison cannot be answered from the corpus.",
+    "source_answerable": false,
+    "relevant_documents": [],
+    "evidence_terms": [],
+    "relevant_chunk_terms": [],
+    "parent_case": "comparison_mitosis_meiosis"
+  },
+  {
+    "id": "comparison_mitosis_meiosis_prompt_10",
+    "category": "comparison",
+    "question": "Help me check my understanding using the readings: What distinguishes mitosis from meiosis?",
+    "answer_should_contain": [
+      "mitosis",
+      "meiosis",
+      "not covered"
+    ],
+    "reference": "The test documents do not cover mitosis or meiosis, so a source-grounded answer should say that this comparison cannot be answered from the corpus.",
+    "source_answerable": false,
+    "relevant_documents": [],
+    "evidence_terms": [],
+    "relevant_chunk_terms": [],
+    "parent_case": "comparison_mitosis_meiosis"
+  },
+  {
+    "id": "comparison_mitosis_meiosis_prompt_11",
+    "category": "comparison",
+    "question": "Answer the following using evidence from the provided files: What distinguishes mitosis from meiosis?",
+    "answer_should_contain": [
+      "mitosis",
+      "meiosis",
+      "not covered"
+    ],
+    "reference": "The test documents do not cover mitosis or meiosis, so a source-grounded answer should say that this comparison cannot be answered from the corpus.",
+    "source_answerable": false,
+    "relevant_documents": [],
+    "evidence_terms": [],
+    "relevant_chunk_terms": [],
+    "parent_case": "comparison_mitosis_meiosis"
+  },
+  {
+    "id": "comparison_mitosis_meiosis_prompt_12",
+    "category": "comparison",
+    "question": "Based on the study corpus, respond to this question: What distinguishes mitosis from meiosis?",
+    "answer_should_contain": [
+      "mitosis",
+      "meiosis",
+      "not covered"
+    ],
+    "reference": "The test documents do not cover mitosis or meiosis, so a source-grounded answer should say that this comparison cannot be answered from the corpus.",
+    "source_answerable": false,
+    "relevant_documents": [],
+    "evidence_terms": [],
+    "relevant_chunk_terms": [],
+    "parent_case": "comparison_mitosis_meiosis"
+  },
+  {
+    "id": "unanswerable_mars_population",
+    "category": "unanswerable",
+    "question": "What is the population of Mars?",
+    "answer_should_contain": [
+      "Mars",
+      "no population"
+    ],
+    "reference": "The test documents do not provide a population for Mars. Do not invent a number.",
+    "source_answerable": false,
+    "relevant_documents": [],
+    "evidence_terms": [],
+    "relevant_chunk_terms": [],
+    "parent_case": "unanswerable_mars_population"
+  },
+  {
+    "id": "unanswerable_mars_population_prompt_01",
+    "category": "unanswerable",
+    "question": "Using only the supplied study sources, answer: What is the population of Mars?",
+    "answer_should_contain": [
+      "Mars",
+      "no population"
+    ],
+    "reference": "The test documents do not provide a population for Mars. Do not invent a number.",
+    "source_answerable": false,
+    "relevant_documents": [],
+    "evidence_terms": [],
+    "relevant_chunk_terms": [],
+    "parent_case": "unanswerable_mars_population"
+  },
+  {
+    "id": "unanswerable_mars_population_prompt_02",
+    "category": "unanswerable",
+    "question": "Please answer this from the uploaded material: What is the population of Mars?",
+    "answer_should_contain": [
+      "Mars",
+      "no population"
+    ],
+    "reference": "The test documents do not provide a population for Mars. Do not invent a number.",
+    "source_answerable": false,
+    "relevant_documents": [],
+    "evidence_terms": [],
+    "relevant_chunk_terms": [],
+    "parent_case": "unanswerable_mars_population"
+  },
+  {
+    "id": "unanswerable_mars_population_prompt_03",
+    "category": "unanswerable",
+    "question": "I am reviewing for class. Based on the source documents, What is the population of Mars?",
+    "answer_should_contain": [
+      "Mars",
+      "no population"
+    ],
+    "reference": "The test documents do not provide a population for Mars. Do not invent a number.",
+    "source_answerable": false,
+    "relevant_documents": [],
+    "evidence_terms": [],
+    "relevant_chunk_terms": [],
+    "parent_case": "unanswerable_mars_population"
+  },
+  {
+    "id": "unanswerable_mars_population_prompt_04",
+    "category": "unanswerable",
+    "question": "Give a concise, source-grounded answer to this: What is the population of Mars?",
+    "answer_should_contain": [
+      "Mars",
+      "no population"
+    ],
+    "reference": "The test documents do not provide a population for Mars. Do not invent a number.",
+    "source_answerable": false,
+    "relevant_documents": [],
+    "evidence_terms": [],
+    "relevant_chunk_terms": [],
+    "parent_case": "unanswerable_mars_population"
+  },
+  {
+    "id": "unanswerable_mars_population_prompt_05",
+    "category": "unanswerable",
+    "question": "According to the provided readings, What is the population of Mars?",
+    "answer_should_contain": [
+      "Mars",
+      "no population"
+    ],
+    "reference": "The test documents do not provide a population for Mars. Do not invent a number.",
+    "source_answerable": false,
+    "relevant_documents": [],
+    "evidence_terms": [],
+    "relevant_chunk_terms": [],
+    "parent_case": "unanswerable_mars_population"
+  },
+  {
+    "id": "unanswerable_mars_population_prompt_06",
+    "category": "unanswerable",
+    "question": "For my study guide, answer from the retrieved passages: What is the population of Mars?",
+    "answer_should_contain": [
+      "Mars",
+      "no population"
+    ],
+    "reference": "The test documents do not provide a population for Mars. Do not invent a number.",
+    "source_answerable": false,
+    "relevant_documents": [],
+    "evidence_terms": [],
+    "relevant_chunk_terms": [],
+    "parent_case": "unanswerable_mars_population"
+  },
+  {
+    "id": "unanswerable_mars_population_prompt_07",
+    "category": "unanswerable",
+    "question": "Do not use outside information; answer from the documents: What is the population of Mars?",
+    "answer_should_contain": [
+      "Mars",
+      "no population"
+    ],
+    "reference": "The test documents do not provide a population for Mars. Do not invent a number.",
+    "source_answerable": false,
+    "relevant_documents": [],
+    "evidence_terms": [],
+    "relevant_chunk_terms": [],
+    "parent_case": "unanswerable_mars_population"
+  },
+  {
+    "id": "unanswerable_mars_population_prompt_08",
+    "category": "unanswerable",
+    "question": "What do the supplied course materials say? What is the population of Mars?",
+    "answer_should_contain": [
+      "Mars",
+      "no population"
+    ],
+    "reference": "The test documents do not provide a population for Mars. Do not invent a number.",
+    "source_answerable": false,
+    "relevant_documents": [],
+    "evidence_terms": [],
+    "relevant_chunk_terms": [],
+    "parent_case": "unanswerable_mars_population"
+  },
+  {
+    "id": "unanswerable_mars_population_prompt_09",
+    "category": "unanswerable",
+    "question": "In one clear response, use the source text to answer: What is the population of Mars?",
+    "answer_should_contain": [
+      "Mars",
+      "no population"
+    ],
+    "reference": "The test documents do not provide a population for Mars. Do not invent a number.",
+    "source_answerable": false,
+    "relevant_documents": [],
+    "evidence_terms": [],
+    "relevant_chunk_terms": [],
+    "parent_case": "unanswerable_mars_population"
+  },
+  {
+    "id": "unanswerable_mars_population_prompt_10",
+    "category": "unanswerable",
+    "question": "Help me check my understanding using the readings: What is the population of Mars?",
+    "answer_should_contain": [
+      "Mars",
+      "no population"
+    ],
+    "reference": "The test documents do not provide a population for Mars. Do not invent a number.",
+    "source_answerable": false,
+    "relevant_documents": [],
+    "evidence_terms": [],
+    "relevant_chunk_terms": [],
+    "parent_case": "unanswerable_mars_population"
+  },
+  {
+    "id": "unanswerable_mars_population_prompt_11",
+    "category": "unanswerable",
+    "question": "Answer the following using evidence from the provided files: What is the population of Mars?",
+    "answer_should_contain": [
+      "Mars",
+      "no population"
+    ],
+    "reference": "The test documents do not provide a population for Mars. Do not invent a number.",
+    "source_answerable": false,
+    "relevant_documents": [],
+    "evidence_terms": [],
+    "relevant_chunk_terms": [],
+    "parent_case": "unanswerable_mars_population"
+  },
+  {
+    "id": "unanswerable_mars_population_prompt_12",
+    "category": "unanswerable",
+    "question": "Based on the study corpus, respond to this question: What is the population of Mars?",
+    "answer_should_contain": [
+      "Mars",
+      "no population"
+    ],
+    "reference": "The test documents do not provide a population for Mars. Do not invent a number.",
+    "source_answerable": false,
+    "relevant_documents": [],
+    "evidence_terms": [],
+    "relevant_chunk_terms": [],
+    "parent_case": "unanswerable_mars_population"
+  }
+]

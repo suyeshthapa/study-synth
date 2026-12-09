@@ -13,8 +13,9 @@ class GroqModelCatalogFallbackTests(unittest.TestCase):
         "GOOGLE_API_KEY": "",
         "GEMINI_API_KEY": "",
     })
+    @patch("decks.model_catalog._compatibility_models", return_value=None)
     @patch("decks.model_catalog._fetch_json", side_effect=URLError("offline"))
-    def test_catalog_failure_keeps_configured_groq_model_available(self, _fetch):
+    def test_catalog_failure_keeps_configured_groq_model_available(self, _fetch, _compatibility):
         catalog = get_model_catalog(force_refresh=True)
         groq = next(item for item in catalog["providers"] if item["provider"] == "google-groq")
 
@@ -28,8 +29,9 @@ class GroqModelCatalogFallbackTests(unittest.TestCase):
         "GOOGLE_API_KEY": "",
         "GEMINI_API_KEY": "",
     })
+    @patch("decks.model_catalog._compatibility_models", return_value=None)
     @patch("decks.model_catalog._fetch_json", return_value={"data": []})
-    def test_empty_live_groq_catalog_keeps_configured_model_available(self, _fetch):
+    def test_empty_live_groq_catalog_keeps_configured_model_available(self, _fetch, _compatibility):
         catalog = get_model_catalog(force_refresh=True)
         groq = next(item for item in catalog["providers"] if item["provider"] == "google-groq")
 

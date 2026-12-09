@@ -7,7 +7,7 @@ from django.conf import settings
 from django.db import models
 
 
-DOCUMENT_EXTENSIONS = {".pdf", ".txt", ".docx", ".md"}
+DOCUMENT_EXTENSIONS = {".pdf", ".txt", ".docx", ".md", ".png", ".jpg", ".jpeg", ".webp", ".tif", ".tiff"}
 
 
 def document_upload_path(instance, filename):
