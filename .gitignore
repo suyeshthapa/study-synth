@@ -18,7 +18,12 @@ dist/
 # Local databases
 *.sqlite3
 backend/app/rag/chroma_data/
+backend/app/rag/vector_db_cache/
+backend/app/rag/documents/
 backend/private_media/
+backend/api_key.env
+backend/api_key.env.*
+!backend/api_key.env.example
 
 #APP_ENV_KEYS
 **/*.env

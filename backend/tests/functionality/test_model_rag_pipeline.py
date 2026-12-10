@@ -1,5 +1,4 @@
 import unittest
-from types import SimpleNamespace
 from unittest.mock import patch
 
 from app.model.model import Model, PROMPT_INSTRUCTION
@@ -38,10 +37,10 @@ class ModelTests(unittest.TestCase):
 
         self.assertIs(result, expected)
         args, kwargs = generate.call_args
-        self.assertIn("Built in 1800.", args[0])
+        self.assertIn("Built in 1800.", str(args[0]))
         self.assertEqual(args[2], 5)
         self.assertIs(args[3], FlashcardDeck)
-        self.assertIn(PROMPT_INSTRUCTION[FlashcardDeck], kwargs["system_message"])
+        self.assertIn(PROMPT_INSTRUCTION[FlashcardDeck], args[0][0]["content"])
 
 
 class RAGPipelineTests(unittest.TestCase):
@@ -53,7 +52,7 @@ class RAGPipelineTests(unittest.TestCase):
         rewritten_prompt = "Create three flashcards about the retrieved fact."
         task_router.return_value.classify_and_rewrite_query.return_value = (
             FlashcardDeck,
-            SimpleNamespace(rewritten_prompt=rewritten_prompt),
+            rewritten_prompt,
         )
         expected = FlashcardDeck(
             title="Facts",

@@ -1,7 +1,12 @@
-import { useEffect, useRef, useState } from "react";
+import { isValidElement, useEffect, useRef, useState } from "react";
+import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
+import remarkMath from "remark-math";
+import rehypeKatex from "rehype-katex";
 import api from "../api/apiClient";
 import { schemaGenerators } from "../api/schemaGeneration";
 import { mergeModelCatalog } from "../api/modelCatalog";
+import MermaidDiagram from "./MermaidDiagram";
 
 const outputTypes = {
   flashcards: {
@@ -30,6 +35,70 @@ const outputTypes = {
   },
 };
 
+function PreviewMarkdown({ children, filename }) {
+  if (typeof children !== "string" || !children.trim()) return null;
+
+  const components = {
+    pre: ({ children: codeChildren }) => {
+      const content = Array.isArray(codeChildren)
+        ? codeChildren.find((child) => isValidElement(child))
+        : codeChildren;
+      if (isValidElement(content) && content.type === MermaidDiagram) return content;
+      return <pre className="overflow-x-auto rounded-xl bg-slate-950 p-3 text-sm leading-6 text-slate-100">{codeChildren}</pre>;
+    },
+    code: ({ children: code, className }) => {
+      if (/language-mermaid/i.test(className ?? "")) {
+        return <MermaidDiagram source={String(code).replace(/\n$/, "")} filename={filename} />;
+      }
+      return <code className={className}>{code}</code>;
+    },
+  };
+
+  return (
+    <div className="prose prose-slate max-w-none text-sm leading-6 prose-a:text-indigo-700 prose-pre:my-3">
+      <ReactMarkdown
+        remarkPlugins={[remarkGfm, remarkMath]}
+        rehypePlugins={[rehypeKatex]}
+        components={components}
+      >
+        {children}
+      </ReactMarkdown>
+    </div>
+  );
+}
+
+function PreviewContent({ blocks, fallback, filename }) {
+  if (!Array.isArray(blocks) || blocks.length === 0) {
+    return <PreviewMarkdown filename={filename}>{fallback || ""}</PreviewMarkdown>;
+  }
+
+  return (
+    <div className="space-y-3">
+      {blocks.map((block, index) => {
+        if (block.block_type === "math") {
+          const math = block.display_mode === false ? `$${block.content}$` : `$$\n${block.content}\n$$`;
+          return <PreviewMarkdown key={`math-${index}`} filename={`${filename}-math-${index}`}>{math}</PreviewMarkdown>;
+        }
+
+        if (block.block_type === "code") {
+          return (
+            <div key={`code-${index}`} className="overflow-hidden rounded-xl bg-slate-950">
+              {block.language && <div className="border-b border-white/10 px-3 py-2 text-[11px] font-semibold uppercase tracking-wide text-slate-400">{block.language}</div>}
+              <pre className="overflow-x-auto p-3 text-sm leading-6 text-slate-100"><code className="font-mono">{block.content}</code></pre>
+            </div>
+          );
+        }
+
+        if (block.block_type === "diagram") {
+          return <MermaidDiagram key={`diagram-${index}`} source={block.content} filename={`${filename}-diagram-${index + 1}`} />;
+        }
+
+        return <PreviewMarkdown key={`text-${index}`} filename={`${filename}-text-${index}`}>{block.content || ""}</PreviewMarkdown>;
+      })}
+    </div>
+  );
+}
+
 function GeneratedPreview({ result }) {
   const [flipped, setFlipped] = useState({});
   const [answers, setAnswers] = useState({});
@@ -44,7 +113,13 @@ function GeneratedPreview({ result }) {
         {(response.sections ?? []).map((section, index) => (
           <details key={`${section.headings}-${index}`} open className="rounded-lg bg-white p-3">
             <summary className="cursor-pointer text-sm font-semibold text-slate-800">{section.headings || `Section ${index + 1}`}</summary>
-            <p className="mt-2 whitespace-pre-wrap text-sm leading-6 text-slate-600">{section.content}</p>
+            <div className="mt-2 text-slate-600">
+              <PreviewContent
+                blocks={section.content_blocks}
+                fallback={section.content}
+                filename={`generated-section-${index + 1}`}
+              />
+            </div>
             {!!section.key_terms?.length && <p className="mt-2 text-xs text-indigo-700">Key terms: {section.key_terms.join(", ")}</p>}
           </details>
         ))}
@@ -130,6 +205,7 @@ export default function MiniPrompt({ kind, onSaved }) {
   const [documents, setDocuments] = useState([]);
   const [useDocuments, setUseDocuments] = useState(false);
   const [uploading, setUploading] = useState(false);
+  const [deletingDocumentId, setDeletingDocumentId] = useState(null);
   const fileInputRef = useRef(null);
 
   useEffect(() => {
@@ -154,7 +230,7 @@ export default function MiniPrompt({ kind, onSaved }) {
 
   useEffect(() => {
     let active = true;
-    if (!result) { setCollections([]); setCollectionId(""); return () => { active = false; }; }
+    if (!result) return;
     api.get(config.collectionPath).then(({ data }) => {
       if (!active) return;
       const items = Array.isArray(data) ? data : [];
@@ -167,9 +243,9 @@ export default function MiniPrompt({ kind, onSaved }) {
   const uploadFiles = async (event) => {
     const files = Array.from(event.target.files ?? []);
     if (!files.length) return;
-    const allowed = [".pdf", ".txt", ".docx", ".md"];
+    const allowed = [".pdf", ".txt", ".docx", ".md", ".png", ".jpg", ".jpeg", ".webp", ".tif", ".tiff"];
     if (files.some((file) => !allowed.some((ext) => file.name.toLowerCase().endsWith(ext)))) {
-      setError("Choose PDF, TXT, DOCX, or MD files.");
+      setError("Choose PDF, TXT, DOCX, MD, PNG, JPG, WEBP, or TIFF files.");
       event.target.value = "";
       return;
     }
@@ -193,6 +269,23 @@ export default function MiniPrompt({ kind, onSaved }) {
     } finally {
       setUploading(false);
       event.target.value = "";
+    }
+  };
+
+  const deleteDocument = async (documentId) => {
+    setDeletingDocumentId(documentId);
+    setError("");
+    try {
+      await api.delete(`/documents/${documentId}/`);
+      setDocuments((current) => {
+        const remaining = current.filter((document) => document.id !== documentId);
+        if (!remaining.length) setUseDocuments(false);
+        return remaining;
+      });
+    } catch (deleteError) {
+      setError(deleteError.response?.data?.detail || "Couldn't delete that file. Please try again.");
+    } finally {
+      setDeletingDocumentId(null);
     }
   };
 
@@ -275,10 +368,10 @@ export default function MiniPrompt({ kind, onSaved }) {
         <label className="text-xs font-medium text-slate-600">Model<select value={modelChoice?.model ?? ""} onChange={(event) => setModelChoice((current) => current ? { ...current, model: event.target.value } : current)} className="mt-1 block w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm">{(catalog.find((item) => item.provider === modelChoice?.provider)?.models ?? []).map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}</select></label>
       </div>
       <div className="mb-3 flex flex-wrap items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 p-3">
-        <input ref={fileInputRef} type="file" multiple accept=".pdf,.txt,.docx,.md" onChange={uploadFiles} className="sr-only" />
+        <input ref={fileInputRef} type="file" multiple accept=".pdf,.txt,.docx,.md,.png,.jpg,.jpeg,.webp,.tif,.tiff" onChange={uploadFiles} className="sr-only" />
         <button type="button" onClick={() => fileInputRef.current?.click()} disabled={uploading} className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100 disabled:opacity-50">{uploading ? "Uploading?" : "Upload files"}</button>
         <label className="flex items-center gap-2 text-xs text-slate-600"><input type="checkbox" checked={useDocuments} onChange={(event) => setUseDocuments(event.target.checked)} disabled={!documents.length || uploading} />Use my source files ({documents.length})</label>
-        {documents.length > 0 && <span className="w-full truncate text-xs text-slate-500">{documents.map((file) => file.original_name || file.filename || file.name).join(", ")}</span>}
+        {documents.map((file) => { const name = file.original_name || file.filename || file.name; return <span key={file.id} className="relative max-w-48 rounded-lg border border-slate-200 bg-white py-2 pl-3 pr-8 text-xs text-slate-600"><span className="block truncate" title={name}>{name}</span><button type="button" onClick={() => deleteDocument(file.id)} disabled={uploading || deletingDocumentId !== null} aria-label={`Delete ${name}`} title="Delete file" className="absolute right-1 top-1 grid h-5 w-5 place-items-center rounded-full text-base leading-none text-slate-500 hover:bg-rose-100 hover:text-rose-700 disabled:opacity-50">{deletingDocumentId === file.id ? "…" : "×"}</button></span>; })}
       </div>
       <form onSubmit={submit} className="flex flex-col gap-2 sm:flex-row sm:items-end">
         <label className="sr-only" htmlFor={`mini-prompt-${kind}`}>{config.placeholder}</label>

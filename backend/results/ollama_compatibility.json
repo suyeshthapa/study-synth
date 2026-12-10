@@ -1,0 +1,102 @@
+{
+  "prompt": "Testing. Respond to this message with Testing",
+  "models": [
+    {
+      "model": "qwen3:0.6b",
+      "available": true,
+      "ordinary_generation": true,
+      "structured_output": true,
+      "ordinary_error": null,
+      "structured_error": null,
+      "elapsed_seconds": 2.45,
+      "ordinary_response_text": "Testing."
+    },
+    {
+      "model": "qwen3:1.7b",
+      "available": true,
+      "ordinary_generation": true,
+      "structured_output": true,
+      "ordinary_error": null,
+      "structured_error": null,
+      "elapsed_seconds": 2.93,
+      "ordinary_response_text": "Testing"
+    },
+    {
+      "model": "qwen3:4b",
+      "available": true,
+      "ordinary_generation": false,
+      "structured_output": false,
+      "ordinary_error": "ReadTimeout: timed out",
+      "structured_error": "ReadTimeout: timed out",
+      "elapsed_seconds": 90.36
+    },
+    {
+      "model": "gemma3:1b",
+      "available": true,
+      "ordinary_generation": true,
+      "structured_output": true,
+      "ordinary_error": null,
+      "structured_error": null,
+      "elapsed_seconds": 8.13,
+      "ordinary_response_text": "Testing.\n"
+    },
+    {
+      "model": "gemma3:4b",
+      "available": true,
+      "ordinary_generation": true,
+      "structured_output": true,
+      "ordinary_error": null,
+      "structured_error": null,
+      "elapsed_seconds": 11.79,
+      "ordinary_response_text": "Testing\n"
+    },
+    {
+      "model": "llama3.2:1b",
+      "available": true,
+      "ordinary_generation": true,
+      "structured_output": true,
+      "ordinary_error": null,
+      "structured_error": null,
+      "elapsed_seconds": 9.05,
+      "ordinary_response_text": "Testing"
+    },
+    {
+      "model": "llama3.2:3b",
+      "available": true,
+      "ordinary_generation": true,
+      "structured_output": true,
+      "ordinary_error": null,
+      "structured_error": null,
+      "elapsed_seconds": 13.54,
+      "ordinary_response_text": "Testing"
+    },
+    {
+      "model": "phi3.5:3.8b",
+      "available": true,
+      "ordinary_generation": false,
+      "structured_output": false,
+      "ordinary_error": "ReadTimeout: timed out",
+      "structured_error": "ReadTimeout: timed out",
+      "elapsed_seconds": 90.4
+    },
+    {
+      "model": "phi4-mini:3.8b",
+      "available": true,
+      "ordinary_generation": false,
+      "structured_output": false,
+      "ordinary_error": "ReadTimeout: timed out",
+      "structured_error": "ReadTimeout: timed out",
+      "elapsed_seconds": 90.56
+    },
+    {
+      "model": "deepseek-r1:1.5b",
+      "available": true,
+      "ordinary_generation": false,
+      "structured_output": false,
+      "ordinary_error": null,
+      "structured_error": "OutputParserException: Invalid json output: \nFor troubleshooting, visit: https://docs.langchain.com/oss/python/langchain/errors/OUTPUT_PARSING_FAILURE ",
+      "elapsed_seconds": 3.75,
+      "ordinary_response_text": ""
+    }
+  ]
+}

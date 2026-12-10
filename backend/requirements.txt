@@ -6,19 +6,33 @@ dj-database-url>=2.1.0
 python-dotenv>=1.0.0
 dj-rest-auth==7.0.1
 django-allauth==65.4.1
-requests==2.32.3
+requests>=2.32.5,<3.0
 djangorestframework_simplejwt==5.5.0
 google-genai==3.6.1
 ollama>=0.4.0
+langchain-ollama>=0.3.0
 PyMuPDF == 1.28.2
 pypdf>=5.0.0
 python-docx == 1.2.0
 langchain-classic == 1.1.0
 langchain-core == 1.8.5
+langchain >= 1.5.2, < 2.0
+langchain-community >= 0.4.2, < 0.5
 langchain-google-genai
 langchain-groq
 langchain-cohere
-langchain-mistralai
 langchain-openrouter
+# ModelScope's wrapper requires LangChain Core 0.3; use its OpenAI-compatible API on Core 1.x.
+langchain-openai
+langchain_community
+langchain_classic
+langchain-nvidia-ai-endpoints
+sentence-transformers>=3.0
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.8.0+cpu
 chromadb
+ragas>=0.4.4,<0.5
+matplotlib>=3.8
+Pillow>=10.0
+pytesseract>=0.3.13,<0.4
 

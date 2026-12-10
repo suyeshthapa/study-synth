@@ -13,10 +13,20 @@ from app.model.schema_router import SchemaRouter, TaskRouter
 
 
 class TaskRouterTests(unittest.TestCase):
-    @patch("app.model.schema_router.ChatGroq")
-    def test_routes_variety_of_prompts(self, chat_groq):
+    @patch("app.model.schema_router.ChatOllama")
+    def test_ollama_router_uses_json_schema_structured_output(self, chat_ollama):
+        TaskRouter(provider="ollama", model="qwen3:4b")
+        chat_ollama.assert_called_once()
+        self.assertEqual(chat_ollama.call_args.kwargs["model"], "qwen3:4b")
+        self.assertFalse(chat_ollama.call_args.kwargs["reasoning"])
+        chat_ollama.return_value.with_structured_output.assert_called_once_with(
+            schema=SchemaRouter, method="json_schema"
+        )
+
+    @patch("app.model.schema_router.ChatGoogleGenerativeAI")
+    def test_routes_variety_of_prompts(self, chat_google):
         structured_router = (
-            chat_groq.return_value.with_structured_output.return_value
+            chat_google.return_value.with_structured_output.return_value
         )
         prompts_and_schemas = [
             ("Write study notes about photosynthesis.", "GeneratedNotes", GeneratedNotes),
@@ -37,7 +47,7 @@ class TaskRouterTests(unittest.TestCase):
             with self.subTest(prompt=prompt):
                 selected_schema, rewritten = router.classify_and_rewrite_query(prompt)
                 self.assertIs(selected_schema, expected_schema)
-                self.assertEqual(rewritten.rewritten_prompt, prompt)
+                self.assertEqual(rewritten, prompt)
 
         self.assertEqual(structured_router.invoke.call_count, len(prompts_and_schemas))
         for call, (prompt, _, _) in zip(
@@ -46,10 +56,10 @@ class TaskRouterTests(unittest.TestCase):
             self.assertEqual(call.args[0][1]["role"], "user")
             self.assertEqual(call.args[0][1]["content"], f"TASK:\n{prompt}\n\n")
 
-    @patch("app.model.schema_router.ChatGroq")
-    def test_main_runs_and_returns_selected_schema(self, chat_groq):
+    @patch("app.model.schema_router.ChatGoogleGenerativeAI")
+    def test_main_runs_and_returns_selected_schema(self, chat_google):
         structured_router = (
-            chat_groq.return_value.with_structured_output.return_value
+            chat_google.return_value.with_structured_output.return_value
         )
         structured_router.invoke.return_value = SchemaRouter(
             schema_type="Generic_Response",

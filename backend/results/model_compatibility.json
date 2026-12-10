@@ -1,0 +1,356 @@
+{
+  "prompt": "Testing. Respond to this message with Testing",
+  "models_tested": 29,
+  "models_compatible": 2,
+  "compatible_models": [
+    {
+      "provider": "nvidia",
+      "model": "minimaxai/minimax-m3.1-flash"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro"
+    }
+  ],
+  "results": [
+    {
+      "provider": "nvidia",
+      "model": "google/gemma-3-12b-it",
+      "prompt": "Testing. Respond to this message with Testing",
+      "ordinary_generation": false,
+      "structured_output": false,
+      "langchain_support": true,
+      "error": "ValueError: Model failed to return valid SchemaRouter JSON after 1 attempts; cause=Exception: [404] Not Found\nFunction '[redacted]': Not found for account '[redacted]'",
+      "elapsed_seconds": 3.54,
+      "pipeline_error": "ValueError: Model failed to return valid SchemaRouter JSON after 1 attempts; cause=Exception: [404] Not Found\nFunction '[redacted]': Not found for account '[redacted]'"
+    },
+    {
+      "provider": "nvidia",
+      "model": "google/gemma-3-4b-it",
+      "prompt": "Testing. Respond to this message with Testing",
+      "ordinary_generation": false,
+      "structured_output": false,
+      "langchain_support": true,
+      "error": "ValueError: Model failed to return valid SchemaRouter JSON after 1 attempts; cause=Exception: [404] Not Found\nFunction '[redacted]': Not found for account '[redacted]'",
+      "elapsed_seconds": 3.33,
+      "pipeline_error": "ValueError: Model failed to return valid SchemaRouter JSON after 1 attempts; cause=Exception: [404] Not Found\nFunction '[redacted]': Not found for account '[redacted]'"
+    },
+    {
+      "provider": "nvidia",
+      "model": "minimaxai/minimax-m3.1-flash",
+      "prompt": "Testing. Respond to this message with Testing",
+      "ordinary_generation": true,
+      "structured_output": true,
+      "langchain_support": true,
+      "error": null,
+      "elapsed_seconds": 57.96,
+      "expected_response_match": true,
+      "schema_type": "GenericResponse",
+      "expected_schema_match": true,
+      "ordinary_response_text": "{\"txt\": \"\", \"content_blocks\": [{\"block_type\": \"text\", \"content\": \"Testing}],\", \"language\": \"en\"}]}",
+      "response": {
+        "txt": "",
+        "content_blocks": [
+          {
+            "block_type": "text",
+            "content": "Testing}],",
+            "language": "en"
+          }
+        ]
+      }
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "prompt": "Testing. Respond to this message with Testing",
+      "ordinary_generation": true,
+      "structured_output": true,
+      "langchain_support": true,
+      "error": null,
+      "elapsed_seconds": 68.76,
+      "expected_response_match": true,
+      "schema_type": "GenericResponse",
+      "expected_schema_match": true,
+      "ordinary_response_text": "Testing",
+      "response": {
+        "txt": "Testing",
+        "content_blocks": null
+      }
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt": "Testing. Respond to this message with Testing",
+      "ordinary_generation": false,
+      "structured_output": false,
+      "langchain_support": true,
+      "error": "ValueError: Model failed to return valid SchemaRouter JSON after 1 attempts; cause=Exception status=400",
+      "elapsed_seconds": 7.33,
+      "pipeline_error": "ValueError: Model failed to return valid SchemaRouter JSON after 1 attempts; cause=Exception status=400"
+    },
+    {
+      "provider": "nvidia",
+      "model": "z-ai/glm-5.3-flash",
+      "prompt": "Testing. Respond to this message with Testing",
+      "ordinary_generation": false,
+      "structured_output": false,
+      "langchain_support": true,
+      "error": "Probe exceeded 120s timeout",
+      "pipeline_error": "Probe exceeded 120s timeout",
+      "elapsed_seconds": 120.0
+    },
+    {
+      "provider": "modelscope",
+      "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+      "prompt": "Testing. Respond to this message with Testing",
+      "ordinary_generation": false,
+      "structured_output": false,
+      "langchain_support": true,
+      "error": "ValueError: Model failed to return valid SchemaRouter JSON after 1 attempts; cause=OpenAIPermissionDeniedError status=403",
+      "elapsed_seconds": 5.18,
+      "pipeline_error": "ValueError: Model failed to return valid SchemaRouter JSON after 1 attempts; cause=OpenAIPermissionDeniedError status=403"
+    },
+    {
+      "provider": "modelscope",
+      "model": "MiniMax/MiniMax-M3",
+      "prompt": "Testing. Respond to this message with Testing",
+      "ordinary_generation": false,
+      "structured_output": false,
+      "langchain_support": true,
+      "error": "ValueError: Model failed to return valid SchemaRouter JSON after 1 attempts; cause=OpenAIPermissionDeniedError status=403",
+      "elapsed_seconds": 4.01,
+      "pipeline_error": "ValueError: Model failed to return valid SchemaRouter JSON after 1 attempts; cause=OpenAIPermissionDeniedError status=403"
+    },
+    {
+      "provider": "modelscope",
+      "model": "Qwen/Qwen3.5-27B",
+      "prompt": "Testing. Respond to this message with Testing",
+      "ordinary_generation": false,
+      "structured_output": false,
+      "langchain_support": true,
+      "error": "ValueError: Model failed to return valid SchemaRouter JSON after 1 attempts; cause=OpenAIPermissionDeniedError status=403",
+      "elapsed_seconds": 3.73,
+      "pipeline_error": "ValueError: Model failed to return valid SchemaRouter JSON after 1 attempts; cause=OpenAIPermissionDeniedError status=403"
+    },
+    {
+      "provider": "modelscope",
+      "model": "Qwen/Qwen3.8-Flash-Next",
+      "prompt": "Testing. Respond to this message with Testing",
+      "ordinary_generation": false,
+      "structured_output": false,
+      "langchain_support": true,
+      "error": "ValueError: Model failed to return valid SchemaRouter JSON after 1 attempts; cause=OpenAIPermissionDeniedError status=403",
+      "elapsed_seconds": 4.29,
+      "pipeline_error": "ValueError: Model failed to return valid SchemaRouter JSON after 1 attempts; cause=OpenAIPermissionDeniedError status=403"
+    },
+    {
+      "provider": "modelscope",
+      "model": "ZhipuAI/GLM-5.2",
+      "prompt": "Testing. Respond to this message with Testing",
+      "ordinary_generation": false,
+      "structured_output": false,
+      "langchain_support": true,
+      "error": "ValueError: Model failed to return valid SchemaRouter JSON after 1 attempts; cause=OpenAIPermissionDeniedError status=403",
+      "elapsed_seconds": 4.24,
+      "pipeline_error": "ValueError: Model failed to return valid SchemaRouter JSON after 1 attempts; cause=OpenAIPermissionDeniedError status=403"
+    },
+    {
+      "provider": "openrouter",
+      "model": "deepseek/deepseek-chat",
+      "prompt": "Testing. Respond to this message with Testing",
+      "ordinary_generation": false,
+      "structured_output": false,
+      "langchain_support": true,
+      "error": "ValueError: Model failed to return valid SchemaRouter JSON after 1 attempts; cause=PaymentRequiredResponseError status=402",
+      "elapsed_seconds": 17.63,
+      "pipeline_error": "ValueError: Model failed to return valid SchemaRouter JSON after 1 attempts; cause=PaymentRequiredResponseError status=402"
+    },
+    {
+      "provider": "openrouter",
+      "model": "deepseek/deepseek-chat-v3.1",
+      "prompt": "Testing. Respond to this message with Testing",
+      "ordinary_generation": false,
+      "structured_output": false,
+      "langchain_support": true,
+      "error": "ValueError: Model failed to return valid SchemaRouter JSON after 1 attempts; cause=PaymentRequiredResponseError status=402",
+      "elapsed_seconds": 4.84,
+      "pipeline_error": "ValueError: Model failed to return valid SchemaRouter JSON after 1 attempts; cause=PaymentRequiredResponseError status=402"
+    },
+    {
+      "provider": "openrouter",
+      "model": "deepseek/deepseek-r1-0528",
+      "prompt": "Testing. Respond to this message with Testing",
+      "ordinary_generation": false,
+      "structured_output": false,
+      "langchain_support": true,
+      "error": "ValueError: Model failed to return valid SchemaRouter JSON after 1 attempts; cause=PaymentRequiredResponseError status=402",
+      "elapsed_seconds": 3.72,
+      "pipeline_error": "ValueError: Model failed to return valid SchemaRouter JSON after 1 attempts; cause=PaymentRequiredResponseError status=402"
+    },
+    {
+      "provider": "openrouter",
+      "model": "deepseek/deepseek-v3.2",
+      "prompt": "Testing. Respond to this message with Testing",
+      "ordinary_generation": false,
+      "structured_output": false,
+      "langchain_support": true,
+      "error": "ValueError: Model failed to return valid SchemaRouter JSON after 1 attempts; cause=PaymentRequiredResponseError status=402",
+      "elapsed_seconds": 4.9,
+      "pipeline_error": "ValueError: Model failed to return valid SchemaRouter JSON after 1 attempts; cause=PaymentRequiredResponseError status=402"
+    },
+    {
+      "provider": "openrouter",
+      "model": "deepseek/deepseek-v4-flash",
+      "prompt": "Testing. Respond to this message with Testing",
+      "ordinary_generation": false,
+      "structured_output": false,
+      "langchain_support": true,
+      "error": "Probe exceeded 120s timeout",
+      "pipeline_error": "Probe exceeded 120s timeout",
+      "elapsed_seconds": 120.0
+    },
+    {
+      "provider": "openrouter",
+      "model": "deepseek/deepseek-v4-flash-0731",
+      "prompt": "Testing. Respond to this message with Testing",
+      "ordinary_generation": false,
+      "structured_output": false,
+      "langchain_support": true,
+      "error": "Probe exceeded 120s timeout",
+      "pipeline_error": "Probe exceeded 120s timeout",
+      "elapsed_seconds": 120.0
+    },
+    {
+      "provider": "openrouter",
+      "model": "deepseek/deepseek-v4-flash-0731:batch",
+      "prompt": "Testing. Respond to this message with Testing",
+      "ordinary_generation": false,
+      "structured_output": false,
+      "langchain_support": true,
+      "error": "ValueError: Model failed to return valid SchemaRouter JSON after 1 attempts; cause=NotFoundResponseError status=404",
+      "elapsed_seconds": 3.68,
+      "pipeline_error": "ValueError: Model failed to return valid SchemaRouter JSON after 1 attempts; cause=NotFoundResponseError status=404"
+    },
+    {
+      "provider": "openrouter",
+      "model": "deepseek/deepseek-v4-flash-vision-exp",
+      "prompt": "Testing. Respond to this message with Testing",
+      "ordinary_generation": false,
+      "structured_output": false,
+      "langchain_support": true,
+      "error": "Probe exceeded 120s timeout",
+      "pipeline_error": "Probe exceeded 120s timeout",
+      "elapsed_seconds": 120.0
+    },
+    {
+      "provider": "openrouter",
+      "model": "deepseek/deepseek-v4-pro",
+      "prompt": "Testing. Respond to this message with Testing",
+      "ordinary_generation": false,
+      "structured_output": false,
+      "langchain_support": true,
+      "error": "ValueError: Model failed to return valid SchemaRouter JSON after 1 attempts; cause=PaymentRequiredResponseError status=402",
+      "elapsed_seconds": 18.34,
+      "pipeline_error": "ValueError: Model failed to return valid SchemaRouter JSON after 1 attempts; cause=PaymentRequiredResponseError status=402"
+    },
+    {
+      "provider": "openrouter",
+      "model": "deepseek/deepseek-v4-pro-0813",
+      "prompt": "Testing. Respond to this message with Testing",
+      "ordinary_generation": false,
+      "structured_output": false,
+      "langchain_support": true,
+      "error": "Probe exceeded 120s timeout",
+      "pipeline_error": "Probe exceeded 120s timeout",
+      "elapsed_seconds": 120.0
+    },
+    {
+      "provider": "openrouter",
+      "model": "deepseek/deepseek-v4.1-flash",
+      "prompt": "Testing. Respond to this message with Testing",
+      "ordinary_generation": false,
+      "structured_output": false,
+      "langchain_support": true,
+      "error": "Probe exceeded 120s timeout",
+      "pipeline_error": "Probe exceeded 120s timeout",
+      "elapsed_seconds": 120.0
+    },
+    {
+      "provider": "openrouter",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "prompt": "Testing. Respond to this message with Testing",
+      "ordinary_generation": false,
+      "structured_output": false,
+      "langchain_support": true,
+      "error": "Probe exceeded 120s timeout",
+      "pipeline_error": "Probe exceeded 120s timeout",
+      "elapsed_seconds": 120.0
+    },
+    {
+      "provider": "openrouter",
+      "model": "deepseek/deepseek-v4.1-flash-1017:batch",
+      "prompt": "Testing. Respond to this message with Testing",
+      "ordinary_generation": false,
+      "structured_output": false,
+      "langchain_support": true,
+      "error": "ValueError: Model failed to return valid SchemaRouter JSON after 1 attempts; cause=NotFoundResponseError status=404",
+      "elapsed_seconds": 4.97,
+      "pipeline_error": "ValueError: Model failed to return valid SchemaRouter JSON after 1 attempts; cause=NotFoundResponseError status=404"
+    },
+    {
+      "provider": "openrouter",
+      "model": "deepseek/deepseek-v4.1-flash-1017:tee",
+      "prompt": "Testing. Respond to this message with Testing",
+      "ordinary_generation": false,
+      "structured_output": false,
+      "langchain_support": true,
+      "error": "Probe exceeded 120s timeout",
+      "pipeline_error": "Probe exceeded 120s timeout",
+      "elapsed_seconds": 120.0
+    },
+    {
+      "provider": "openrouter",
+      "model": "deepseek/deepseek-v4.1-flash:batch",
+      "prompt": "Testing. Respond to this message with Testing",
+      "ordinary_generation": false,
+      "structured_output": false,
+      "langchain_support": true,
+      "error": "ValueError: Model failed to return valid SchemaRouter JSON after 1 attempts; cause=NotFoundResponseError status=404",
+      "elapsed_seconds": 3.63,
+      "pipeline_error": "ValueError: Model failed to return valid SchemaRouter JSON after 1 attempts; cause=NotFoundResponseError status=404"
+    },
+    {
+      "provider": "openrouter",
+      "model": "openrouter/auto",
+      "prompt": "Testing. Respond to this message with Testing",
+      "ordinary_generation": false,
+      "structured_output": false,
+      "langchain_support": true,
+      "error": "Probe exceeded 120s timeout",
+      "pipeline_error": "Probe exceeded 120s timeout",
+      "elapsed_seconds": 120.0
+    },
+    {
+      "provider": "openrouter",
+      "model": "openrouter/auto-beta",
+      "prompt": "Testing. Respond to this message with Testing",
+      "ordinary_generation": false,
+      "structured_output": false,
+      "langchain_support": true,
+      "error": "Probe exceeded 120s timeout",
+      "pipeline_error": "Probe exceeded 120s timeout",
+      "elapsed_seconds": 120.0
+    },
+    {
+      "provider": "openrouter",
+      "model": "openrouter/auto-code",
+      "prompt": "Testing. Respond to this message with Testing",
+      "ordinary_generation": false,
+      "structured_output": false,
+      "langchain_support": true,
+      "error": "Probe exceeded 120s timeout",
+      "pipeline_error": "Probe exceeded 120s timeout",
+      "elapsed_seconds": 120.0
+    }
+  ]
+}

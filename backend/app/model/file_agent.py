@@ -2,7 +2,7 @@
 from pathlib import Path
 from collections.abc import Iterator
 
-SUPPORTED_DOCUMENT_EXTENSIONS = {".pdf", ".txt", ".docx", ".md"}
+SUPPORTED_DOCUMENT_EXTENSIONS = {".pdf", ".txt", ".docx", ".md", ".png", ".jpg", ".jpeg", ".webp", ".tif", ".tiff"}
 
 
 def loop_through_dir(directory: str | Path) -> Iterator[Path]:

@@ -4,14 +4,13 @@ import os
 from pydantic import BaseModel
 
 from ..model.model import Model
-from ..model.schema_router import TASK_ROUTER, TaskRouter
+from ..model.schema_router import TaskRouter
 from ..schema import (
     FlashcardDeck,
     GeneratedNotes,
     GenericResponse,
     Assessment,
     MultiStepResponse,
-    SchemaRouter,
     requires_context,
 )
 from .Chunk import Chunk, chunk_text
@@ -19,6 +18,7 @@ from .Embedder import CachedEmbedder, Embedder
 from .Loader import load
 from .VectorDB import VectorDB, sim_scores
 from ..model.file_agent import loop_through_dir
+from .Reranker import Reranker
 
 
 
@@ -33,6 +33,7 @@ class RAGPipeline:
         embedding_model: str | None = None,
         chunking_mode: str = "basic",
         model_mode: str = "google-groq",
+        use_reranker = False
     ):
 
         self.top_k = top_k
@@ -55,6 +56,8 @@ class RAGPipeline:
         self.use_cached_embedder = os.getenv("RAG_USE_CACHED_EMBEDDER", "true").lower() in {
             "1", "true", "yes", "on"
         }
+        self.reranker: Reranker | None = None
+        self.use_reranker = use_reranker
 
 
     def _ensure_retrieval(self) -> None:
@@ -67,6 +70,9 @@ class RAGPipeline:
             self.cached_embedder = CachedEmbedder(self.embedder)
             # CachedEmbedder currently reads `mode` after accepting `cache_mode`.
             self.cached_embedder.mode = self.cached_embedder.cache_mode
+        if self.use_reranker and self.reranker is None:
+            self.reranker = Reranker()
+
 
 
 
@@ -86,7 +92,7 @@ class RAGPipeline:
 
         existing = collection.get(
             where = {"doc_text_id": doc.doc_text_id},
-            include = [],            
+            include = [],
             limit = 1
         )
 
@@ -99,17 +105,16 @@ class RAGPipeline:
         )
 
         texts = [chunk.text for chunk in chunks]
+
         if self.use_cached_embedder:
             assert self.cached_embedder is not None
             cached_embeddings = self.cached_embedder.embed_documents(texts, chunks)
             new_ids = [item["id"] for item in cached_embeddings]
             embeddings = [item["embedding"] for item in cached_embeddings]
+
         else:
             embeddings = self.embedder.embed_documents(texts)
-            new_ids = [
-                f"{chunk.document_metadata.get('doc_id')}:{chunk.chunk_hash}"
-                for chunk in chunks
-            ]
+            new_ids = None
 
         self.database.add(user_id, doc.doc_id, new_ids, chunks, embeddings)
 
@@ -141,7 +146,7 @@ class RAGPipeline:
                     if isinstance(model, str)
                     else model
                 )
-        
+
         return model_instance.chat(prompt, context, schema_type)
 
 
@@ -152,68 +157,33 @@ class RAGPipeline:
         user_id: int,
         document_id: str | None = None,
         source_context: str | None = None,
-        schema_type: str | type[BaseModel] | None = None,
     ) -> GeneratedNotes | FlashcardDeck | GenericResponse | Assessment | MultiStepResponse:
         """Route a user's prompt and generate its schema-validated response.
-
         Topic-only requests can be generated without initializing ChromaDB or
         the Ollama embedding client. When a document is supplied, retrieval stays scoped to the
         authenticated user's collection and the requested document.
         """
-        schema, response_content = self._resolve_schema(prompt, model, schema_type)
+        selected_provider = getattr(model, "mode", self.model_mode)
+        selected_model = getattr(model, "model_name", model if isinstance(model, str) else None)
+        schema, rewritten_prompt = TaskRouter(
+            provider=selected_provider, model=selected_model
+        ).classify_and_rewrite_query(prompt)
 
         context = source_context
 
-      
-
         if context is None and document_id and requires_context(schema):
+
             retrieved_chunks = self.provide_context(prompt, user_id, document_id)
+
+            if (self.use_reranker):
+
+                retrieved_chunks = self.reranker.rerank(retrieved_chunks, query = prompt )[0]
+
             context = "\n\n".join(chunk.text for chunk in retrieved_chunks)
 
         return self._response_impl(
-            context, model, response_content.rewritten_prompt, schema
+            context, model, rewritten_prompt, schema
         )
-
-    def _resolve_schema(
-        self,
-        prompt: str,
-        model: str | Model,
-        requested_schema: str | type[BaseModel] | None,
-    ) -> tuple[type[BaseModel], SchemaRouter]:
-        if requested_schema is None:
-            return TaskRouter(
-                provider=self.model_mode,
-                model=model if isinstance(model, str) else getattr(model, "model_name", None),
-            ).classify_and_rewrite_query(prompt)
-
-        if isinstance(requested_schema, str):
-            schema = next(
-                (
-                    candidate
-                    for candidate in TASK_ROUTER.values()
-                    if candidate.__name__ == requested_schema
-                ),
-                None,
-            )
-        elif isinstance(requested_schema, type) and issubclass(requested_schema, BaseModel):
-            schema = (
-                requested_schema
-                if requested_schema in TASK_ROUTER.values()
-                else None
-            )
-        else:
-            schema = None
-        if schema is None:
-            raise ValueError(f"Unsupported response schema: {requested_schema}")
-
-        router_name = next(
-            name for name, candidate in TASK_ROUTER.items() if candidate is schema
-        )
-        return schema, SchemaRouter(
-            schema_type=router_name,
-            rewritten_prompt=prompt.strip(),
-        )
-
 
     def generate_response_impl_at_doc_id(
         self,
@@ -230,7 +200,7 @@ class RAGPipeline:
             document_id=document_id,
         )
 
-        
+
 
     def generate_response(
         self,
@@ -238,23 +208,27 @@ class RAGPipeline:
         dir: str | Path,
         user_id: int,
         prompt: str,
-        schema_type: str | type[BaseModel] | None = None,
     ):
 
         chunks: list[sim_scores] = []
 
         context = None
 
-        schema, response_content = self._resolve_schema(prompt, model, schema_type)
+        selected_provider = getattr(model, "mode", self.model_mode)
+        selected_model = getattr(model, "model_name", model if isinstance(model, str) else None)
+        schema, rewritten_prompt = TaskRouter(
+            provider=selected_provider, model=selected_model
+        ).classify_and_rewrite_query(prompt)
 
 
         if requires_context(schema) or schema is GenericResponse:
             source_files = list(loop_through_dir(dir))
-            
+
             if not source_files:
                 raise ValueError("No supported source documents were found in your document library.")
 
             for file in source_files:
+
                 doc_id = self.context(file, user_id)
 
                 embeddings = self.provide_context(prompt, user_id, doc_id)
@@ -263,16 +237,20 @@ class RAGPipeline:
 
             top_k_chunk: list[sim_scores] = sorted(chunks, key = lambda x: x.score )[:self.top_k]
 
+            if (self.use_reranker):
+
+                top_k_chunk = self.reranker.rerank(top_k_chunk, query = prompt )[0]
+
             # An empty but non-None context keeps the model's source-only policy
             # active when the files contain no relevant passages for this prompt.
             context = "\n\n".join(chunk.text for chunk in top_k_chunk)
 
 
         return self._response_impl(
-            context, model, response_content.rewritten_prompt, schema
+            context, model, rewritten_prompt, schema
         )
 
-        
+
 
 
 def main():

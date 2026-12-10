@@ -1,0 +1,284 @@
+{
+  "generated_at": "2026-12-07T01:10:26.949668+00:00",
+  "document_dir": "/app/app/rag/test_documents",
+  "method_note": "Cases with generation failures are recorded but excluded from all aggregate benchmark metrics. Retrieval relevance uses labeled evidence terms and multi-term relevance groups. Ragas faithfulness and context recall use the two highest-ranked retrieved chunks for sampled answerable cases; unsupported-source cases are included only when generation succeeds.",
+  "summary": {
+    "answerable_cases": 12,
+    "ragas_scored_cases": 0,
+    "ragas_case_ids": [],
+    "total_cases": 15,
+    "successful_cases": 14,
+    "failed_cases": 1,
+    "recall_at_5": 0.9444444444444443,
+    "precision_at_5": 0.15,
+    "mrr": 0.6666666666666666,
+    "faithfulness": null,
+    "context_recall": null,
+    "answer_content_coverage": 0.7261904761904762,
+    "generation_provider": "google-groq",
+    "generation_model": "openai/gpt-oss-120b",
+    "ragas_provider": "google-groq",
+    "ragas_model": "openai/gpt-oss-120b"
+  },
+  "cases": [
+    {
+      "id": "direct_algorithm",
+      "category": "direct",
+      "source_answerable": true,
+      "counted_in_benchmark": true,
+      "answer": "**Algorithm** \u2013 an intuitive step\u2011by\u2011step procedure for solving a problem. In theoretical computer science it is a formal concept that can be modeled by Turing machines, lambda calculus, and similar formalisms. In the context of programming, an algorithm is typically an intuitive concept designed to help people express solutions to their problems; its formal counterpart is a procedure or program fragment written in a formally defined programming language. An algorithm describes how to transform input data (often measured by its size *n*) into the desired output, and its efficiency is analyzed through complexity measures such as asymptotic time or space.\n\nThe complexity of an algorithm provides an upper bound on the amount of work needed to solve the problem, serving as a witness that the problem can be solved within that bound.",
+      "answer_content_coverage": 0.6666666666666666,
+      "retrieval": {
+        "recall_at_k": 0.6666666666666666,
+        "precision_at_k": 0.0,
+        "mrr": 0.0
+      },
+      "retrieved_documents": [
+        "Nievergelt_Algorithms and Data Structures08.pdf"
+      ],
+      "ragas": {}
+    },
+    {
+      "id": "multi_chunk_time_memory_tradeoff",
+      "category": "multi_chunk",
+      "source_answerable": true,
+      "counted_in_benchmark": true,
+      "answer": "Choosing an algorithm is rarely a pure matter of picking the fastest possible solution.  In practice the designer must balance **time** (how many operations the algorithm performs) against **memory** (how much storage it needs).\n\n* **Speed vs. space example** \u2013 The text describes a *bit\u2011sum* algorithm that is \"the fastest possible\" because it uses a table\u2011lookup and returns the result in essentially one operation.  The price for that speed is an \"extravagant use of memory space (2\u207f locations)\", which makes the method impractical except for very small values of *n*.  This illustrates a classic trade\u2011off: a lower running time is achieved by allocating a huge amount of memory.\n\n* **Asymptotic complexity trade\u2011offs** \u2013 When comparing algorithms that solve the same problem, one may have a lower time\u2011complexity class (e.g., \\(\\Theta(n\\log n)\\)) but require more auxiliary data structures, while another with a higher time\u2011complexity (e.g., \\(\\Theta(n^2)\\)) might use only a constant amount of extra memory.  For realistic input sizes the faster algorithm usually wins, but if the available memory is limited the slower, space\u2011lean algorithm may be the only feasible choice.\n\n* **Practical considerations** \u2013 The decision also depends on the range of *n* that occurs in practice.  For small *n* the overhead of a more memory\u2011intensive method may be acceptable, whereas for large *n* the same method could exhaust the system\u2019s RAM, forcing the programmer to select a slower but more memory\u2011efficient algorithm.\n\nIn summary, algorithm selection involves weighing how much time you are willing to spend against how much memory you can afford.  Faster algorithms often consume more space, and memory\u2011saving algorithms often run slower; the optimal balance depends on the problem size, hardware limits, and performance goals.",
+      "answer_content_coverage": 0.6666666666666666,
+      "retrieval": {
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "mrr": 1.0
+      },
+      "retrieved_documents": [
+        "Nievergelt_Algorithms and Data Structures08.pdf"
+      ],
+      "ragas": {}
+    },
+    {
+      "id": "program_correctness_efficiency",
+      "category": "multi_chunk",
+      "source_answerable": true,
+      "counted_in_benchmark": true,
+      "answer": "A programmer should attempt to improve a program\u2019s efficiency **after the program has been proven correct and is running**. Efficiency is measured by the **processing time** the program needs and the **memory space** (storage) it consumes.",
+      "answer_content_coverage": 1.0,
+      "retrieval": {
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.0,
+        "mrr": 0.0
+      },
+      "retrieved_documents": [
+        "ICS_Chapter_1.pdf",
+        "Nievergelt_Algorithms and Data Structures08.pdf"
+      ],
+      "ragas": {}
+    },
+    {
+      "id": "nist_four_functions",
+      "category": "specific_detail",
+      "source_answerable": true,
+      "counted_in_benchmark": true,
+      "answer": "The provided text does not list the four core functions of the NIST AI Risk Management Framework, so I cannot supply that information from the given context.",
+      "answer_content_coverage": 0.25,
+      "retrieval": {
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.0,
+        "mrr": 0.0
+      },
+      "retrieved_documents": [
+        "AI_RMF_Playbook.pdf"
+      ],
+      "ragas": {}
+    },
+    {
+      "id": "nist_governance_policies",
+      "category": "specific_detail",
+      "source_answerable": true,
+      "counted_in_benchmark": true,
+      "answer": "The AI RMF Playbook states that organizations should integrate the characteristics of trustworthy AI into their policies, processes, and procedures.",
+      "answer_content_coverage": 0.6666666666666666,
+      "retrieval": {
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "mrr": 0.5
+      },
+      "retrieved_documents": [
+        "AI_RMF_Playbook.pdf"
+      ],
+      "ragas": {}
+    },
+    {
+      "id": "nist_playbook_status",
+      "category": "direct",
+      "source_answerable": true,
+      "counted_in_benchmark": true,
+      "answer": "**Answer:** No. The NIST AI Risk Management Framework (AI RMF) Playbook is *not* a mandatory checklist. It is described as a collection of voluntary suggestions rather than a required set of steps. Organizations can adopt as many or as few recommendations as fit their specific use\u2011case or industry.\n",
+      "answer_content_coverage": 0.5,
+      "retrieval": {
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "mrr": 1.0
+      },
+      "retrieved_documents": [
+        "AI_RMF_Playbook.pdf"
+      ],
+      "ragas": {}
+    },
+    {
+      "id": "nist_measure_tevv",
+      "category": "specific_detail",
+      "source_answerable": true,
+      "counted_in_benchmark": true,
+      "answer": "**Activities the Playbook links to evaluating AI system risks and trustworthiness:**\n\n- **Include relevant AI actors** in prototyping and testing, using scenarios that mirror deployment conditions.\n- **Evaluate AI\u2011system oversight practices** for validity and reliability; retest and adjust when oversight changes.\n- **Verify model documentation** contains interpretable descriptions of system mechanisms to support risk\u2011based decisions.\n- **Compare AI\u2011system risks** against simpler/traditional models, human baselines, and other manual benchmarks.\n- **Compare end\u2011user and community feedback** with internal performance measures.\n- **Assess the effectiveness of metrics** for identifying and measuring emergent risks.\n- **Measure error\u2011response times** and track response quality.\n- **Elicit and track feedback** from user\u2011support actors about needed metrics, explanations, and system information.\n- **Perform context analysis** to map potential negative impacts (who/what/when/how could be harmed) and engage external stakeholders.\n- **Regularly evaluate qualitative and quantitative costs** of AI\u2011system failures; develop actions to prevent, detect, or correct risks and inform go/no\u2011go decisions.\n- **Incorporate perspectives** from operators, users, and potentially impacted communities, including historically marginalized groups.\n- **Assist in go/no\u2011go decisions** for AI systems and consider conflicts of interest or undue influence.\n- **Establish impact\u2011assessment policies and processes** aligned with regulatory or legal requirements, ensuring they are appropriate for evaluating potential negative impacts and system change velocity.",
+      "answer_content_coverage": 1.0,
+      "retrieval": {
+        "recall_at_k": 0.6666666666666666,
+        "precision_at_k": 0.2,
+        "mrr": 1.0
+      },
+      "retrieved_documents": [
+        "AI_RMF_Playbook.pdf"
+      ],
+      "ragas": {}
+    },
+    {
+      "id": "light_year_distance",
+      "category": "specific_detail",
+      "source_answerable": true,
+      "counted_in_benchmark": true,
+      "answer": "A light\u2011year is the distance light travels in one year, which the Earth and Space Explorers module states is about\u202f9.3\u202ftrillion\u202fkilometres (\u2248\u202f5.8\u202ftrillion\u202fmiles).",
+      "answer_content_coverage": 0.75,
+      "retrieval": {
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "mrr": 1.0
+      },
+      "retrieved_documents": [
+        "nosl-grc-ps-01906-earth-space-explorers-module.pdf"
+      ],
+      "ragas": {}
+    },
+    {
+      "id": "spectroscopy_definition",
+      "category": "direct",
+      "source_answerable": true,
+      "counted_in_benchmark": true,
+      "answer": "Spectroscopy measures the electromagnetic radiation that is emitted, absorbed, or scattered by materials, allowing scientists to study, identify, and quantify those materials.",
+      "answer_content_coverage": 1.0,
+      "retrieval": {
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "mrr": 0.5
+      },
+      "retrieved_documents": [
+        "nosl-grc-ps-01906-earth-space-explorers-module.pdf"
+      ],
+      "ragas": {}
+    },
+    {
+      "id": "white_light_colors",
+      "category": "direct",
+      "source_answerable": true,
+      "counted_in_benchmark": true,
+      "answer": "The module states that the spectrum of visible light consists of all the colors contained in white light (sunlight). In other words, white light includes all the usual rainbow colors \u2013 red, orange, yellow, green, blue, indigo, and violet \u2013 representing the full range of visible wavelengths.",
+      "answer_content_coverage": 1.0,
+      "retrieval": {
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "mrr": 1.0
+      },
+      "retrieved_documents": [
+        "nosl-grc-ps-01906-earth-space-explorers-module.pdf"
+      ],
+      "ragas": {}
+    },
+    {
+      "id": "c_program_entry_point",
+      "category": "direct",
+      "source_answerable": true,
+      "counted_in_benchmark": true,
+      "answer": "**Answer:** In the introductory chapter it is stated that `main()` is the entry point of every C program. All C programs start execution at the `main()` function, and this function is responsible for invoking the rest of the program\u2019s code to carry out the specified algorithm. Every complete program must contain a `main()` function.",
+      "answer_content_coverage": 1.0,
+      "retrieval": {
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "mrr": 1.0
+      },
+      "retrieved_documents": [
+        "ICS_Chapter_1.pdf"
+      ],
+      "ragas": {}
+    },
+    {
+      "id": "memory_locker_analogy",
+      "category": "direct",
+      "source_answerable": true,
+      "counted_in_benchmark": true,
+      "answer": "The chapter introduces computer memory with the analogy that it is like a room full of lockers.",
+      "answer_content_coverage": 1.0,
+      "retrieval": {
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "mrr": 1.0
+      },
+      "retrieved_documents": [
+        "ICS_Chapter_1.pdf",
+        "Nievergelt_Algorithms and Data Structures08.pdf"
+      ],
+      "ragas": {}
+    },
+    {
+      "id": "multi_chunk_memory_learning",
+      "category": "multi_chunk",
+      "source_answerable": false,
+      "counted_in_benchmark": true,
+      "answer": "Understanding computer memory is presented as a key step in learning how programs work. The chapter uses the analogy of a room full of lockers to describe memory, and stresses that grasping how data is stored, moved, and modified in those \"lockers\" helps you develop the ability to think through a problem from start to finish. By studying the technical details of memory, you avoid shortcuts that would prevent you from building a deep mental model of how a program operates, which in turn strengthens your overall learning and problem\u2011solving skills.",
+      "answer_content_coverage": 0.6666666666666666,
+      "retrieval": {
+        "recall_at_k": null,
+        "precision_at_k": null,
+        "mrr": null
+      },
+      "retrieved_documents": [
+        "ICS_Chapter_1.pdf",
+        "Nievergelt_Algorithms and Data Structures08.pdf"
+      ],
+      "ragas": {}
+    },
+    {
+      "id": "comparison_mitosis_meiosis",
+      "category": "comparison",
+      "source_answerable": false,
+      "counted_in_benchmark": true,
+      "answer": "",
+      "answer_content_coverage": 0.0,
+      "retrieval": {
+        "recall_at_k": null,
+        "precision_at_k": null,
+        "mrr": null
+      },
+      "retrieved_documents": [
+        "Nievergelt_Algorithms and Data Structures08.pdf"
+      ],
+      "ragas": {}
+    },
+    {
+      "id": "unanswerable_mars_population",
+      "category": "unanswerable",
+      "source_answerable": false,
+      "counted_in_benchmark": false,
+      "answer": "",
+      "answer_content_coverage": null,
+      "retrieval": {
+        "recall_at_k": null,
+        "precision_at_k": null,
+        "mrr": null
+      },
+      "retrieved_documents": [
+        "nosl-grc-ps-01906-earth-space-explorers-module.pdf"
+      ],
+      "generation_error": "ValueError",
+      "ragas": {}
+    }
+  ]
+}

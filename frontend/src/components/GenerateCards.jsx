@@ -4,7 +4,7 @@ import { mergeModelCatalog } from "../api/modelCatalog";
 
 const inputClass =
   "w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500";
-const supportedExtensions = [".pdf", ".txt", ".docx", ".md"];
+const supportedExtensions = [".pdf", ".txt", ".docx", ".md", ".png", ".jpg", ".jpeg", ".webp", ".tif", ".tiff"];
 
 const getApiErrorMessage = (err, fallback) => {
   const data = err.response?.data;
@@ -73,7 +73,7 @@ export default function GenerateCards({ deckId, onSaved }) {
             "No AI models are available. Configure a supported provider API key."
           );
         }
-      } catch (err) {
+      } catch {
         if (active) {
           const providers = mergeModelCatalog();
           setCatalog(providers);
@@ -126,7 +126,7 @@ export default function GenerateCards({ deckId, onSaved }) {
 
     const extension = selectedFile.name.slice(selectedFile.name.lastIndexOf(".")).toLowerCase();
     if (!supportedExtensions.includes(extension)) {
-      setDocumentsError("Choose a PDF, TXT, DOCX, or MD file.");
+      setDocumentsError("Choose a PDF, TXT, DOCX, MD, PNG, JPG, WEBP, or TIFF file.");
       return;
     }
 
@@ -182,7 +182,7 @@ export default function GenerateCards({ deckId, onSaved }) {
     if (!file) return;
     const extension = file.name.slice(file.name.lastIndexOf(".")).toLowerCase();
     if (!supportedExtensions.includes(extension)) {
-      setDocumentsError("Choose a PDF, TXT, DOCX, or MD file.");
+      setDocumentsError("Choose a PDF, TXT, DOCX, MD, PNG, JPG, WEBP, or TIFF file.");
       return;
     }
 
@@ -309,7 +309,7 @@ export default function GenerateCards({ deckId, onSaved }) {
           <input
             ref={fileInputRef}
             type="file"
-            accept=".pdf,.txt,.docx,.md"
+            accept=".pdf,.txt,.docx,.md,.png,.jpg,.jpeg,.webp,.tif,.tiff"
             onChange={(e) => {
               setSelectedFile(e.target.files?.[0] ?? null);
               setDocumentsError("");
@@ -335,7 +335,7 @@ export default function GenerateCards({ deckId, onSaved }) {
             {documents.map((document) => (
               <li
                 key={document.id}
-                className="flex items-center justify-between gap-3 px-3 py-2"
+                className="relative flex items-center justify-between gap-3 px-3 py-2 pr-10"
               >
                 <div className="min-w-0">
                   <p className="truncate text-sm font-medium text-gray-900">{document.name}</p>
@@ -349,15 +349,17 @@ export default function GenerateCards({ deckId, onSaved }) {
                   type="button"
                   onClick={() => handleDeleteDocument(document.id)}
                   disabled={uploading || replacingDocumentId !== null || deletingDocumentId !== null}
-                  className="shrink-0 text-sm text-red-600 hover:underline disabled:opacity-50"
+                  aria-label={`Delete ${document.name}`}
+                  title="Delete file"
+                  className="absolute right-2 top-2 grid h-6 w-6 place-items-center rounded-full text-lg leading-none text-slate-500 hover:bg-rose-100 hover:text-rose-700 focus-visible:outline-2 focus-visible:outline-rose-600 disabled:opacity-50"
                 >
-                  {deletingDocumentId === document.id ? "Removing..." : "Remove"}
+                  {deletingDocumentId === document.id ? "…" : "×"}
                 </button>
                 <label className="shrink-0 cursor-pointer text-sm text-blue-600 hover:underline">
                   {replacingDocumentId === document.id ? "Replacing..." : "Replace"}
                   <input
                     type="file"
-                    accept=".pdf,.txt,.docx,.md"
+                    accept=".pdf,.txt,.docx,.md,.png,.jpg,.jpeg,.webp,.tif,.tiff"
                     className="hidden"
                     disabled={uploading || replacingDocumentId !== null || deletingDocumentId !== null}
                     onChange={(event) => {

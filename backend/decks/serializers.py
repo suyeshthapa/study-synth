@@ -27,8 +27,10 @@ def _default_model_for_provider(provider):
         "google-groq": "openai/gpt-oss-120b",
         "google-genai": "gemini-3.1-flash-lite",
         "cohere": os.getenv("COHERE_MODEL", "command-a-plus-05-2026"),
-        "mistral": os.getenv("MISTRAL_MODEL", "mistral-large-latest"),
         "openrouter": os.getenv("OPENROUTER_MODEL", ""),
+        "nvidia": os.getenv("NVIDIA_MODEL", "google/gemma-3-4b-it"),
+        "modelscope": os.getenv("MODEL_SCOPE_MODEL", "Qwen/Qwen3.5-27B"),
+        "ollama": os.getenv("OLLAMA_MODEL", "qwen3:4b"),
     }
     return defaults[provider]
 
@@ -77,7 +79,7 @@ class GenerateRequestSerializer(serializers.Serializer):
     count = serializers.IntegerField(min_value=1, max_value=20, default=10)
     use_documents = serializers.BooleanField(default=False, required=False)
     provider = serializers.ChoiceField(
-        choices=[("google-groq", "Groq"), ("google-genai", "Google Gemini"), ("cohere", "Cohere"), ("mistral", "Mistral"), ("openrouter", "OpenRouter")],
+        choices=[("google-groq", "Groq"), ("google-genai", "Google Gemini"), ("cohere", "Cohere"), ("openrouter", "OpenRouter"), ("nvidia", "NVIDIA"), ("modelscope", "ModelScope"), ("ollama", "Ollama (local)")],
         default="google-groq",
     )
     model = serializers.CharField(max_length=100, required=False)
@@ -103,8 +105,10 @@ class ChatRequestSerializer(serializers.Serializer):
             ("google-groq", "Groq"),
             ("google-genai", "Google Gemini"),
             ("cohere", "Cohere"),
-            ("mistral", "Mistral"),
             ("openrouter", "OpenRouter"),
+            ("nvidia", "NVIDIA"),
+            ("modelscope", "ModelScope"),
+            ("ollama", "Ollama (local)"),
         ],
         default="google-groq",
     )

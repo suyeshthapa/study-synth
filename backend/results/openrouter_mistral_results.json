@@ -1,0 +1,283 @@
+{
+  "generated_at": "2026-12-07T01:01:46.849683+00:00",
+  "document_dir": "/app/app/rag/test_documents",
+  "method_note": "Cases with generation failures are recorded but excluded from all aggregate benchmark metrics. Retrieval relevance uses labeled evidence terms and multi-term relevance groups. Ragas faithfulness and context recall use the two highest-ranked retrieved chunks for sampled answerable cases; unsupported-source cases are included only when generation succeeds.",
+  "summary": {
+    "answerable_cases": 12,
+    "ragas_scored_cases": 0,
+    "ragas_case_ids": [],
+    "total_cases": 15,
+    "successful_cases": 15,
+    "failed_cases": 0,
+    "recall_at_5": 0.9444444444444443,
+    "precision_at_5": 0.15,
+    "mrr": 0.6666666666666666,
+    "faithfulness": null,
+    "context_recall": null,
+    "answer_content_coverage": 0.7111111111111109,
+    "generation_provider": "openrouter",
+    "generation_model": "mistralai/mistral-small-3.2-24b-instruct",
+    "ragas_provider": "openrouter",
+    "ragas_model": "mistralai/mistral-small-3.2-24b-instruct"
+  },
+  "cases": [
+    {
+      "id": "direct_algorithm",
+      "category": "direct",
+      "source_answerable": true,
+      "counted_in_benchmark": true,
+      "answer": "An algorithm is a concept used in programming to express solutions to problems. It is an intuitive idea that helps people design procedures or programs to solve specific tasks. Algorithms are often analyzed in terms of their complexity, which measures the resources required to execute them, such as time or space. The complexity of an algorithm is an upper bound for the complexity of the problem it solves. Algorithms can be expressed in various notations, including pictures, and can be translated into different programming languages. Mastery of small programs is considered a good way to start learning computer science. The development of new algorithms has been rapid, and the literature on algorithms is extensive.",
+      "answer_content_coverage": 0.6666666666666666,
+      "retrieval": {
+        "recall_at_k": 0.6666666666666666,
+        "precision_at_k": 0.0,
+        "mrr": 0.0
+      },
+      "retrieved_documents": [
+        "Nievergelt_Algorithms and Data Structures08.pdf"
+      ],
+      "ragas": {}
+    },
+    {
+      "id": "multi_chunk_time_memory_tradeoff",
+      "category": "multi_chunk",
+      "source_answerable": true,
+      "counted_in_benchmark": true,
+      "answer": "Choosing an algorithm often involves trade-offs between time and memory. For example, an algorithm that uses a table lookup to achieve fast execution time may require extravagant use of memory space, making it impractical for large values of n. The choice of an algorithm almost always involves balancing various desirable properties, such as time complexity and space complexity. For instance, an algorithm with time complexity \u0398(n \u00b7 log n) will generally be more efficient than one with time complexity \u0398(n\u00b2) for larger data sets, but the specific trade-offs depend on the context and requirements of the problem at hand.",
+      "answer_content_coverage": 1.0,
+      "retrieval": {
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "mrr": 1.0
+      },
+      "retrieved_documents": [
+        "Nievergelt_Algorithms and Data Structures08.pdf"
+      ],
+      "ragas": {}
+    },
+    {
+      "id": "program_correctness_efficiency",
+      "category": "multi_chunk",
+      "source_answerable": true,
+      "counted_in_benchmark": true,
+      "answer": "According to the text, a programmer should try to improve a program's efficiency after the program has been proven correct and is running. Efficiency is measured by time and memory requirements. The process of improving efficiency can often be done syntactically, by considering the definition of individual statements rather than the algorithm as a whole.",
+      "answer_content_coverage": 1.0,
+      "retrieval": {
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.0,
+        "mrr": 0.0
+      },
+      "retrieved_documents": [
+        "ICS_Chapter_1.pdf",
+        "Nievergelt_Algorithms and Data Structures08.pdf"
+      ],
+      "ragas": {}
+    },
+    {
+      "id": "nist_four_functions",
+      "category": "specific_detail",
+      "source_answerable": true,
+      "counted_in_benchmark": true,
+      "answer": "The NIST AI Risk Management Framework includes the following four core functions: \n\n1. **Govern**: Mechanisms are in place to inventory AI systems and are resourced according to organizational risk priorities. \n2. **Map**: Outline and document risk mapping and measurement processes and standards. \n3. **Measure**: Detail model testing and validation processes. \n4. **Manage**: Establish the frequency of and detail for monitoring, auditing, and review processes.",
+      "answer_content_coverage": 1.0,
+      "retrieval": {
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.0,
+        "mrr": 0.0
+      },
+      "retrieved_documents": [
+        "AI_RMF_Playbook.pdf"
+      ],
+      "ragas": {}
+    },
+    {
+      "id": "nist_governance_policies",
+      "category": "specific_detail",
+      "source_answerable": true,
+      "counted_in_benchmark": true,
+      "answer": "",
+      "answer_content_coverage": 0.0,
+      "retrieval": {
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "mrr": 0.5
+      },
+      "retrieved_documents": [
+        "AI_RMF_Playbook.pdf"
+      ],
+      "ragas": {}
+    },
+    {
+      "id": "nist_playbook_status",
+      "category": "direct",
+      "source_answerable": true,
+      "counted_in_benchmark": true,
+      "answer": "The NIST AI RMF Playbook is not a mandatory checklist. The Playbook suggestions are voluntary, and organizations may utilize the information by borrowing as many or as few suggestions as apply to their industry use case or interests.",
+      "answer_content_coverage": 0.5,
+      "retrieval": {
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "mrr": 1.0
+      },
+      "retrieved_documents": [
+        "AI_RMF_Playbook.pdf"
+      ],
+      "ragas": {}
+    },
+    {
+      "id": "nist_measure_tevv",
+      "category": "specific_detail",
+      "source_answerable": true,
+      "counted_in_benchmark": true,
+      "answer": "The Playbook associates the following activities with evaluating AI system risks and trustworthiness:\n\n- Include relevant AI actors in AI system prototyping and testing activities, conducting testing under scenarios similar to deployment conditions.\n- Evaluate AI system oversight practices for validity and reliability, retesting and evaluating results when extensive updates or adaptations occur.\n- Verify that model documents contain interpretable descriptions of system mechanisms to enable informed, risk-based decisions.\n- Compare AI system risks with simpler or traditional models, human baseline performance, and other manual performance benchmarks.\n- Compare end-user and community feedback about deployed AI systems to internal measures of system performance.\n- Assess the effectiveness of metrics for identifying and measuring emergent risks.\n- Measure error response times and track response quality.\n- Elicit and track feedback from AI actors in user support roles about the type of metrics, explanations, and other system information required for resolving system issues.\n- Perform context analysis to map potential negative impacts arising from not integrating trustworthiness characteristics.\n- Identify and implement procedures for regularly evaluating the qualitative and quantitative costs of internal and external AI system failures.\n- Establish impact assessment policies and processes for AI systems used by the organization.\n- Align organizational impact assessment activities with relevant regulatory or legal requirements.\n- Verify that impact assessment activities are appropriate to evaluate the potential negative impact of a system and how quickly a system changes.",
+      "answer_content_coverage": 1.0,
+      "retrieval": {
+        "recall_at_k": 0.6666666666666666,
+        "precision_at_k": 0.2,
+        "mrr": 1.0
+      },
+      "retrieved_documents": [
+        "AI_RMF_Playbook.pdf"
+      ],
+      "ragas": {}
+    },
+    {
+      "id": "light_year_distance",
+      "category": "specific_detail",
+      "source_answerable": true,
+      "counted_in_benchmark": true,
+      "answer": "According to the Earth and Space Explorers module, a light-year represents the distance it takes for light to travel in a year, which is about 9.3 trillion km (about 5.8 trillion miles).",
+      "answer_content_coverage": 1.0,
+      "retrieval": {
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "mrr": 1.0
+      },
+      "retrieved_documents": [
+        "nosl-grc-ps-01906-earth-space-explorers-module.pdf"
+      ],
+      "ragas": {}
+    },
+    {
+      "id": "spectroscopy_definition",
+      "category": "direct",
+      "source_answerable": true,
+      "counted_in_benchmark": true,
+      "answer": "",
+      "answer_content_coverage": 0.0,
+      "retrieval": {
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "mrr": 0.5
+      },
+      "retrieved_documents": [
+        "nosl-grc-ps-01906-earth-space-explorers-module.pdf"
+      ],
+      "ragas": {}
+    },
+    {
+      "id": "white_light_colors",
+      "category": "direct",
+      "source_answerable": true,
+      "counted_in_benchmark": true,
+      "answer": "The module states that the spectrum of visible light consists of all the colors contained in white light (sunlight). These colors are red, orange, yellow, green, blue, indigo, and violet, often remembered by the acronym ROY G BIV.",
+      "answer_content_coverage": 1.0,
+      "retrieval": {
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "mrr": 1.0
+      },
+      "retrieved_documents": [
+        "nosl-grc-ps-01906-earth-space-explorers-module.pdf"
+      ],
+      "ragas": {}
+    },
+    {
+      "id": "c_program_entry_point",
+      "category": "direct",
+      "source_answerable": true,
+      "counted_in_benchmark": true,
+      "answer": "The role of `main()` in a C program, according to the introductory chapter, is that it is the starting point of every complete program. The program always begins execution from the code within the `main()` function. This function is responsible for using the rest of the code in the program to carry out the specified algorithm.",
+      "answer_content_coverage": 0.6666666666666666,
+      "retrieval": {
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "mrr": 1.0
+      },
+      "retrieved_documents": [
+        "ICS_Chapter_1.pdf"
+      ],
+      "ragas": {}
+    },
+    {
+      "id": "memory_locker_analogy",
+      "category": "direct",
+      "source_answerable": true,
+      "counted_in_benchmark": true,
+      "answer": "The C memory chapter uses the analogy of a room full of lockers to introduce computer memory.",
+      "answer_content_coverage": 1.0,
+      "retrieval": {
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "mrr": 1.0
+      },
+      "retrieved_documents": [
+        "ICS_Chapter_1.pdf",
+        "Nievergelt_Algorithms and Data Structures08.pdf"
+      ],
+      "ragas": {}
+    },
+    {
+      "id": "multi_chunk_memory_learning",
+      "category": "multi_chunk",
+      "source_answerable": false,
+      "counted_in_benchmark": true,
+      "answer": "The provided context does not contain information about the relationship between memory and learning.",
+      "answer_content_coverage": 0.6666666666666666,
+      "retrieval": {
+        "recall_at_k": null,
+        "precision_at_k": null,
+        "mrr": null
+      },
+      "retrieved_documents": [
+        "ICS_Chapter_1.pdf",
+        "Nievergelt_Algorithms and Data Structures08.pdf"
+      ],
+      "ragas": {}
+    },
+    {
+      "id": "comparison_mitosis_meiosis",
+      "category": "comparison",
+      "source_answerable": false,
+      "counted_in_benchmark": true,
+      "answer": "The provided context does not contain any information about mitosis or meiosis. Therefore, I cannot provide a distinction between the two processes based on the given context. Please provide relevant context or information about mitosis and meiosis to answer the question accurately.",
+      "answer_content_coverage": 0.6666666666666666,
+      "retrieval": {
+        "recall_at_k": null,
+        "precision_at_k": null,
+        "mrr": null
+      },
+      "retrieved_documents": [
+        "Nievergelt_Algorithms and Data Structures08.pdf"
+      ],
+      "ragas": {}
+    },
+    {
+      "id": "unanswerable_mars_population",
+      "category": "unanswerable",
+      "source_answerable": false,
+      "counted_in_benchmark": true,
+      "answer": "The provided context does not contain any information about the population of Mars. Therefore, I cannot provide an answer to the question based on the given context. Please provide relevant context or information about the population of Mars to answer the question accurately.",
+      "answer_content_coverage": 0.5,
+      "retrieval": {
+        "recall_at_k": null,
+        "precision_at_k": null,
+        "mrr": null
+      },
+      "retrieved_documents": [
+        "nosl-grc-ps-01906-earth-space-explorers-module.pdf"
+      ],
+      "ragas": {}
+    }
+  ]
+}
